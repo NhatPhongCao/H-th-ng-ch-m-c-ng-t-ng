@@ -1,0 +1,45 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@{
+    Layout = "~/Views/Shared/_layout.cshtml";
+}
+@model IEnumerable<NhanVien>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quản lý nhân viên</title>
+</head>
+<body>
+    <h3>Số lượng nhân viên : @(ViewBag.soLuong)</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Họ và tên</th>
+                <th>Ngày Sinh</th>
+                <th>Giới tính</th>
+                <th>Phòng Ban</th>
+                
+            </tr>
+
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.MaNv</td>
+                    <td>@item.HoTen</td>
+                    <td>@item.NgaySinh.ToShortDateString()</td>
+                    <td>@(item.GioiTinh ? "nam" : "nữ")</td>
+                    <td>@item.MaPb</td>
+                    
+                   
+                 </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

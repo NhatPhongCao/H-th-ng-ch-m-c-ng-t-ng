@@ -1,0 +1,41 @@
+﻿@model IEnumerable<VectorKhuonMat>
+<!DOCTYPE html>
+    <html>
+    <head>
+        <title>Danh sach vector nhan dien</title>
+        <style>
+            #r{
+                max-width: 150px;
+                overflow:hidden;
+                text-overflow: "ellipsis";
+            }
+        </style>
+    </head>
+        <h3>Danh sach nhận diện của nhân viên @ViewBag.ID</h3>
+    <body>
+        <table class="table">
+            <thead>
+                <tr>
+                <th>Mã nhận diện</th>
+                <th>Chuỗi nhận diện</th>
+                <th>Ngày tạo</th>
+                <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.MaVector</td>
+                        <td id="r">@item.Vector</td>
+                        <td>@item.NgayTao</td>
+                        <td>
+                        <a class="btn btn-danger" asp-action="Xoa" asp-route-id="@item.MaVector">Xóa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    <a class="btn btn-primary" asp-action="FormThem" asp-route-id="@ViewBag.ID">Thêm hình ảnh</a>
+    </body>
+    </html>

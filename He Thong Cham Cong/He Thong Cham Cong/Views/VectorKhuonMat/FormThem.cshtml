@@ -1,0 +1,16 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model CVectorKhuonMat
+<div class="alert alert-danger" asp-validation-summary="All">
+
+</div>
+<form class="form-control" method="post" asp-action="Them" enctype="multipart/form-data">
+    <label class="form-label">Mã nhân viên</label>
+    <input type="text" asp-for="@Model.MaNv" readonly />
+    <label class="form-label">Chọn hinh ảnh</label>
+    <input type="file" accept="Image/*" name="fileAnh" required />
+    <button class="btn btn-outline-primary" type="submit">Nhận diện hình ảnh</button>
+</form>

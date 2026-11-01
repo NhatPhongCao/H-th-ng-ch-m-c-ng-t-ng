@@ -1,0 +1,38 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model IEnumerable<CaLamViec>
+<!DOCTYPE html>
+    <html>
+    <head>
+        <title></title>
+    </head>
+    <body>
+    <h3>thông tin ca làm</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Mã ca</th>
+            <th>Giờ bắt đầu</th>
+            <th>Giờ kết thúc</th>
+            <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(CaLamViec item in Model)
+                {
+                    <tr>
+                        <td>@item.MaCa</td>
+                        <td>@item.GioBatDau</td>
+                        <td>@item.GioKetThuc</td>
+                        <td>
+                        <a class="btn btn-outline-primary" asp-action="ChiTiet" asp-route-id="@item.MaCa">Chi tiết</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+    </table>
+    </body>
+    </html>

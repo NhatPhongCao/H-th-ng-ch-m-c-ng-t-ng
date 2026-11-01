@@ -1,0 +1,75 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model NhanVien
+@{
+    Layout = "~/Views/Shared/_layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Thông tin chi tiết nhân viên</title>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</head>
+<body>
+    <a class="btn btn-outline-dark" asp-action="Index" ><</a>
+    @if (TempData["XacNhan"]!=null){
+        <div class="alert alert-warning" display="none">
+            <p>@TempData["XacNhan"]</p>
+            <a class="btn btn-danger" asp-action="Xoa" asp-route-id="@Model.MaNv">Xác nhận</a>
+            <a class="btn btn-outline-dark" asp-action="ChiTiet" asp-route-id="@Model.MaNv">Hủy</a>
+        </div>
+  }
+    <div class="text-bg-danger" asp-validation-summary="ModelOnly">
+    </div>
+    
+    <table class="table" >
+        <tr>
+            <td class="col-2">ID:</td>
+            <td class="col-10" >@Model.MaNv</td>
+        </tr>
+        <tr>
+            <td class="col-2">Họ và tên:</td>
+            <td class="col-10">@Model.HoTen</td>
+        </tr>
+        <tr>
+            <td class="col-2">Ngày sinh:</td>
+            <td class="col-10">@Model.NgaySinh.ToShortDateString()</td>
+        </tr>
+        <tr>
+            <td class="col-2">Giới Tính:</td>
+            <td class="col-10">@(Model.GioiTinh?"Nam":"Nu")</td>
+        </tr>
+        <tr>
+            <td class="col-2">SDT:</td>
+            <td class="col-10">@Model.Sdt</td>
+        </tr>
+        <tr>
+            <td class="col-2">Email:</td>
+            <td class="col-10">@Model.Email</td>
+        </tr>
+        <tr>
+            <td class="col-2">Địa chỉ:</td>
+            <td class="col-10">@Model.DiaChi</td>
+        </tr>
+        <tr>
+            <td class="col-2">Ca lam viec:</td>
+            <td class="col-10">
+                @(Model.MaCaNavigation != null
+                    ? $"{Model.MaCaNavigation.GioBatDau} : {Model.MaCaNavigation.GioKetThuc}":""
+            )
+            </td>
+        </tr>
+    </table>
+    <div class="option" display="flex">
+        <a class="btn btn-danger" asp-action="CanhBao" asp-route-id="@Model.MaNv" >Xóa Nhân viên</a>
+        <a class="btn btn-success" asp-action="FormCapNhat" asp-route-id="@Model.MaNv">Cập nhật thông tin</a>
+        <a class="btn btn-dark" asp-controller="VectorKhuonMat" asp-action="Index" asp-route-id="@Model.MaNv">Thiết lập hồ sơ khuôn mặt</a>
+        <a class="btn btn-primary"  asp-action="ThietLapCaLam" asp-route-id="@Model.MaNv">Thiet lap ca lam viec</a>
+    </div>
+   
+</body>
+</html>

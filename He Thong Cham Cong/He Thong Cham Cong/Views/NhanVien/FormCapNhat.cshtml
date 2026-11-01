@@ -1,0 +1,67 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model CNhanVien
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cap Nhat nhan vien</title>
+</head>
+<body>
+    <a class="btn btn-close-white" asp-action="ChiTiet" asp-route-manv="@Model.MaNv"><</a>
+    <div class="mb-3" asp-validation-summary="ModelOnly"></div>
+    <form method="post" asp-action="CapNhat">
+        <div class="mb-3">
+            <label class="form-label">ID:</label>
+            <input class="form-control" type="text" asp-for="MaNv" readonly />
+        </div>
+        <div class="mb-3">
+            <label class="form-lable">Họ và tên: </label>
+            <input class="form-control" type="text" asp-for="HoTen" />
+
+        </div>
+        <div class="mb-3">
+            <label class="form-lable">Phòng Ban:</label>
+            <select class="form-select" asp-items="@ViewBag.PhongBans" asp-for="MaPb">
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-lable">Ngày sinh: </label>
+            <input class="form-control" type="date" asp-for="NgaySinh" />
+
+        </div>
+        <div class="mb-3">
+            <label class="form-lable">Giới tính:</label>
+            <select class="form-select" asp-for="GioiTinh">
+                <option value="true">Nam</option>
+                <option value="false">Nữ</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-lable">SDT:</label>
+            <input class="form-control" type="text" asp-for="Sdt" maxlength="10" />
+
+        </div>
+        <div class="mb-3">
+            <label class="form-lable">Email:</label>
+            <input class="form-control" type="text" asp-for="Email" />
+
+        </div>
+        <div class="mb-3">
+            <label class="form-lable">Địa chỉ:</label>
+            <input class="form-control" type="text" asp-for="DiaChi" />
+
+        </div>
+        <div class="mb-3" hidden="hidden" >
+            <label class="form-lable">Ca Lam:</label>
+            <input class="form-control" type="text" asp-for="MaCa" />
+
+        </div>
+        <div class="mb-3">
+            <button class="btn btn-dark" type="submit">Cập nhật</button>
+        </div>
+    </form>
+</body>
+</html>

@@ -1,5 +1,11 @@
-var builder = WebApplication.CreateBuilder(args);
+using He_Thong_Cham_Cong.Models;
+using Microsoft.EntityFrameworkCore;
 
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<HeThongChamCongContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+// Thêm dòng này trong Program.cs
+builder.Services.AddScoped<He_Thong_Cham_Cong.Service.FaceService>();
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 

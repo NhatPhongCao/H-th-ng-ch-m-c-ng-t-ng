@@ -1,0 +1,34 @@
+﻿using Emgu.CV;
+using Emgu.CV.Structure;
+using Emgu.CV.CvEnum;
+using System.Drawing;
+using System.Text.Json;
+using Microsoft.AspNetCore.Http.Metadata;
+namespace He_Thong_Cham_Cong.Service
+{
+    
+    public class FaceService
+    {
+        private readonly CascadeClassifier nhanDien;
+        public FaceService (IWebHostEnvironment env)
+        {
+            string duongDanXML = Path.Combine(env.WebRootPath, "models", "haarcascade_frontalface_default.xml");
+            if (!File.Exists(duongDanXML))
+            {
+                throw new FileNotFoundException($"Không tìm thấy file mô hình Haar Cascade tại đường dẫn: {duongDanXML}");
+            }
+            nhanDien = new CascadeClassifier(duongDanXML);
+        }
+        public string TrichXuatVector(IFormFile file)
+        {
+            var boNho = new MemoryStream();
+            file.CopyTo(boNho);
+            byte[] mang = boNho.ToArray();
+
+            Mat maTranAnh = new Mat();
+            CvInvoke.Imdecode(mang, ImreadModes.AnyColor, maTranAnh);
+
+            Emgu.CV.Image<Bgr, byte> anhMau = maTranAnh.ToImage<Bgr, byte>();
+        }
+    }
+}

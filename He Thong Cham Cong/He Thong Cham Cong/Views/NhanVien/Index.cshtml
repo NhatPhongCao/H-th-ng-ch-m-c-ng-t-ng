@@ -1,0 +1,50 @@
+﻿@{
+    Layout = "~/Views/Shared/_layout.cshtml";
+}
+@model IEnumerable<NhanVien>
+<!DOCTYPE html>
+    <html>
+    <head>
+    <title>Quản lý nhân viên</title>
+    </head>
+    <body>
+    <a class="btn btn-primary" asp-action="FormThem">Thêm nhân viên mới</a>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Họ và tên</th>
+                <th>Ngày Sinh</th>
+                <th>Giới tính</th>
+                <th>Phòng Ban</th>
+                <th>Ca Lam Viec</th>
+                <th></th>
+            </tr>
+
+        </thead>
+        <tbody>
+            @foreach(var item in Model)
+                {
+                <tr>
+                    <td>@item.MaNv</td>
+                    <td>@item.HoTen</td>
+                    <td>@item.NgaySinh.ToShortDateString()</td>
+                    <td>@(item.GioiTinh ? "nam" : "nữ")</td>
+                    <td>@item.MaPb</td>
+                    @{
+                        if (item.MaCa == null || item.MaCaNavigation == null)
+                        {
+                            <td></td>
+                        }
+                        else
+                        {
+                            <td>@item.MaCaNavigation.GioBatDau : @item.MaCaNavigation.GioKetThuc</td>
+                        }
+                    }
+                    <td><a class="btn btn-primary" asp-action="ChiTiet" asp-route-manv="@item.MaNv">Chi Tiết</a></td>
+                </tr>
+                }
+            </tbody>
+    </table>
+    </body>
+    </html>
