@@ -16,8 +16,8 @@
                 <th>Họ và tên</th>
                 <th>Ngày Sinh</th>
                 <th>Giới tính</th>
-                <th>Phòng Ban</th>
-                <th>Ca Lam Viec</th>
+                
+                
                 <th></th>
             </tr>
 
@@ -29,18 +29,9 @@
                     <td>@item.MaNv</td>
                     <td>@item.HoTen</td>
                     <td>@item.NgaySinh.ToShortDateString()</td>
-                    <td>@(item.GioiTinh ? "nam" : "nữ")</td>
-                    <td>@item.MaPb</td>
-                    @{
-                        if (item.MaCa == null || item.MaCaNavigation == null)
-                        {
-                            <td></td>
-                        }
-                        else
-                        {
-                            <td>@item.MaCaNavigation.GioBatDau : @item.MaCaNavigation.GioKetThuc</td>
-                        }
-                    }
+                    <td>@item.GioiTinh</td>
+                    
+                    
                     <td><a class="btn btn-primary" asp-action="ChiTiet" asp-route-manv="@item.MaNv">Chi Tiết</a></td>
                 </tr>
                 }

@@ -7,7 +7,7 @@ public partial class LichSuChamCong
 {
     public string MaNv { get; set; } = null!;
 
-    public DateOnly NgayChamCong { get; set; }
+    public DateOnly NgayLamViec { get; set; }
 
     public DateTime ThoiGianVaoThucTe { get; set; }
 
@@ -15,17 +15,13 @@ public partial class LichSuChamCong
 
     public int? SoGioLam { get; set; }
 
-    public string CaLamViec { get; set; } = null!;
+    public string MaCa { get; set; } = null!;
 
-    public int SoGioTangCa { get; set; }
-
-    public int MaTrangThai { get; set; }
+    public int TrangThai { get; set; }
 
     public string? GhiChu { get; set; }
 
-    public virtual CaLamViec CaLamViecNavigation { get; set; } = null!;
+    public virtual ICollection<KhieuNai> KhieuNais { get; set; } = new List<KhieuNai>();
 
-    public virtual NhanVien MaNvNavigation { get; set; } = null!;
-
-    public virtual TrangThaiChamCong MaTrangThaiNavigation { get; set; } = null!;
+    public virtual PhanCong PhanCong { get; set; } = null!;
 }

@@ -5,9 +5,11 @@ namespace He_Thong_Cham_Cong.Models;
 
 public partial class ChucVu
 {
-    public int MaChucVu { get; set; }
+    public string MaCv { get; set; } = null!;
 
     public string ChucVu1 { get; set; } = null!;
 
-    public virtual ICollection<TaiKhoan> TaiKhoans { get; set; } = new List<TaiKhoan>();
+    public int Soluong { get; set; }
+
+    public virtual ICollection<NhanVien> NhanViens { get; set; } = new List<NhanVien>();
 }

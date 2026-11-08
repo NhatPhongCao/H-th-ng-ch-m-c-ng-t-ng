@@ -13,13 +13,13 @@ namespace He_Thong_Cham_Cong.Controllers
 
         public async Task<IActionResult> Index()
         {
-            List<NhanVien> ds = await db.NhanViens.Include(ca=>ca.MaCaNavigation).ToListAsync();
+            List<NhanVien> ds = await db.NhanViens.ToListAsync();
 
             return View(ds);
         }
         public async Task<IActionResult> ChiTiet(string manv)
         {
-            NhanVien? nv = await db.NhanViens.Include(ca=>ca.MaCaNavigation).FirstOrDefaultAsync(nv=>nv.MaNv==manv);
+            NhanVien? nv = await db.NhanViens.FindAsync(manv);
             if (nv == null)
             {
                 return RedirectToAction("Index");
@@ -70,8 +70,7 @@ namespace He_Thong_Cham_Cong.Controllers
         
         public async Task<IActionResult> FormThem()
         {
-            List<PhongBan> ds = await db.PhongBans.ToListAsync();
-            ViewBag.PhongBans = new SelectList(ds,"MaPb","TenPhongBan") ;
+            
             return View();
 
         }
@@ -96,8 +95,7 @@ namespace He_Thong_Cham_Cong.Controllers
             if (nv != null)
             {
                 CNhanVien nvTam = CNhanVien.ChuyenDoi(nv);
-                List<PhongBan> ds = await db.PhongBans.ToListAsync();
-                ViewBag.PhongBans = new SelectList(ds, "MaPb", "TenPhongBan");
+               
                 return View(nvTam);
             }
             return View("ChiTiet", nv);
@@ -132,14 +130,6 @@ namespace He_Thong_Cham_Cong.Controllers
 
             return View(n);
         }
-        public async Task<IActionResult> LuuThietLapCaLam(CNhanVien nv)
-
-        {
-            NhanVien? n = await db.NhanViens.FindAsync(nv.MaNv);
-            n.MaCa = nv.MaCa;
-            db.Update(n);
-            await db.SaveChangesAsync();
-            return RedirectToAction("Index");
-        }
+        
       }
 }

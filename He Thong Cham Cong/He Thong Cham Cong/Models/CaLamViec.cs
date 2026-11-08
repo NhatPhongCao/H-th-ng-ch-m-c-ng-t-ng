@@ -11,7 +11,5 @@ public partial class CaLamViec
 
     public TimeOnly GioKetThuc { get; set; }
 
-    public virtual ICollection<LichSuChamCong> LichSuChamCongs { get; set; } = new List<LichSuChamCong>();
-
-    public virtual ICollection<NhanVien> NhanViens { get; set; } = new List<NhanVien>();
+    public virtual ICollection<PhanCong> PhanCongs { get; set; } = new List<PhanCong>();
 }

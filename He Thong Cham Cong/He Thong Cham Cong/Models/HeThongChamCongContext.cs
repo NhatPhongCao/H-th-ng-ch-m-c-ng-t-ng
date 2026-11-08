@@ -19,17 +19,17 @@ public partial class HeThongChamCongContext : DbContext
 
     public virtual DbSet<ChucVu> ChucVus { get; set; }
 
+    public virtual DbSet<KhieuNai> KhieuNais { get; set; }
+
+    public virtual DbSet<KhuonMat> KhuonMats { get; set; }
+
     public virtual DbSet<LichSuChamCong> LichSuChamCongs { get; set; }
 
     public virtual DbSet<NhanVien> NhanViens { get; set; }
 
-    public virtual DbSet<PhongBan> PhongBans { get; set; }
+    public virtual DbSet<PhanCong> PhanCongs { get; set; }
 
     public virtual DbSet<TaiKhoan> TaiKhoans { get; set; }
-
-    public virtual DbSet<TrangThaiChamCong> TrangThaiChamCongs { get; set; }
-
-    public virtual DbSet<VectorKhuonMat> VectorKhuonMats { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
@@ -39,7 +39,7 @@ public partial class HeThongChamCongContext : DbContext
     {
         modelBuilder.Entity<CaLamViec>(entity =>
         {
-            entity.HasKey(e => e.MaCa).HasName("PK__Ca_Lam_V__27258E7B52D4F26E");
+            entity.HasKey(e => e.MaCa).HasName("PK__Ca_Lam_V__27258E7B5A5DEF58");
 
             entity.ToTable("Ca_Lam_Viec");
 
@@ -50,18 +50,72 @@ public partial class HeThongChamCongContext : DbContext
 
         modelBuilder.Entity<ChucVu>(entity =>
         {
-            entity.HasKey(e => e.MaChucVu).HasName("PK__Chuc_Vu__D463953342F8704B");
+            entity.HasKey(e => e.MaCv);
 
             entity.ToTable("Chuc_Vu");
 
+            entity.Property(e => e.MaCv)
+                .HasMaxLength(5)
+                .IsUnicode(false)
+                .HasColumnName("MaCV");
             entity.Property(e => e.ChucVu1)
-                .HasMaxLength(20)
-                .HasColumnName("Chuc_Vu");
+                .HasMaxLength(50)
+                .HasColumnName("ChucVu");
+        });
+
+        modelBuilder.Entity<KhieuNai>(entity =>
+        {
+            entity.HasKey(e => e.Makn);
+
+            entity.ToTable("Khieu_Nai");
+
+            entity.Property(e => e.Maca)
+                .HasMaxLength(5)
+                .IsUnicode(false);
+            entity.Property(e => e.Manv)
+                .HasMaxLength(5)
+                .IsUnicode(false);
+            entity.Property(e => e.MinhChung).HasMaxLength(255);
+            entity.Property(e => e.NguoiDuyet)
+                .HasMaxLength(5)
+                .IsUnicode(false);
+
+            entity.HasOne(d => d.ManvNavigation).WithMany(p => p.KhieuNaiManvNavigations)
+                .HasForeignKey(d => d.Manv)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Khieu_Nai_Nhan_Vien");
+
+            entity.HasOne(d => d.NguoiDuyetNavigation).WithMany(p => p.KhieuNaiNguoiDuyetNavigations)
+                .HasForeignKey(d => d.NguoiDuyet)
+                .HasConstraintName("FK_Khieu_Nai_Nhan_Vien1");
+
+            entity.HasOne(d => d.LichSuChamCong).WithMany(p => p.KhieuNais)
+                .HasForeignKey(d => new { d.Manv, d.NgayLamViec })
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Khieu_Nai_Lich_Su_Cham_Cong");
+        });
+
+        modelBuilder.Entity<KhuonMat>(entity =>
+        {
+            entity.HasKey(e => e.MaVector).HasName("PK__Vector_K__14346DAD7D536A19");
+
+            entity.ToTable("Khuon_Mat");
+
+            entity.Property(e => e.MaNv)
+                .HasMaxLength(5)
+                .IsUnicode(false)
+                .HasColumnName("MaNV");
+            entity.Property(e => e.NgayTao).HasColumnType("datetime");
+
+            entity.HasOne(d => d.MaNvNavigation).WithMany(p => p.KhuonMats)
+                .HasForeignKey(d => d.MaNv)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Vector_Khuon_Mat_Nhan_Vien");
         });
 
         modelBuilder.Entity<LichSuChamCong>(entity =>
         {
-            entity.HasKey(e => new { e.MaNv, e.NgayChamCong }).HasName("PK__Lich_Su___B80B19CA6D03732D");
+            entity.HasKey(e => new { e.MaNv, e.NgayLamViec });
 
             entity.ToTable("Lich_Su_Cham_Cong");
 
@@ -69,32 +123,22 @@ public partial class HeThongChamCongContext : DbContext
                 .HasMaxLength(5)
                 .IsUnicode(false)
                 .HasColumnName("MaNV");
-            entity.Property(e => e.CaLamViec)
+            entity.Property(e => e.GhiChu).HasMaxLength(255);
+            entity.Property(e => e.MaCa)
                 .HasMaxLength(5)
                 .IsUnicode(false);
-            entity.Property(e => e.GhiChu).HasMaxLength(255);
             entity.Property(e => e.ThoiGianRaThucTe).HasColumnType("datetime");
             entity.Property(e => e.ThoiGianVaoThucTe).HasColumnType("datetime");
 
-            entity.HasOne(d => d.CaLamViecNavigation).WithMany(p => p.LichSuChamCongs)
-                .HasForeignKey(d => d.CaLamViec)
+            entity.HasOne(d => d.PhanCong).WithMany(p => p.LichSuChamCongs)
+                .HasForeignKey(d => new { d.MaNv, d.MaCa, d.NgayLamViec })
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Lich_Su_Cham_Cong_Ca_Lam_Viec");
-
-            entity.HasOne(d => d.MaNvNavigation).WithMany(p => p.LichSuChamCongs)
-                .HasForeignKey(d => d.MaNv)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Lich_Su_Cham_Cong_Nhan_Vien");
-
-            entity.HasOne(d => d.MaTrangThaiNavigation).WithMany(p => p.LichSuChamCongs)
-                .HasForeignKey(d => d.MaTrangThai)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Lich_Su_Cham_Cong_Trang_Thai_Cham_Cong");
+                .HasConstraintName("FK_Lich_Su_Cham_Cong_Phan_Cong_Ca");
         });
 
         modelBuilder.Entity<NhanVien>(entity =>
         {
-            entity.HasKey(e => e.MaNv).HasName("PK__Nhan_Vie__2725D70A0EFEB443");
+            entity.HasKey(e => e.MaNv).HasName("PK__Nhan_Vie__2725D70A3A4F37C7");
 
             entity.ToTable("Nhan_Vien");
 
@@ -104,52 +148,54 @@ public partial class HeThongChamCongContext : DbContext
                 .HasColumnName("MaNV");
             entity.Property(e => e.DiaChi).HasMaxLength(70);
             entity.Property(e => e.Email).HasMaxLength(50);
+            entity.Property(e => e.GioiTinh).HasMaxLength(5);
             entity.Property(e => e.HoTen).HasMaxLength(50);
-            entity.Property(e => e.MaCa)
+            entity.Property(e => e.MaCv)
                 .HasMaxLength(5)
-                .IsUnicode(false);
+                .IsUnicode(false)
+                .HasColumnName("MaCV");
             entity.Property(e => e.MaPb)
                 .HasMaxLength(5)
                 .IsUnicode(false)
                 .HasColumnName("MaPB");
+            entity.Property(e => e.NgaySinh).HasColumnType("datetime");
             entity.Property(e => e.Sdt)
                 .HasMaxLength(10)
                 .IsUnicode(false)
                 .HasColumnName("SDT");
 
-            entity.HasOne(d => d.MaCaNavigation).WithMany(p => p.NhanViens)
-                .HasForeignKey(d => d.MaCa)
-                .HasConstraintName("FK_Nhan_Vien_Ca_Lam_Viec");
-
-            entity.HasOne(d => d.MaPbNavigation).WithMany(p => p.NhanViens)
-                .HasForeignKey(d => d.MaPb)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_NhanVien_PhongBan");
+            entity.HasOne(d => d.MaCvNavigation).WithMany(p => p.NhanViens)
+                .HasForeignKey(d => d.MaCv)
+                .HasConstraintName("FK_Nhan_Vien_Chuc_Vu");
         });
 
-        modelBuilder.Entity<PhongBan>(entity =>
+        modelBuilder.Entity<PhanCong>(entity =>
         {
-            entity.HasKey(e => e.MaPb).HasName("PK__Phong_Ba__2725E7E4C12E1165");
+            entity.HasKey(e => new { e.Manv, e.MaCa, e.NgayLamViec }).HasName("PK_Phan_Cong_Ca");
 
-            entity.ToTable("Phong_Ban");
+            entity.ToTable("Phan_Cong");
 
-            entity.Property(e => e.MaPb)
-                .HasMaxLength(5)
-                .IsUnicode(false)
-                .HasColumnName("MaPB");
-            entity.Property(e => e.MaTruongPhong)
+            entity.Property(e => e.Manv)
                 .HasMaxLength(5)
                 .IsUnicode(false);
-            entity.Property(e => e.TenPhongBan).HasMaxLength(50);
+            entity.Property(e => e.MaCa)
+                .HasMaxLength(5)
+                .IsUnicode(false);
 
-            entity.HasOne(d => d.MaTruongPhongNavigation).WithMany(p => p.PhongBans)
-                .HasForeignKey(d => d.MaTruongPhong)
-                .HasConstraintName("FK_Phong_Ban_Nhan_Vien");
+            entity.HasOne(d => d.MaCaNavigation).WithMany(p => p.PhanCongs)
+                .HasForeignKey(d => d.MaCa)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_PhanCong_CaLamViec");
+
+            entity.HasOne(d => d.ManvNavigation).WithMany(p => p.PhanCongs)
+                .HasForeignKey(d => d.Manv)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Phan_Cong_Ca_Nhan_Vien");
         });
 
         modelBuilder.Entity<TaiKhoan>(entity =>
         {
-            entity.HasKey(e => e.MaNv).HasName("PK__Tai_Khoa__2725D70AEAE64AF1");
+            entity.HasKey(e => e.MaNv).HasName("PK__Tai_Khoa__2725D70A1E57F18A");
 
             entity.ToTable("Tai_Khoan");
 
@@ -160,48 +206,14 @@ public partial class HeThongChamCongContext : DbContext
             entity.Property(e => e.MatKhau)
                 .HasMaxLength(20)
                 .IsUnicode(false);
-            entity.Property(e => e.TaiKhoan1)
-                .HasMaxLength(20)
-                .IsUnicode(false)
-                .HasColumnName("TaiKhoan");
-            entity.Property(e => e.TrangThai).HasMaxLength(20);
-
-            entity.HasOne(d => d.MaChucVuNavigation).WithMany(p => p.TaiKhoans)
-                .HasForeignKey(d => d.MaChucVu)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Tai_Khoan_Chuc_Vu");
+            entity.Property(e => e.TrangThai)
+                .HasMaxLength(5)
+                .IsUnicode(false);
 
             entity.HasOne(d => d.MaNvNavigation).WithOne(p => p.TaiKhoan)
                 .HasForeignKey<TaiKhoan>(d => d.MaNv)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Tai_Khoan_Nhan_Vien");
-        });
-
-        modelBuilder.Entity<TrangThaiChamCong>(entity =>
-        {
-            entity.HasKey(e => e.MaTrangThai).HasName("PK__Trang_Th__AADE4138C0581C5A");
-
-            entity.ToTable("Trang_Thai_Cham_Cong");
-
-            entity.Property(e => e.TrangThai).HasMaxLength(50);
-        });
-
-        modelBuilder.Entity<VectorKhuonMat>(entity =>
-        {
-            entity.HasKey(e => e.MaVector).HasName("PK__Vector_K__14346DAD537F8EDD");
-
-            entity.ToTable("Vector_Khuon_Mat");
-
-            entity.Property(e => e.MaNv)
-                .HasMaxLength(5)
-                .IsUnicode(false)
-                .HasColumnName("MaNV");
-            entity.Property(e => e.NgayTao).HasColumnType("datetime");
-
-            entity.HasOne(d => d.MaNvNavigation).WithMany(p => p.VectorKhuonMats)
-                .HasForeignKey(d => d.MaNv)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Vector_Khuon_Mat_Nhan_Vien");
         });
 
         OnModelCreatingPartial(modelBuilder);

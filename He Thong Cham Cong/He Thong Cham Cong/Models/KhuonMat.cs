@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace He_Thong_Cham_Cong.Models;
 
-public partial class VectorKhuonMat
+public partial class KhuonMat
 {
     public int MaVector { get; set; }
 

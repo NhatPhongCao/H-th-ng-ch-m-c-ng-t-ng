@@ -16,8 +16,9 @@
 
         public string Sdt { get; set; } = null!;
 
-        public bool GioiTinh { get; set; }
-        public string? MaCa { get; set; }
+        public string? MaCv { get; set; }
+
+        public string? GioiTinh { get; set; }
 
         public static NhanVien ChuyenDoi(CNhanVien nhanVien)
         {
@@ -31,7 +32,7 @@
                 MaPb = nhanVien.MaPb,
                 Sdt = nhanVien.Sdt,
                 DiaChi = nhanVien.DiaChi,
-                MaCa = nhanVien.MaCa
+                
             };
         }
         public static CNhanVien ChuyenDoi(NhanVien nhanVien)
@@ -46,7 +47,7 @@
                 MaPb = nhanVien.MaPb,
                 Sdt = nhanVien.Sdt,
                 DiaChi = nhanVien.DiaChi,
-                MaCa = nhanVien.MaCa
+                
             };
         }
     }

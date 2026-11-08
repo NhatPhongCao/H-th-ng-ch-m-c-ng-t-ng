@@ -1,6 +1,6 @@
 ﻿namespace He_Thong_Cham_Cong.Models
 {
-    public class CVectorKhuonMat
+    public class CKhuonMat
     {
         public int MaVector { get; set; }
 
@@ -8,12 +8,11 @@
 
         public string Vector { get; set; } = null!;
 
-        public DateTime NgayTao { get; set; } 
+        public DateTime NgayTao { get; set; }
 
-        public virtual NhanVien MaNvNavigation { get; set; } = null!;
-        public static VectorKhuonMat ChuyenDoi(CVectorKhuonMat vector)
+        public static KhuonMat ChuyenDoi(CKhuonMat vector)
         {
-            return new VectorKhuonMat
+            return new KhuonMat
             {
                 MaVector = vector.MaVector,
                 MaNv = vector.MaNv,

@@ -14,7 +14,7 @@ namespace He_Thong_Cham_Cong.Controllers
         }
         public async Task<IActionResult> ChiTiet(string id)
         {
-            List<NhanVien> ds = await db.NhanViens.Include(nv => nv.MaCaNavigation).Where(maca => maca.MaCa == id).ToListAsync();
+            List<NhanVien> ds = await db.NhanViens.ToListAsync();
             ViewBag.soLuong = ds.Count();
             return View(ds);
         }

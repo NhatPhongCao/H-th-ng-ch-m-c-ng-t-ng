@@ -41,7 +41,7 @@
         </tr>
         <tr>
             <td class="col-2">Giới Tính:</td>
-            <td class="col-10">@(Model.GioiTinh?"Nam":"Nu")</td>
+            <td class="col-10">@Model.GioiTinh</td>
         </tr>
         <tr>
             <td class="col-2">SDT:</td>
@@ -55,20 +55,13 @@
             <td class="col-2">Địa chỉ:</td>
             <td class="col-10">@Model.DiaChi</td>
         </tr>
-        <tr>
-            <td class="col-2">Ca lam viec:</td>
-            <td class="col-10">
-                @(Model.MaCaNavigation != null
-                    ? $"{Model.MaCaNavigation.GioBatDau} : {Model.MaCaNavigation.GioKetThuc}":""
-            )
-            </td>
-        </tr>
+       
     </table>
     <div class="option" display="flex">
         <a class="btn btn-danger" asp-action="CanhBao" asp-route-id="@Model.MaNv" >Xóa Nhân viên</a>
         <a class="btn btn-success" asp-action="FormCapNhat" asp-route-id="@Model.MaNv">Cập nhật thông tin</a>
-        <a class="btn btn-dark" asp-controller="VectorKhuonMat" asp-action="Index" asp-route-id="@Model.MaNv">Thiết lập hồ sơ khuôn mặt</a>
-        <a class="btn btn-primary"  asp-action="ThietLapCaLam" asp-route-id="@Model.MaNv">Thiet lap ca lam viec</a>
+        <a class="btn btn-dark" asp-controller="KhuonMat" asp-action="Index" asp-route-id="@Model.MaNv">Thiết lập hồ sơ khuôn mặt</a>
+        
     </div>
    
 </body>

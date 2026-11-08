@@ -19,19 +19,19 @@ public partial class NhanVien
 
     public string Sdt { get; set; } = null!;
 
-    public bool GioiTinh { get; set; }
+    public string? MaCv { get; set; }
 
-    public string? MaCa { get; set; }
+    public string? GioiTinh { get; set; }
 
-    public virtual ICollection<LichSuChamCong> LichSuChamCongs { get; set; } = new List<LichSuChamCong>();
+    public virtual ICollection<KhieuNai> KhieuNaiManvNavigations { get; set; } = new List<KhieuNai>();
 
-    public virtual CaLamViec? MaCaNavigation { get; set; }
+    public virtual ICollection<KhieuNai> KhieuNaiNguoiDuyetNavigations { get; set; } = new List<KhieuNai>();
 
-    public virtual PhongBan MaPbNavigation { get; set; } = null!;
+    public virtual ICollection<KhuonMat> KhuonMats { get; set; } = new List<KhuonMat>();
 
-    public virtual ICollection<PhongBan> PhongBans { get; set; } = new List<PhongBan>();
+    public virtual ChucVu? MaCvNavigation { get; set; }
+
+    public virtual ICollection<PhanCong> PhanCongs { get; set; } = new List<PhanCong>();
 
     public virtual TaiKhoan? TaiKhoan { get; set; }
-
-    public virtual ICollection<VectorKhuonMat> VectorKhuonMats { get; set; } = new List<VectorKhuonMat>();
 }

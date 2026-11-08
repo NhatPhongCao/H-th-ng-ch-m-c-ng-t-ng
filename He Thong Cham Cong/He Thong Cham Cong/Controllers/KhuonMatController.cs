@@ -7,12 +7,12 @@ using System.Xml;
 
 namespace He_Thong_Cham_Cong.Controllers
 {
-    public class VectorKhuonMatController : Controller
+    public class KhuonMatController : Controller
     {
         HeThongChamCongContext db = new HeThongChamCongContext();
         FaceService dichVu;
         
-        public VectorKhuonMatController(FaceService DichVu, HeThongChamCongContext DB)
+        public KhuonMatController(FaceService DichVu, HeThongChamCongContext DB)
         {
             dichVu = DichVu;
             db = DB;
@@ -20,7 +20,7 @@ namespace He_Thong_Cham_Cong.Controllers
         
         public async Task<IActionResult> Index(string id)
         {
-            List<VectorKhuonMat> ds = await db.VectorKhuonMats.Include(nv => nv.MaNvNavigation).Where(nv=>nv.MaNv==id).ToListAsync();
+            List<KhuonMat> ds = await db.KhuonMats.Include(nv => nv.MaNvNavigation).Where(nv=>nv.MaNv==id).ToListAsync();
             
             
             ViewBag.ID = id;
@@ -28,7 +28,7 @@ namespace He_Thong_Cham_Cong.Controllers
         }
         public async Task<IActionResult> FormThem(string id)
         {
-            CVectorKhuonMat v = new CVectorKhuonMat
+            CKhuonMat v = new CKhuonMat
             {
                 MaNv = id
 
@@ -38,10 +38,9 @@ namespace He_Thong_Cham_Cong.Controllers
 
             return View(v);
         }
-        public async Task<IActionResult> Them(CVectorKhuonMat v, IFormFile fileAnh)
+        public async Task<IActionResult> Them(CKhuonMat v, IFormFile fileAnh)
         {
-            ModelState.Remove("Vector");
-            ModelState.Remove("MaNvNavigation");
+            
             if (fileAnh == null || fileAnh.Length == 0)
             {
                 ModelState.AddModelError("", "Ảnh không hợp lệ");
@@ -52,27 +51,30 @@ namespace He_Thong_Cham_Cong.Controllers
                 string chuoiVector = dichVu.TrichXuatVector(fileAnh);
                 v.Vector = chuoiVector;
                 v.NgayTao = DateTime.Now;
+                
 
-                await db.VectorKhuonMats.AddAsync(CVectorKhuonMat.ChuyenDoi(v));
+                await db.KhuonMats.AddAsync(CKhuonMat.ChuyenDoi(v));
                 await db.SaveChangesAsync();
                 
             }
             catch(InvalidCastException ex)
             {
                 ModelState.AddModelError("", ex.Message);
+                return View("FormThem", v);
             }
             catch(Exception ex)
             {
                 ModelState.AddModelError("", "Đã xảy ra lỗi khi lưu: " + ex.Message);
+                return View("FormThem", v);
             }
             return RedirectToAction("Index", new { id = v.MaNv });
         }
         public async Task<IActionResult> Xoa(int id)
         {
-            VectorKhuonMat? v = await db.VectorKhuonMats.FindAsync(id);
+            KhuonMat? v = await db.KhuonMats.FindAsync(id);
             if (v != null)
             {
-                db.VectorKhuonMats.Remove(v);
+                db.KhuonMats.Remove(v);
                 db.SaveChanges();
             }
             return RedirectToAction("Index",new NhanVien { MaNv=v.MaNv});
