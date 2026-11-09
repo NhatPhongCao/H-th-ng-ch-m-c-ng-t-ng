@@ -1,0 +1,41 @@
+@model He_Thong_Cham_Cong.ViewModels.SuaNhatKyChamCongViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Sửa nhật ký chấm công";
+}
+
+<h2>Sửa nhật ký chấm công</h2>
+
+<form asp-action="Sua"
+      asp-route-maNv="@Model.MaNv"
+      asp-route-ngayLamViec="@Model.NgayLamViec.ToString("yyyy-MM-dd")"
+      method="post"
+      class="card card-body">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <dl class="row">
+        <dt class="col-sm-3">Nhân viên</dt>
+        <dd class="col-sm-9">@Model.HoTen (@Model.MaNv)</dd>
+        <dt class="col-sm-3">Ngày làm việc</dt>
+        <dd class="col-sm-9">@Model.NgayLamViec.ToString("dd/MM/yyyy")</dd>
+        <dt class="col-sm-3">Ca</dt>
+        <dd class="col-sm-9">@Model.MaCa</dd>
+        <dt class="col-sm-3">Giờ vào</dt>
+        <dd class="col-sm-9">@Model.ThoiGianVaoThucTe.ToString("dd/MM/yyyy HH:mm")</dd>
+        <dt class="col-sm-3">Giờ ra</dt>
+        <dd class="col-sm-9">@(Model.ThoiGianRaThucTe?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa chấm công ra")</dd>
+    </dl>
+    <div class="mb-3">
+        <label asp-for="TrangThai" class="form-label">Trạng thái</label>
+        <select asp-for="TrangThai" asp-items="Model.DanhSachTrangThai" class="form-select"></select>
+        <span asp-validation-for="TrangThai" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="GhiChu" class="form-label">Ghi chú</label>
+        <textarea asp-for="GhiChu" maxlength="255" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="GhiChu" class="text-danger"></span>
+    </div>
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+    </div>
+</form>

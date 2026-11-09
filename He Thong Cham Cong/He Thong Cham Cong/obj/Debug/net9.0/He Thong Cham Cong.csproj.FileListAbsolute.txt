@@ -254,3 +254,4 @@ D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\
 D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\obj\Debug\net9.0\He Thong Cham Cong.pdb
 D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\obj\Debug\net9.0\He Thong Cham Cong.genruntimeconfig.cache
 D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\obj\Debug\net9.0\ref\He Thong Cham Cong.dll
+D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\obj\Debug\net9.0\compressed\94oimbyfby-{0}-uhmri6oo3v-uhmri6oo3v.gz

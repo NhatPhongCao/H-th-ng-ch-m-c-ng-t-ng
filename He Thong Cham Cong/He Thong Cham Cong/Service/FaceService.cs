@@ -71,5 +71,43 @@ namespace He_Thong_Cham_Cong.Service
 
             return JsonSerializer.Serialize(vector);
         }
+
+        public double? TinhDoTuongDong(string? vectorDaLuu, string vectorMoi)
+        {
+            if (string.IsNullOrWhiteSpace(vectorDaLuu) || string.IsNullOrWhiteSpace(vectorMoi))
+            {
+                return null;
+            }
+
+            float[]? daLuu;
+            float[]? moi;
+            try
+            {
+                daLuu = JsonSerializer.Deserialize<float[]>(vectorDaLuu);
+                moi = JsonSerializer.Deserialize<float[]>(vectorMoi);
+            }
+            catch (JsonException)
+            {
+                return null;
+            }
+
+            if (daLuu is null || moi is null || daLuu.Length == 0 || daLuu.Length != moi.Length)
+            {
+                return null;
+            }
+
+            double tongSaiKhac = 0;
+            for (int i = 0; i < daLuu.Length; i++)
+            {
+                if (!float.IsFinite(daLuu[i]) || !float.IsFinite(moi[i]))
+                {
+                    return null;
+                }
+
+                tongSaiKhac += Math.Abs(daLuu[i] - moi[i]);
+            }
+
+            return Math.Clamp((1.0 - tongSaiKhac / daLuu.Length) * 100.0, 0.0, 100.0);
+        }
     }
 }

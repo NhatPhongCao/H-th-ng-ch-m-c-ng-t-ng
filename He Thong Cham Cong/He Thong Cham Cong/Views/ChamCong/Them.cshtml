@@ -1,0 +1,56 @@
+@model He_Thong_Cham_Cong.ViewModels.TaoNhatKyChamCongViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Thêm nhật ký chấm công";
+}
+
+<h2>Thêm nhật ký chấm công</h2>
+
+<form asp-action="LuuThuCong" method="post" class="card card-body">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="MaNv" class="form-label">Nhân viên</label>
+            <select asp-for="MaNv" asp-items="Model.DanhSachNhanVien" class="form-select">
+                <option value="">-- Chọn nhân viên --</option>
+            </select>
+            <span asp-validation-for="MaNv" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="MaCa" class="form-label">Ca làm</label>
+            <select asp-for="MaCa" asp-items="Model.DanhSachCa" class="form-select">
+                <option value="">-- Chọn ca --</option>
+            </select>
+            <span asp-validation-for="MaCa" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="NgayLamViec" class="form-label">Ngày làm việc</label>
+            <input asp-for="NgayLamViec" type="date" class="form-control" />
+            <span asp-validation-for="NgayLamViec" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="ThoiGianVaoThucTe" class="form-label">Giờ vào thực tế</label>
+            <input asp-for="ThoiGianVaoThucTe" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+            <span asp-validation-for="ThoiGianVaoThucTe" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="ThoiGianRaThucTe" class="form-label">Giờ ra thực tế</label>
+            <input asp-for="ThoiGianRaThucTe" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+            <span asp-validation-for="ThoiGianRaThucTe" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="TrangThai" class="form-label">Trạng thái</label>
+            <select asp-for="TrangThai" asp-items="Model.DanhSachTrangThai" class="form-select"></select>
+            <span asp-validation-for="TrangThai" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="GhiChu" class="form-label">Ghi chú</label>
+            <textarea asp-for="GhiChu" maxlength="255" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="GhiChu" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-success">Lưu nhật ký</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+    </div>
+</form>

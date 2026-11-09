@@ -32,11 +32,39 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="CaLam" asp-action="Index">Ca làm việc</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="ChamCong" asp-action="Index">Nhật ký chấm công</a>
+                        </li>
                     </ul>
+                    <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#cameraChamCongModal">
+                        Chấm công bằng camera
+                    </button>
                 </div>
             </div>
         </nav>
     </header>
+    <div class="modal fade" id="cameraChamCongModal" tabindex="-1" aria-labelledby="cameraChamCongTitle" aria-hidden="true" data-url="@Url.Action("ChamCongTuDong", "ChamCong")">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cameraChamCongTitle">Chấm công bằng nhận diện khuôn mặt</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="cameraChamCongMessage" class="mb-2" role="status" aria-live="polite">Cho phép truy cập camera để bắt đầu.</p>
+                    <video id="cameraChamCongVideo" class="w-100 rounded bg-dark" autoplay muted playsinline></video>
+                    <canvas id="cameraChamCongCanvas" class="d-none"></canvas>
+                    <form id="cameraChamCongTokenForm" class="d-none">
+                        @Html.AntiForgeryToken()
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="cameraChamCongCapture" class="btn btn-success">Chụp và chấm công</button>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
@@ -51,6 +79,7 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/chamcong.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

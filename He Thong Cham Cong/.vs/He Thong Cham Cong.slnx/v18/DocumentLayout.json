@@ -3,24 +3,103 @@
   "WorkspaceRootPath": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\models\\nhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\models\\nhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\views\\chamcong\\sua.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\views\\chamcong\\sua.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\views\\chamcong\\them.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\views\\chamcong\\them.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\views\\chamcong\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\views\\chamcong\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\viewmodels\\nhatkychamcongviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\viewmodels\\nhatkychamcongviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\models\\attendancestatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\models\\attendancestatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\service\\faceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\service\\faceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\models\\hethongchamcongcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\models\\hethongchamcongcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\controllers\\chamcongcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\controllers\\chamcongcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\wwwroot\\js\\chamcong.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\wwwroot\\js\\chamcong.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\controllers\\phancongcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\controllers\\phancongcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\views\\phancong\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\views\\phancong\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\views\\calam\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\views\\calam\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\controllers\\calamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\controllers\\calamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\views\\phancong\\formthietlap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\views\\phancong\\formthietlap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\viewmodels\\thietlapcalamviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\viewmodels\\thietlapcalamviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\HP\\.copilot\\plans\\plan-implement-shift-assignment-over-a-date-range.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownSecurePreview"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\views\\nhanvien\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\views\\nhanvien\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\views\\calam\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\views\\calam\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\controllers\\khuonmatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\controllers\\khuonmatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\controllers\\nhanviencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\controllers\\nhanviencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\models\\phancong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\models\\phancong.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\models\\nhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\models\\nhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\he thong cham cong.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\he thong cham cong.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\views\\nhanvien\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\views\\nhanvien\\chitiet.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\controllers\\khuonmatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\controllers\\khuonmatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\views\\khuonmat\\formthem.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -35,16 +114,8 @@
       "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\models\\khuonmat.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\models\\hethongchamcongcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\models\\hethongchamcongcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\views\\nhanvien\\formthem.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\views\\nhanvien\\formthem.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\views\\khuonmat\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -59,28 +130,8 @@
       "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\views\\nhanvien\\formcapnhat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\controllers\\nhanviencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\controllers\\nhanviencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\controllers\\calamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\controllers\\calamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\models\\cnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\models\\cnhanvien.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\he thong cham cong.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\he thong cham cong.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\service\\faceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\service\\faceservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\views\\calam\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\views\\calam\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -89,10 +140,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\models\\calamviec.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\models\\calamviec.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|solutionrelative:he thong cham cong\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1D712759-6539-1A9F-4840-BAECD3FFEA6D}|He Thong Cham Cong\\He Thong Cham Cong.csproj|d:\\workspace\\do an\\h-th-ng-ch-m-c-ng-t-ng\\he thong cham cong\\he thong cham cong\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -118,220 +165,212 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 4,
           "Children": [
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{c6f34f0d-7ae5-4f3a-be61-fe0c21ae9eb8}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "ChiTiet.cshtml",
-              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\CaLam\\ChiTiet.cshtml",
-              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\CaLam\\ChiTiet.cshtml",
-              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\CaLam\\ChiTiet.cshtml",
-              "RelativeToolTip": "He Thong Cham Cong\\Views\\CaLam\\ChiTiet.cshtml",
-              "ViewState": "AgIAABMAAAAAAAAAAAAmwCkAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-10-30T16:05:12.847Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "KhuonMatController.cs",
-              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Controllers\\KhuonMatController.cs",
-              "RelativeDocumentMoniker": "He Thong Cham Cong\\Controllers\\KhuonMatController.cs",
-              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Controllers\\KhuonMatController.cs",
-              "RelativeToolTip": "He Thong Cham Cong\\Controllers\\KhuonMatController.cs",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAmwEUAAABCAAAAAAAAAA==",
+              "Title": "AttendanceStatus.cs",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\AttendanceStatus.cs",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Models\\AttendanceStatus.cs",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\AttendanceStatus.cs",
+              "RelativeToolTip": "He Thong Cham Cong\\Models\\AttendanceStatus.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-29T14:03:43.678Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\Index.cshtml",
-              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\NhanVien\\Index.cshtml",
-              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\Index.cshtml",
-              "RelativeToolTip": "He Thong Cham Cong\\Views\\NhanVien\\Index.cshtml",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAuwBMAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-10-29T07:22:51.165Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "KhuonMat.cs",
-              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\KhuonMat.cs",
-              "RelativeDocumentMoniker": "He Thong Cham Cong\\Models\\KhuonMat.cs",
-              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\KhuonMat.cs",
-              "RelativeToolTip": "He Thong Cham Cong\\Models\\KhuonMat.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-08T08:11:54.203Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "NhanVien.cs",
-              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\NhanVien.cs",
-              "RelativeDocumentMoniker": "He Thong Cham Cong\\Models\\NhanVien.cs",
-              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\NhanVien.cs",
-              "RelativeToolTip": "He Thong Cham Cong\\Models\\NhanVien.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-29T09:44:27.577Z",
+              "WhenOpened": "2026-11-09T09:50:50.281Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "ChiTiet.cshtml",
-              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\ChiTiet.cshtml",
-              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\NhanVien\\ChiTiet.cshtml",
-              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\ChiTiet.cshtml",
-              "RelativeToolTip": "He Thong Cham Cong\\Views\\NhanVien\\ChiTiet.cshtml",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAuwD8AAAAIAAAAAAAAAA==",
+              "Title": "NhatKyChamCongViewModels.cs",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\ViewModels\\NhatKyChamCongViewModels.cs",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\ViewModels\\NhatKyChamCongViewModels.cs",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\ViewModels\\NhatKyChamCongViewModels.cs",
+              "RelativeToolTip": "He Thong Cham Cong\\ViewModels\\NhatKyChamCongViewModels.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-09T09:53:30.14Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\ChamCong\\Index.cshtml",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\ChamCong\\Index.cshtml",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\ChamCong\\Index.cshtml",
+              "RelativeToolTip": "He Thong Cham Cong\\Views\\ChamCong\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAE8AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-10-29T07:36:43.853Z",
+              "WhenOpened": "2026-11-09T09:54:57.819Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Them.cshtml",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\ChamCong\\Them.cshtml",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\ChamCong\\Them.cshtml",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\ChamCong\\Them.cshtml",
+              "RelativeToolTip": "He Thong Cham Cong\\Views\\ChamCong\\Them.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-09T09:55:08.392Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Sua.cshtml",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\ChamCong\\Sua.cshtml",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\ChamCong\\Sua.cshtml",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\ChamCong\\Sua.cshtml",
+              "RelativeToolTip": "He Thong Cham Cong\\Views\\ChamCong\\Sua.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAACkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-09T09:55:26.017Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "FormThem.cshtml",
-              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\KhuonMat\\FormThem.cshtml",
-              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\KhuonMat\\FormThem.cshtml",
-              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\KhuonMat\\FormThem.cshtml",
-              "RelativeToolTip": "He Thong Cham Cong\\Views\\KhuonMat\\FormThem.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-10-29T14:51:41.046Z",
+              "Title": "FaceService.cs",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Service\\FaceService.cs",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Service\\FaceService.cs",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Service\\FaceService.cs",
+              "RelativeToolTip": "He Thong Cham Cong\\Service\\FaceService.cs",
+              "ViewState": "AgIAAFwAAAAAAAAAAAAQwEQAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-28T13:56:32.899Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "CKhuonMat.cs",
-              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\CKhuonMat.cs",
-              "RelativeDocumentMoniker": "He Thong Cham Cong\\Models\\CKhuonMat.cs",
-              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\CKhuonMat.cs",
-              "RelativeToolTip": "He Thong Cham Cong\\Models\\CKhuonMat.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-29T14:57:13.972Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
               "Title": "HeThongChamCongContext.cs",
               "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\HeThongChamCongContext.cs",
               "RelativeDocumentMoniker": "He Thong Cham Cong\\Models\\HeThongChamCongContext.cs",
               "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\HeThongChamCongContext.cs",
               "RelativeToolTip": "He Thong Cham Cong\\Models\\HeThongChamCongContext.cs",
-              "ViewState": "AgIAAGYAAAAAAAAAAAAiwGcAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAABwAAAAAAAAAAAAawGsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-29T07:12:12.576Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "FormThem.cshtml",
-              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\FormThem.cshtml",
-              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\NhanVien\\FormThem.cshtml",
-              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\FormThem.cshtml",
-              "RelativeToolTip": "He Thong Cham Cong\\Views\\NhanVien\\FormThem.cshtml",
-              "ViewState": "AgIAACcAAAAAAAAAAAAAADUAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-10-29T09:58:07.638Z",
+              "DocumentIndex": 7,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\appsettings.json",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\appsettings.json",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\appsettings.json",
+              "RelativeToolTip": "He Thong Cham Cong\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-29T16:15:57.946Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 8,
+              "Title": "ChamCongController.cs",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Controllers\\ChamCongController.cs",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Controllers\\ChamCongController.cs",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Controllers\\ChamCongController.cs",
+              "RelativeToolTip": "He Thong Cham Cong\\Controllers\\ChamCongController.cs",
+              "ViewState": "AgIAAAYBAAAAAAAAAAAlwJ8BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-09T09:52:32.578Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\Shared\\_Layout.cshtml",
               "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\Shared\\_Layout.cshtml",
               "RelativeToolTip": "He Thong Cham Cong\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAAACAAAABbAAAAAAAAAA==",
+              "ViewState": "AgIAABkAAAAAAAAAAAAlwCAAAABbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-10-28T13:37:36.933Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "chamcong.js",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\wwwroot\\js\\chamcong.js",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\wwwroot\\js\\chamcong.js",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\wwwroot\\js\\chamcong.js",
+              "RelativeToolTip": "He Thong Cham Cong\\wwwroot\\js\\chamcong.js",
+              "ViewState": "AgIAADYAAAAAAAAAAAAlwEwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-11-09T10:01:53.989Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 11,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\KhuonMat\\Index.cshtml",
-              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\KhuonMat\\Index.cshtml",
-              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\KhuonMat\\Index.cshtml",
-              "RelativeToolTip": "He Thong Cham Cong\\Views\\KhuonMat\\Index.cshtml",
-              "ViewState": "AgIAABIAAAAAAAAAAAAAAAAAAAATAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-10-29T14:16:13.666Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "ThietLapCaLam.cshtml",
-              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\ThietLapCaLam.cshtml",
-              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\NhanVien\\ThietLapCaLam.cshtml",
-              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\ThietLapCaLam.cshtml",
-              "RelativeToolTip": "He Thong Cham Cong\\Views\\NhanVien\\ThietLapCaLam.cshtml",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAuwBkAAAALAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-10-30T11:36:35.763Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "FormCapNhat.cshtml",
-              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\FormCapNhat.cshtml",
-              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\NhanVien\\FormCapNhat.cshtml",
-              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\FormCapNhat.cshtml",
-              "RelativeToolTip": "He Thong Cham Cong\\Views\\NhanVien\\FormCapNhat.cshtml",
-              "ViewState": "AgIAACgAAAAAAAAAAAAuwD4AAAAHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-10-29T11:32:39.105Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "NhanVienController.cs",
-              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Controllers\\NhanVienController.cs",
-              "RelativeDocumentMoniker": "He Thong Cham Cong\\Controllers\\NhanVienController.cs",
-              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Controllers\\NhanVienController.cs",
-              "RelativeToolTip": "He Thong Cham Cong\\Controllers\\NhanVienController.cs",
-              "ViewState": "AgIAAHkAAAAAAAAAAAAiwIQAAAAIAAAAAAAAAA==",
+              "Title": "PhanCongController.cs",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Controllers\\PhanCongController.cs",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Controllers\\PhanCongController.cs",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Controllers\\PhanCongController.cs",
+              "RelativeToolTip": "He Thong Cham Cong\\Controllers\\PhanCongController.cs",
+              "ViewState": "AgIAAF4AAAAAAAAAAAAuwF8AAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-29T07:15:03.167Z",
+              "WhenOpened": "2026-11-09T06:18:32.596Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 15,
+              "Title": "FormThietLap.cshtml",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\PhanCong\\FormThietLap.cshtml",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\PhanCong\\FormThietLap.cshtml",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\PhanCong\\FormThietLap.cshtml",
+              "RelativeToolTip": "He Thong Cham Cong\\Views\\PhanCong\\FormThietLap.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAACgAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-09T07:48:08.873Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\PhanCong\\Index.cshtml",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\PhanCong\\Index.cshtml",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\PhanCong\\Index.cshtml",
+              "RelativeToolTip": "He Thong Cham Cong\\Views\\PhanCong\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-30T16:05:12.847Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\CaLam\\Index.cshtml",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\CaLam\\Index.cshtml",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\CaLam\\Index.cshtml",
+              "RelativeToolTip": "He Thong Cham Cong\\Views\\CaLam\\Index.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAB8AAACBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-30T15:54:23.491Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
               "Title": "CaLamController.cs",
               "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Controllers\\CaLamController.cs",
               "RelativeDocumentMoniker": "He Thong Cham Cong\\Controllers\\CaLamController.cs",
               "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Controllers\\CaLamController.cs",
               "RelativeToolTip": "He Thong Cham Cong\\Controllers\\CaLamController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAmwBAAAABBAAAAAAAAAA==",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAwBoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-30T15:51:16.97Z",
               "EditorCaption": ""
@@ -339,6 +378,203 @@
             {
               "$type": "Document",
               "DocumentIndex": 16,
+              "Title": "ThietLapCaLamViewModel.cs",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\ViewModels\\ThietLapCaLamViewModel.cs",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\ViewModels\\ThietLapCaLamViewModel.cs",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\ViewModels\\ThietLapCaLamViewModel.cs",
+              "RelativeToolTip": "He Thong Cham Cong\\ViewModels\\ThietLapCaLamViewModel.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAcwBoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-09T07:46:35.729Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "plan-implement-shift-assignment-over-a-date-range.md [Preview]",
+              "DocumentMoniker": "C:\\Users\\HP\\.copilot\\plans\\plan-implement-shift-assignment-over-a-date-range.md",
+              "ToolTip": "C:\\Users\\HP\\.copilot\\plans\\plan-implement-shift-assignment-over-a-date-range.md [Preview]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-11-09T07:49:44.554Z",
+              "EditorCaption": " [Preview]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "NhanVienController.cs",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Controllers\\NhanVienController.cs",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Controllers\\NhanVienController.cs",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Controllers\\NhanVienController.cs",
+              "RelativeToolTip": "He Thong Cham Cong\\Controllers\\NhanVienController.cs",
+              "ViewState": "AgIAAHIAAAAAAAAAAAAIwIQAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-29T07:15:03.167Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "KhuonMatController.cs",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Controllers\\KhuonMatController.cs",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Controllers\\KhuonMatController.cs",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Controllers\\KhuonMatController.cs",
+              "RelativeToolTip": "He Thong Cham Cong\\Controllers\\KhuonMatController.cs",
+              "ViewState": "AgIAAEMAAAAAAAAAAADwv08AAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-29T14:03:43.678Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\Index.cshtml",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\NhanVien\\Index.cshtml",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\Index.cshtml",
+              "RelativeToolTip": "He Thong Cham Cong\\Views\\NhanVien\\Index.cshtml",
+              "ViewState": "AgIAABMAAAAAAAAAAAAuwCYAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-29T07:22:51.165Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "PhanCong.cs",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\PhanCong.cs",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Models\\PhanCong.cs",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\PhanCong.cs",
+              "RelativeToolTip": "He Thong Cham Cong\\Models\\PhanCong.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAzwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-09T06:18:05.499Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "NhanVien.cs",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\NhanVien.cs",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Models\\NhanVien.cs",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\NhanVien.cs",
+              "RelativeToolTip": "He Thong Cham Cong\\Models\\NhanVien.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-29T09:44:27.577Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "He Thong Cham Cong.csproj",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\He Thong Cham Cong.csproj",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\He Thong Cham Cong.csproj",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\He Thong Cham Cong.csproj",
+              "RelativeToolTip": "He Thong Cham Cong\\He Thong Cham Cong.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-10-29T13:43:59.395Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "ChiTiet.cshtml",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\ChiTiet.cshtml",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\NhanVien\\ChiTiet.cshtml",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\ChiTiet.cshtml",
+              "RelativeToolTip": "He Thong Cham Cong\\Views\\NhanVien\\ChiTiet.cshtml",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAuwD8AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-29T07:36:43.853Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "KhuonMat.cs",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\KhuonMat.cs",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Models\\KhuonMat.cs",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\KhuonMat.cs",
+              "RelativeToolTip": "He Thong Cham Cong\\Models\\KhuonMat.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-08T08:11:54.203Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "FormThem.cshtml",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\KhuonMat\\FormThem.cshtml",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\KhuonMat\\FormThem.cshtml",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\KhuonMat\\FormThem.cshtml",
+              "RelativeToolTip": "He Thong Cham Cong\\Views\\KhuonMat\\FormThem.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-29T14:51:41.046Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "CKhuonMat.cs",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\CKhuonMat.cs",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Models\\CKhuonMat.cs",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\CKhuonMat.cs",
+              "RelativeToolTip": "He Thong Cham Cong\\Models\\CKhuonMat.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-29T14:57:13.972Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "FormThem.cshtml",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\FormThem.cshtml",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\NhanVien\\FormThem.cshtml",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\FormThem.cshtml",
+              "RelativeToolTip": "He Thong Cham Cong\\Views\\NhanVien\\FormThem.cshtml",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAADUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-29T09:58:07.638Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\KhuonMat\\Index.cshtml",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\KhuonMat\\Index.cshtml",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\KhuonMat\\Index.cshtml",
+              "RelativeToolTip": "He Thong Cham Cong\\Views\\KhuonMat\\Index.cshtml",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAAAAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-29T14:16:13.666Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "ThietLapCaLam.cshtml",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\ThietLapCaLam.cshtml",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\NhanVien\\ThietLapCaLam.cshtml",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\ThietLapCaLam.cshtml",
+              "RelativeToolTip": "He Thong Cham Cong\\Views\\NhanVien\\ThietLapCaLam.cshtml",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAuwBkAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-30T11:36:35.763Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "FormCapNhat.cshtml",
+              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\FormCapNhat.cshtml",
+              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\NhanVien\\FormCapNhat.cshtml",
+              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\NhanVien\\FormCapNhat.cshtml",
+              "RelativeToolTip": "He Thong Cham Cong\\Views\\NhanVien\\FormCapNhat.cshtml",
+              "ViewState": "AgIAACgAAAAAAAAAAAAuwD4AAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-29T11:32:39.105Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
               "Title": "CNhanVien.cs",
               "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\CNhanVien.cs",
               "RelativeDocumentMoniker": "He Thong Cham Cong\\Models\\CNhanVien.cs",
@@ -346,49 +582,11 @@
               "RelativeToolTip": "He Thong Cham Cong\\Models\\CNhanVien.cs",
               "ViewState": "AgIAAB0AAAAAAAAAAAAUwDEAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-29T10:39:49.992Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-29T10:39:49.992Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "He Thong Cham Cong.csproj",
-              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\He Thong Cham Cong.csproj",
-              "RelativeDocumentMoniker": "He Thong Cham Cong\\He Thong Cham Cong.csproj",
-              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\He Thong Cham Cong.csproj",
-              "RelativeToolTip": "He Thong Cham Cong\\He Thong Cham Cong.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-10-29T13:43:59.395Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "FaceService.cs",
-              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Service\\FaceService.cs",
-              "RelativeDocumentMoniker": "He Thong Cham Cong\\Service\\FaceService.cs",
-              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Service\\FaceService.cs",
-              "RelativeToolTip": "He Thong Cham Cong\\Service\\FaceService.cs",
-              "ViewState": "AgIAACYAAAAAAAAAAAAgwEQAAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-28T13:56:32.899Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\CaLam\\Index.cshtml",
-              "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\CaLam\\Index.cshtml",
-              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\CaLam\\Index.cshtml",
-              "RelativeToolTip": "He Thong Cham Cong\\Views\\CaLam\\Index.cshtml",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAAB4AAAByAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-10-30T15:54:23.491Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 33,
               "Title": "HomeController.cs",
               "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "He Thong Cham Cong\\Controllers\\HomeController.cs",
@@ -400,7 +598,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 34,
               "Title": "CaLamViec.cs",
               "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Models\\CaLamViec.cs",
               "RelativeDocumentMoniker": "He Thong Cham Cong\\Models\\CaLamViec.cs",
@@ -412,7 +610,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 35,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Program.cs",
               "RelativeDocumentMoniker": "He Thong Cham Cong\\Program.cs",
@@ -424,19 +622,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\appsettings.json",
-              "RelativeDocumentMoniker": "He Thong Cham Cong\\appsettings.json",
-              "ToolTip": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\appsettings.json",
-              "RelativeToolTip": "He Thong Cham Cong\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-10-29T16:15:57.946Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 36,
               "Title": "site.js",
               "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\wwwroot\\js\\site.js",
               "RelativeDocumentMoniker": "He Thong Cham Cong\\wwwroot\\js\\site.js",
@@ -448,7 +634,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 37,
               "Title": "_ViewImports.cshtml",
               "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\Views\\_ViewImports.cshtml",
               "RelativeDocumentMoniker": "He Thong Cham Cong\\Views\\_ViewImports.cshtml",
@@ -460,7 +646,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 38,
               "Title": "haarcascade_frontalface_default.xml",
               "DocumentMoniker": "D:\\workspace\\Do An\\H-th-ng-ch-m-c-ng-t-ng\\He Thong Cham Cong\\He Thong Cham Cong\\wwwroot\\models\\haarcascade_frontalface_default.xml",
               "RelativeDocumentMoniker": "He Thong Cham Cong\\wwwroot\\models\\haarcascade_frontalface_default.xml",

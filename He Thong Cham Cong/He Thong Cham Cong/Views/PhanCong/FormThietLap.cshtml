@@ -1,0 +1,78 @@
+@model He_Thong_Cham_Cong.ViewModels.ThietLapCaLamViewModel
+@{
+    Layout = "~/Views/Shared/_layout.cshtml";
+    ViewData["Title"] = "Thiết lập ca làm";
+}
+
+<h2>Thiết lập ca làm</h2>
+
+<form asp-controller="PhanCong" asp-action="FormThietLap" method="get" class="card card-body mb-4">
+   
+    <div class="row g-3 align-items-end">
+        <div class="col-md-3">
+            <label asp-for="NgayBatDau" class="form-label">Ngày bắt đầu</label>
+            <input asp-for="NgayBatDau" type="date" class="form-control" />
+            <span asp-validation-for="NgayBatDau" class="text-danger"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="NgayKetThuc" class="form-label">Ngày kết thúc</label>
+            <input asp-for="NgayKetThuc" type="date" class="form-control" />
+            <span asp-validation-for="NgayKetThuc" class="text-danger"></span>
+        </div>
+        <div class="col-md-3">
+            <label asp-for="MaCa" class="form-label">Ca làm</label>
+            <select asp-for="MaCa" asp-items="Model.DanhSachCa" class="form-select">
+                <option value="">-- Chọn ca làm --</option>
+            </select>
+            <span asp-validation-for="MaCa" class="text-danger"></span>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary">Tải nhân viên chưa có ca</button>
+        </div>
+    </div>
+</form>
+
+@if (Model.DaTaiDanhSachNhanVien)
+{
+    <form asp-controller="PhanCong" asp-action="LuuThietLap" method="post">
+        <input type="hidden" asp-for="NgayBatDau" />
+        <input type="hidden" asp-for="NgayKetThuc" />
+        <input type="hidden" asp-for="MaCa" />
+        <div asp-validation-for="MaNhanViens" class="text-danger"></div>
+
+        @if (Model.DanhSachNhanVien.Any())
+        {
+            <div class="mb-3">
+                <strong>Chọn nhân viên cần phân công </strong>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th>Chọn</th>
+                            <th>Mã nhân viên</th>
+                            <th>Họ và tên</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var nhanVien in Model.DanhSachNhanVien)
+                        {
+                            <tr>
+                                <td>
+                                    <input class="form-check-input" type="checkbox" name="MaNhanViens" value="@nhanVien.MaNv" checked="@Model.MaNhanViens.Contains(nhanVien.MaNv)" />
+                                </td>
+                                <td>@nhanVien.MaNv</td>
+                                <td>@nhanVien.HoTen</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <button type="submit" class="btn btn-success">Lưu phân công</button>
+        }
+        else
+        {
+            <div class="alert alert-info">Không còn nhân viên chưa có ca làm trong khoảng thời gian này.</div>
+        }
+    </form>
+}

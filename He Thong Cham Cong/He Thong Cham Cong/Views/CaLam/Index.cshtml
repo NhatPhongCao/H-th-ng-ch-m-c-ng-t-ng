@@ -21,6 +21,7 @@
             </tr>
         </thead>
         <tbody>
+            
             @foreach(CaLamViec item in Model)
                 {
                     <tr>
@@ -28,10 +29,12 @@
                         <td>@item.GioBatDau</td>
                         <td>@item.GioKetThuc</td>
                         <td>
-                        <a class="btn btn-outline-primary" asp-action="ChiTiet" asp-route-id="@item.MaCa">Chi tiết</a>
+                        <a class="btn btn-outline-primary" asp-controller="PhanCong" asp-action="Index" asp-route-id="@item.MaCa">Chi tiết</a>
+                        
                         </td>
                     </tr>
                 }
+            <a class="btn btn-outline-dark" asp-controller="PhanCong" asp-action="FormThietLap" >Thiết lập ca làm</a>
             </tbody>
     </table>
     </body>

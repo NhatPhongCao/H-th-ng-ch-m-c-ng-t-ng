@@ -1,0 +1,71 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@{
+    Layout = "~/Views/Shared/_layout.cshtml";
+}
+@model IEnumerable<PhanCong>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quản lý nhân viên</title>
+</head>
+<body>
+    @if (TempData["ThongBao"] is string thongBao)
+    {
+        <div class="alert alert-success" role="alert">@thongBao</div>
+    }
+    <h3>Số lượng nhân viên : @(ViewBag.soLuong)</h3>
+    <form method="get" asp-action="Index" class="d-flex align-items-center gap-2">
+        
+        <input type="hidden" name="id" value="@ViewBag.MaCa" />
+
+        <label  class="fw-bold me-2">Ngày làm việc:</label>
+        <input type="date"
+               
+               name="date"
+               class="form-control"
+               value="@ViewBag.NgayChon"
+              onchange="this.form.submit()"
+        >
+    </form>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Họ và tên</th>
+                <th>Mã ca</th>
+               
+                
+                
+            </tr>
+
+        </thead>
+        <tbody>
+            @if (Model == null || !Model.Any())
+            {
+                <tr>
+                    <td colspan="4" class="text-center">Không có dữ liệu</td>
+                </tr>
+            }
+                else
+                {
+                    @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ManvNavigation?.MaNv</td>
+                    <td>@item.ManvNavigation?.HoTen</td>
+                    <td>@item.MaCa</td>
+                    
+                   
+                 </tr>
+            }
+                }
+
+            
+        </tbody>
+    </table>
+</body>
+</html>

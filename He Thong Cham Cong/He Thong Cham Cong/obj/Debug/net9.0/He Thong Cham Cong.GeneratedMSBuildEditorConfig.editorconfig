@@ -31,12 +31,20 @@ build_property._RazorSourceGeneratorDebug =
 build_property.EffectiveAnalysisLevelStyle = 9.0
 build_property.EnableCodeStyleSeverity = 
 
-[D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/CaLam/ChiTiet.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FMYW1cQ2hpVGlldC5jc2h0bWw=
-build_metadata.AdditionalFiles.CssScope = 
-
 [D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/CaLam/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FMYW1cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/ChamCong/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2hhbUNvbmdcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/ChamCong/Sua.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2hhbUNvbmdcU3VhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/ChamCong/Them.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2hhbUNvbmdcVGhlbS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/Home/Index.cshtml]
@@ -73,6 +81,14 @@ build_metadata.AdditionalFiles.CssScope =
 
 [D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/NhanVien/ThietLapCaLam.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhblZpZW5cVGhpZXRMYXBDYUxhbS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/PhanCong/FormThietLap.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGhhbkNvbmdcRm9ybVRoaWV0TGFwLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/PhanCong/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGhhbkNvbmdcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/Shared/Error.cshtml]

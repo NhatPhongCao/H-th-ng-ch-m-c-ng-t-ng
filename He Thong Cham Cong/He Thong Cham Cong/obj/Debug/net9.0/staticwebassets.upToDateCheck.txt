@@ -62,9 +62,9 @@ wwwroot\lib\jquery\dist\jquery.slim.min.js
 wwwroot\lib\jquery\dist\jquery.slim.min.map
 wwwroot\lib\jquery\LICENSE.txt
 wwwroot\models\haarcascade_frontalface_default.xml
+wwwroot\js\chamcong.js
 D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\wwwroot\css\site.css
 D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\wwwroot\favicon.ico
-D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\wwwroot\models\haarcascade_frontalface_default.xml
 D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\wwwroot\js\site.js
 D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
@@ -125,3 +125,5 @@ D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\
 D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\wwwroot\lib\jquery\dist\jquery.slim.min.js
 D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\wwwroot\lib\jquery\dist\jquery.slim.min.map
 D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\wwwroot\lib\jquery\LICENSE.txt
+D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\wwwroot\models\haarcascade_frontalface_default.xml
+D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\wwwroot\js\chamcong.js
