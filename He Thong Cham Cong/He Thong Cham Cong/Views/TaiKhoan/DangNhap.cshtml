@@ -1,0 +1,22 @@
+﻿@model TaiKhoan;
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Đăng nhập";
+}
+<h1> Đăng nhập hệ thống chấm công</h1>
+<form method="post" asp-action="DangNhap">
+    <div asp-validation-summary="ModelOnly" class="text-bg-danger"> </div>
+    <div class="mb-3">
+        <label class="form-label">Ten tai khoan</label>
+        <input type="text" class="form-control" asp-for="MaNv">
+        <span asp-validation-for="MaNv" class="text-danger"></span>
+    </div><div class="mb-3">
+    <label class="form-label">Mat khau</label>
+    <input type="password" class="form-control" asp-for="MatKhau">
+    <span asp-validation-for="MatKhau" class="text-danger"></span>
+</div>
+<button type="submit" class="btn btn-primary">Đăng Nhập</button>
+</form>

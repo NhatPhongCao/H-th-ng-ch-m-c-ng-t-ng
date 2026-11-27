@@ -52,13 +52,21 @@
           "framework": "net9.0",
           "targetAlias": "net9.0",
           "dependencies": {
+            "ClosedXML": {
+              "target": "Package",
+              "version": "[0.105.1, )"
+            },
             "Emgu.CV": {
               "target": "Package",
-              "version": "[5.0.0.6584, )"
+              "version": "[4.10.0.5680, )"
+            },
+            "Emgu.CV.Bitmap": {
+              "target": "Package",
+              "version": "[4.10.0.5680, )"
             },
             "Emgu.CV.runtime.windows": {
               "target": "Package",
-              "version": "[5.0.0.6584, )"
+              "version": "[4.10.0.5680, )"
             },
             "Microsoft.EntityFrameworkCore.SqlServer": {
               "target": "Package",

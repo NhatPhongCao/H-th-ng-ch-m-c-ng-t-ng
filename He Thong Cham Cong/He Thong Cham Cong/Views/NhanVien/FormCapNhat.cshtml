@@ -2,6 +2,7 @@
     For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 *@
 @{
+    Layout = "~/Views/Shared/_Layout - QuanLy.cshtml";
 }
 @model CNhanVien
 <!DOCTYPE html>
@@ -22,11 +23,7 @@
             <input class="form-control" type="text" asp-for="HoTen" />
 
         </div>
-        <div class="mb-3">
-            <label class="form-lable">Phòng Ban:</label>
-            <select class="form-select" asp-items="@ViewBag.PhongBans" asp-for="MaPb">
-            </select>
-        </div>
+       
         <div class="mb-3">
             <label class="form-lable">Ngày sinh: </label>
             <input class="form-control" type="date" asp-for="NgaySinh" />

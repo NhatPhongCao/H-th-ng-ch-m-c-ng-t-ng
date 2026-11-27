@@ -34,6 +34,30 @@ public class TaoNhatKyChamCongViewModel
     public IEnumerable<SelectListItem> DanhSachTrangThai { get; set; } = [];
 }
 
+public class ChamCongThuCongTheoCaViewModel
+{
+    [Required(ErrorMessage = "Vui lòng chọn ngày làm việc.")]
+    [DataType(DataType.Date)]
+    public DateTime? NgayLamViec { get; set; }
+
+    [Required(ErrorMessage = "Vui lòng chọn ca làm.")]
+    public string? MaCa { get; set; }
+
+    public List<string> MaNhanViens { get; set; } = [];
+
+    public IEnumerable<SelectListItem> DanhSachCa { get; set; } = [];
+    public List<NhanVienChamCongThuCongItemViewModel> DanhSachNhanVien { get; set; } = [];
+    public bool DaTaiDanhSachNhanVien { get; set; }
+}
+
+public class NhanVienChamCongThuCongItemViewModel
+{
+    public string MaNv { get; set; } = string.Empty;
+    public string HoTen { get; set; } = string.Empty;
+    public bool DaChamCong { get; set; }
+    public bool DuocChon { get; set; }
+}
+
 public class SuaNhatKyChamCongViewModel
 {
     public string MaNv { get; set; } = string.Empty;

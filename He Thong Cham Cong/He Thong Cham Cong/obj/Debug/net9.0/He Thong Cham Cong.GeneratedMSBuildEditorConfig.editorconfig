@@ -63,6 +63,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS2h1b25NYXRcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/LichSuChamCongCaNhan/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGljaFN1Q2hhbUNvbmdDYU5oYW5cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/NhanVien/ChiTiet.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhblZpZW5cQ2hpVGlldC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
@@ -99,6 +103,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/TaiKhoan/DangNhap.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFpS2hvYW5cRGFuZ05oYXAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
@@ -106,6 +114,14 @@ build_metadata.AdditionalFiles.CssScope =
 [D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
+
+[D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/Shared/_Layout - NhanVien.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQgLSBOaGFuVmllbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = b-277yv7g3wd
+
+[D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/Shared/_Layout - QuanLy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQgLSBRdWFuTHkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-9cxih2bqhl
 
 [D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s

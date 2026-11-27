@@ -31,13 +31,11 @@ public partial class HeThongChamCongContext : DbContext
 
     public virtual DbSet<TaiKhoan> TaiKhoans { get; set; }
 
+    public virtual DbSet<TrangThaiChamCong> TrangThaiChamCongs { get; set; }
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {
-        if (!optionsBuilder.IsConfigured)
-        {
-            optionsBuilder.UseSqlServer("Server=.;Database=HeThongChamCong;Trusted_Connection=True;TrustServerCertificate=True;Encrypt=False");
-        }
-    }
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
+        => optionsBuilder.UseSqlServer("Server=DESKTOP-A89VCHM;Database=HeThongChamCong;Trusted_Connection=True;TrustServerCertificate=True;");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -134,6 +132,10 @@ public partial class HeThongChamCongContext : DbContext
             entity.Property(e => e.ThoiGianRaThucTe).HasColumnType("datetime");
             entity.Property(e => e.ThoiGianVaoThucTe).HasColumnType("datetime");
 
+            entity.HasOne(d => d.TrangThaiNavigation).WithMany(p => p.LichSuChamCongs)
+                .HasForeignKey(d => d.TrangThai)
+                .HasConstraintName("FK_Lich_Su_Cham_Cong_TrangThaiChamCong");
+
             entity.HasOne(d => d.PhanCong).WithMany(p => p.LichSuChamCongs)
                 .HasForeignKey(d => new { d.MaNv, d.MaCa, d.NgayLamViec })
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -154,23 +156,11 @@ public partial class HeThongChamCongContext : DbContext
             entity.Property(e => e.Email).HasMaxLength(50);
             entity.Property(e => e.GioiTinh).HasMaxLength(5);
             entity.Property(e => e.HoTen).HasMaxLength(50);
-            entity.Property(e => e.MaCv)
-                .HasMaxLength(5)
-                .IsUnicode(false)
-                .HasColumnName("MaCV");
-            entity.Property(e => e.MaPb)
-                .HasMaxLength(5)
-                .IsUnicode(false)
-                .HasColumnName("MaPB");
             entity.Property(e => e.NgaySinh).HasColumnType("datetime");
             entity.Property(e => e.Sdt)
                 .HasMaxLength(10)
                 .IsUnicode(false)
                 .HasColumnName("SDT");
-
-            entity.HasOne(d => d.MaCvNavigation).WithMany(p => p.NhanViens)
-                .HasForeignKey(d => d.MaCv)
-                .HasConstraintName("FK_Nhan_Vien_Chuc_Vu");
         });
 
         modelBuilder.Entity<PhanCong>(entity =>
@@ -207,17 +197,32 @@ public partial class HeThongChamCongContext : DbContext
                 .HasMaxLength(5)
                 .IsUnicode(false)
                 .HasColumnName("MaNV");
+            entity.Property(e => e.MaCv)
+                .HasMaxLength(5)
+                .IsUnicode(false)
+                .HasColumnName("MaCV");
             entity.Property(e => e.MatKhau)
                 .HasMaxLength(20)
                 .IsUnicode(false);
-            entity.Property(e => e.TrangThai)
-                .HasMaxLength(5)
-                .IsUnicode(false);
+
+            entity.HasOne(d => d.MaCvNavigation).WithMany(p => p.TaiKhoans)
+                .HasForeignKey(d => d.MaCv)
+                .HasConstraintName("FK_Tai_Khoan_Nhan_Vien");
 
             entity.HasOne(d => d.MaNvNavigation).WithOne(p => p.TaiKhoan)
                 .HasForeignKey<TaiKhoan>(d => d.MaNv)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Tai_Khoan_Nhan_Vien");
+                .HasConstraintName("FK_Tai_Khoan_Nhan_Vien1");
+        });
+
+        modelBuilder.Entity<TrangThaiChamCong>(entity =>
+        {
+            entity.HasKey(e => e.MaTrangThai);
+
+            entity.ToTable("TrangThaiChamCong");
+
+            entity.Property(e => e.MaTrangThai).ValueGeneratedNever();
+            entity.Property(e => e.TrangThai).HasMaxLength(50);
         });
 
         OnModelCreatingPartial(modelBuilder);

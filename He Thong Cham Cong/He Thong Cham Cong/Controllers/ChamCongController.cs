@@ -1,5 +1,4 @@
 using He_Thong_Cham_Cong.Models;
-using He_Thong_Cham_Cong.Service;
 using He_Thong_Cham_Cong.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -9,20 +8,12 @@ namespace He_Thong_Cham_Cong.Controllers;
 
 public class ChamCongController : Controller
 {
-    private const double NguongNhanDien = 95.0;
     private static readonly TimeSpan ThoiGianChoPhep = TimeSpan.FromMinutes(5);
     private readonly HeThongChamCongContext db;
-    private readonly FaceService dichVuKhuonMat;
-    private readonly ILogger<ChamCongController> logger;
 
-    public ChamCongController(
-        HeThongChamCongContext db,
-        FaceService dichVuKhuonMat,
-        ILogger<ChamCongController> logger)
+    public ChamCongController(HeThongChamCongContext db)
     {
         this.db = db;
-        this.dichVuKhuonMat = dichVuKhuonMat;
-        this.logger = logger;
     }
 
     public async Task<IActionResult> Index(DateOnly? ngayLamViec)
@@ -45,71 +36,94 @@ public class ChamCongController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Them()
+    public async Task<IActionResult> Them(ChamCongThuCongTheoCaViewModel model)
     {
-        var model = new TaoNhatKyChamCongViewModel
-        {
-            NgayLamViec = DateTime.Today,
-            ThoiGianVaoThucTe = DateTime.Now
-        };
-        await NapDanhSachTaoThuCongAsync(model);
+        model.NgayLamViec ??= DateTime.Today;
+        ModelState.Clear();
+        await NapDanhSachThuCongTheoCaAsync(model);
         return View(model);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> LuuThuCong(TaoNhatKyChamCongViewModel model)
+    public async Task<IActionResult> LuuThuCong(ChamCongThuCongTheoCaViewModel model)
     {
-        if (model.ThoiGianVaoThucTe.HasValue && model.ThoiGianRaThucTe.HasValue &&
-            model.ThoiGianRaThucTe.Value < model.ThoiGianVaoThucTe.Value)
+        List<string> maNhanViens = (model.MaNhanViens ?? [])
+            .Where(maNv => !string.IsNullOrWhiteSpace(maNv))
+            .Distinct()
+            .ToList();
+        if (maNhanViens.Count == 0)
         {
-            ModelState.AddModelError(nameof(model.ThoiGianRaThucTe), "Giờ ra phải bằng hoặc sau giờ vào.");
+            ModelState.AddModelError(nameof(model.MaNhanViens), "Vui lòng chọn ít nhất một nhân viên cần chấm công.");
         }
 
-        if (!Enum.IsDefined((AttendanceStatus)model.TrangThai))
+        if (!string.IsNullOrWhiteSpace(model.MaCa) &&
+            !await db.CaLamViecs.AnyAsync(ca => ca.MaCa == model.MaCa))
         {
-            ModelState.AddModelError(nameof(model.TrangThai), "Trạng thái không hợp lệ.");
+            ModelState.AddModelError(nameof(model.MaCa), "Ca làm được chọn không tồn tại.");
         }
 
         if (ModelState.IsValid)
         {
             DateOnly ngay = DateOnly.FromDateTime(model.NgayLamViec!.Value.Date);
-            bool coPhanCong = await db.PhanCongs.AnyAsync(pc =>
-                pc.Manv == model.MaNv && pc.MaCa == model.MaCa && pc.NgayLamViec == ngay);
-            if (!coPhanCong)
+            List<PhanCong> phanCongsHopLe = await db.PhanCongs
+                .AsNoTracking()
+                .Include(pc => pc.MaCaNavigation)
+                .Where(pc => pc.NgayLamViec == ngay && pc.MaCa == model.MaCa &&
+                    !db.LichSuChamCongs.Any(ls => ls.MaNv == pc.Manv && ls.NgayLamViec == ngay))
+                .ToListAsync();
+            var maNhanViensHopLe = phanCongsHopLe.Select(pc => pc.Manv).ToHashSet();
+            if (maNhanViens.Any(maNv => !maNhanViensHopLe.Contains(maNv)))
             {
-                ModelState.AddModelError(string.Empty, "Nhân viên không được phân công ca này trong ngày đã chọn.");
-            }
-            else if (await db.LichSuChamCongs.AnyAsync(ls => ls.MaNv == model.MaNv && ls.NgayLamViec == ngay))
-            {
-                ModelState.AddModelError(string.Empty, "Nhật ký chấm công của nhân viên trong ngày này đã tồn tại.");
+                ModelState.AddModelError(nameof(model.MaNhanViens),
+                    "Một hoặc nhiều nhân viên không còn đủ điều kiện (chưa được phân công hoặc đã có nhật ký). Hãy tải lại danh sách.");
             }
         }
 
         if (!ModelState.IsValid)
         {
-            await NapDanhSachTaoThuCongAsync(model);
+            await NapDanhSachThuCongTheoCaAsync(model);
             return View("Them", model);
         }
 
         DateOnly ngayLam = DateOnly.FromDateTime(model.NgayLamViec!.Value.Date);
-        var nhatKy = new LichSuChamCong
-        {
-            MaNv = model.MaNv!,
-            MaCa = model.MaCa!,
-            NgayLamViec = ngayLam,
-            ThoiGianVaoThucTe = model.ThoiGianVaoThucTe!.Value,
-            ThoiGianRaThucTe = model.ThoiGianRaThucTe,
-            SoGioLam = model.ThoiGianRaThucTe.HasValue
-                ? Math.Max(0, (int)(model.ThoiGianRaThucTe.Value - model.ThoiGianVaoThucTe.Value).TotalHours)
-                : null,
-            TrangThai = model.TrangThai,
-            GhiChu = model.GhiChu
-        };
+        var phanCongsDaChon = await db.PhanCongs
+            .AsNoTracking()
+            .Include(pc => pc.MaCaNavigation)
+            .Where(pc => pc.NgayLamViec == ngayLam && pc.MaCa == model.MaCa && maNhanViens.Contains(pc.Manv) &&
+                !db.LichSuChamCongs.Any(ls => ls.MaNv == pc.Manv && ls.NgayLamViec == ngayLam))
+            .ToListAsync();
 
-        db.LichSuChamCongs.Add(nhatKy);
-        await db.SaveChangesAsync();
-        TempData["ThongBao"] = "Đã thêm nhật ký chấm công.";
+        if (phanCongsDaChon.Count != maNhanViens.Count)
+        {
+            ModelState.AddModelError(nameof(model.MaNhanViens), "Danh sách nhân viên vừa thay đổi. Hãy tải lại và thử lại.");
+            await NapDanhSachThuCongTheoCaAsync(model);
+            return View("Them", model);
+        }
+
+        DateTime thoiGianVao = DateTime.Now;
+        db.LichSuChamCongs.AddRange(phanCongsDaChon.Select(pc => new LichSuChamCong
+        {
+            MaNv = pc.Manv,
+            MaCa = pc.MaCa,
+            NgayLamViec = pc.NgayLamViec,
+            ThoiGianVaoThucTe = thoiGianVao,
+            TrangThai = (int)TinhTrangThai(pc, thoiGianVao, null),
+            GhiChu = "chấm công thủ công"
+        }));
+
+        try
+        {
+            await db.SaveChangesAsync();
+        }
+        catch (DbUpdateException)
+        {
+            ModelState.AddModelError(string.Empty, "Không thể lưu nhật ký; có thể một nhân viên vừa được chấm công. Hãy tải lại danh sách.");
+            await NapDanhSachThuCongTheoCaAsync(model);
+            return View("Them", model);
+        }
+
+        TempData["ThongBao"] = $"Đã chấm công thủ công cho {phanCongsDaChon.Count} nhân viên.";
         return RedirectToAction(nameof(Index), new { ngayLamViec = ngayLam });
     }
 
@@ -133,7 +147,7 @@ public class ChamCongController : Controller
             MaCa = nhatKy.MaCa,
             ThoiGianVaoThucTe = nhatKy.ThoiGianVaoThucTe,
             ThoiGianRaThucTe = nhatKy.ThoiGianRaThucTe,
-            TrangThai = nhatKy.TrangThai,
+            
             GhiChu = nhatKy.GhiChu,
             DanhSachTrangThai = TaoDanhSachTrangThai(nhatKy.TrangThai)
         });
@@ -179,141 +193,6 @@ public class ChamCongController : Controller
         await db.SaveChangesAsync();
         TempData["ThongBao"] = "Đã cập nhật trạng thái và ghi chú.";
         return RedirectToAction(nameof(Index), new { ngayLamViec });
-    }
-
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> ChamCongTuDong(IFormFile? image)
-    {
-        if (image is null || image.Length == 0)
-        {
-            return Json(new { success = false, message = "Không nhận diện được khuôn mặt." });
-        }
-
-        string vectorMoi;
-        try
-        {
-            vectorMoi = dichVuKhuonMat.TrichXuatVector(image);
-        }
-        catch (InvalidOperationException)
-        {
-            return Json(new { success = false, message = "Không nhận diện được khuôn mặt." });
-        }
-        catch (ArgumentException)
-        {
-            return Json(new { success = false, message = "Không nhận diện được khuôn mặt." });
-        }
-        catch (Exception ex)
-        {
-            logger.LogError(ex, "Không thể xử lý ảnh chấm công.");
-            return Json(new { success = false, message = "Không thể xử lý ảnh chấm công." });
-        }
-
-        var khuonMatKhop = await db.KhuonMats
-            .AsNoTracking()
-            .Include(km => km.MaNvNavigation)
-            .ToListAsync();
-        var nhanVienKhop = khuonMatKhop
-            .Select(km => new
-            {
-                KhuonMat = km,
-                DoTuongDong = dichVuKhuonMat.TinhDoTuongDong(km.Vector, vectorMoi)
-            })
-            .Where(item => item.DoTuongDong.HasValue)
-            .OrderByDescending(item => item.DoTuongDong)
-            .FirstOrDefault();
-
-        if (nhanVienKhop is null || nhanVienKhop.DoTuongDong <= NguongNhanDien)
-        {
-            return Json(new { success = false, message = "Không nhận diện được khuôn mặt." });
-        }
-
-        DateTime thoiGianCham = DateTime.Now;
-        DateOnly ngayHienTai = DateOnly.FromDateTime(thoiGianCham);
-        DateOnly ngayTruoc = ngayHienTai.AddDays(-1);
-        string maNv = nhanVienKhop.KhuonMat.MaNv;
-        var phanCongs = await db.PhanCongs
-            .AsNoTracking()
-            .Include(pc => pc.MaCaNavigation)
-            .Where(pc => pc.Manv == maNv && (pc.NgayLamViec == ngayHienTai || pc.NgayLamViec == ngayTruoc))
-            .ToListAsync();
-
-        if (phanCongs.Count == 0)
-        {
-            return Json(new { success = false, message = "ca làm của nhân viên không hợp lệ" });
-        }
-
-        var nhatKyMo = await db.LichSuChamCongs
-            .Where(ls => ls.MaNv == maNv &&
-                (ls.NgayLamViec == ngayHienTai || ls.NgayLamViec == ngayTruoc) &&
-                ls.ThoiGianRaThucTe == null)
-            .OrderByDescending(ls => ls.NgayLamViec)
-            .FirstOrDefaultAsync();
-
-        if (nhatKyMo is not null)
-        {
-            var phanCong = phanCongs.FirstOrDefault(pc =>
-                pc.NgayLamViec == nhatKyMo.NgayLamViec && pc.MaCa == nhatKyMo.MaCa);
-            if (phanCong is null)
-            {
-                return Json(new { success = false, message = "ca làm của nhân viên không hợp lệ" });
-            }
-
-            var (gioBatDau, gioKetThuc) = LayKhoangCa(phanCong);
-            nhatKyMo.ThoiGianRaThucTe = thoiGianCham;
-            nhatKyMo.SoGioLam = Math.Max(0, (int)(thoiGianCham - nhatKyMo.ThoiGianVaoThucTe).TotalHours);
-            nhatKyMo.TrangThai = (int)TinhTrangThai(phanCong, nhatKyMo.ThoiGianVaoThucTe, thoiGianCham);
-            await db.SaveChangesAsync();
-
-            return Json(new
-            {
-                success = true,
-                message = $"Xin chào '{nhanVienKhop.KhuonMat.MaNvNavigation.HoTen}'",
-                eventType = "checkout",
-                attendanceStatus = TenTrangThai((AttendanceStatus)nhatKyMo.TrangThai),
-                similarity = nhanVienKhop.DoTuongDong.Value
-            });
-        }
-
-        var caPhuHop = phanCongs
-            .Select(pc => new { PhanCong = pc, KhoangCa = LayKhoangCa(pc) })
-            .Where(item => thoiGianCham >= item.KhoangCa.Start - ThoiGianChoPhep &&
-                thoiGianCham <= item.KhoangCa.End)
-            .OrderBy(item => Math.Abs((item.KhoangCa.Start - thoiGianCham).TotalMinutes))
-            .FirstOrDefault();
-
-        if (caPhuHop is null)
-        {
-            return Json(new { success = false, message = "ca làm của nhân viên không hợp lệ" });
-        }
-
-        bool daChamCong = await db.LichSuChamCongs.AnyAsync(ls =>
-            ls.MaNv == maNv && ls.NgayLamViec == caPhuHop.PhanCong.NgayLamViec);
-        if (daChamCong)
-        {
-            return Json(new { success = false, message = "Nhân viên đã chấm công đủ cho ca này." });
-        }
-
-        var nhatKy = new LichSuChamCong
-        {
-            MaNv = maNv,
-            NgayLamViec = caPhuHop.PhanCong.NgayLamViec,
-            MaCa = caPhuHop.PhanCong.MaCa,
-            ThoiGianVaoThucTe = thoiGianCham,
-            TrangThai = (int)TinhTrangThai(caPhuHop.PhanCong, thoiGianCham, null)
-        };
-
-        db.LichSuChamCongs.Add(nhatKy);
-        await db.SaveChangesAsync();
-
-        return Json(new
-        {
-            success = true,
-            message = $"Xin chào '{nhanVienKhop.KhuonMat.MaNvNavigation.HoTen}'",
-            eventType = "checkin",
-            attendanceStatus = TenTrangThai((AttendanceStatus)nhatKy.TrangThai),
-            similarity = nhanVienKhop.DoTuongDong.Value
-        });
     }
 
     private static (DateTime Start, DateTime End) LayKhoangCa(PhanCong phanCong)
@@ -368,29 +247,42 @@ public class ChamCongController : Controller
         };
     }
 
-    private async Task NapDanhSachTaoThuCongAsync(TaoNhatKyChamCongViewModel model)
+    private async Task NapDanhSachThuCongTheoCaAsync(ChamCongThuCongTheoCaViewModel model)
     {
-        model.DanhSachNhanVien = await db.NhanViens
-            .AsNoTracking()
-            .OrderBy(nv => nv.HoTen)
-            .Select(nv => new SelectListItem
-            {
-                Value = nv.MaNv,
-                Text = $"{nv.HoTen} ({nv.MaNv})",
-                Selected = nv.MaNv == model.MaNv
-            })
-            .ToListAsync();
-        model.DanhSachCa = await db.CaLamViecs
+        var caLams = await db.CaLamViecs
             .AsNoTracking()
             .OrderBy(ca => ca.MaCa)
-            .Select(ca => new SelectListItem
-            {
-                Value = ca.MaCa,
-                Text = $"{ca.MaCa} ({ca.GioBatDau:HH:mm} - {ca.GioKetThuc:HH:mm})",
-                Selected = ca.MaCa == model.MaCa
-            })
             .ToListAsync();
-        model.DanhSachTrangThai = TaoDanhSachTrangThai(model.TrangThai);
+        model.DanhSachCa = caLams.Select(ca => new SelectListItem
+        {
+            Value = ca.MaCa,
+            Text = $"{ca.MaCa} ({ca.GioBatDau:HH:mm} - {ca.GioKetThuc:HH:mm})",
+            Selected = ca.MaCa == model.MaCa
+        }).ToList();
+
+        if (!model.NgayLamViec.HasValue || string.IsNullOrWhiteSpace(model.MaCa) ||
+            !caLams.Any(ca => ca.MaCa == model.MaCa))
+        {
+            return;
+        }
+
+        DateOnly ngay = DateOnly.FromDateTime(model.NgayLamViec.Value.Date);
+        var phanCongs = await db.PhanCongs
+            .AsNoTracking()
+            .Include(pc => pc.ManvNavigation)
+            .Include(pc => pc.LichSuChamCongs)
+            .Where(pc => pc.NgayLamViec == ngay && pc.MaCa == model.MaCa)
+            .OrderBy(pc => pc.ManvNavigation.HoTen)
+            .ToListAsync();
+
+        model.DaTaiDanhSachNhanVien = true;
+        model.DanhSachNhanVien = phanCongs.Select(pc => new NhanVienChamCongThuCongItemViewModel
+        {
+            MaNv = pc.Manv,
+            HoTen = pc.ManvNavigation.HoTen,
+            DaChamCong = pc.LichSuChamCongs.Any(),
+            DuocChon = !pc.LichSuChamCongs.Any() && model.MaNhanViens.Contains(pc.Manv)
+        }).ToList();
     }
 
     private static List<SelectListItem> TaoDanhSachTrangThai(int? trangThaiChon = null)

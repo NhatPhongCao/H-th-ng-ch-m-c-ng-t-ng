@@ -12,14 +12,19 @@ namespace He_Thong_Cham_Cong.Service
         private readonly CascadeClassifier nhanDien;
 
         public FaceService(IWebHostEnvironment env)
+            : this(Path.Combine(env.WebRootPath, "models", "haarcascade_frontalface_default.xml"))
         {
-            string duongDanXML = Path.Combine(env.WebRootPath, "models", "haarcascade_frontalface_default.xml");
+        }
+
+        public FaceService(string duongDanXML)
+        {
             if (!File.Exists(duongDanXML))
             {
                 throw new FileNotFoundException($"Không tìm thấy file mô hình Haar Cascade tại đường dẫn: {duongDanXML}");
             }
             nhanDien = new CascadeClassifier(duongDanXML);
         }
+
         public string TrichXuatVector(IFormFile file)
         {
             if (file is null || file.Length == 0)
@@ -34,6 +39,16 @@ namespace He_Thong_Cham_Cong.Service
             if (maTranAnh.IsEmpty)
             {
                 throw new ArgumentException("Không thể đọc dữ liệu ảnh được gửi lên.", nameof(file));
+            }
+
+            return TrichXuatVector(maTranAnh);
+        }
+
+        public string TrichXuatVector(Mat maTranAnh)
+        {
+            if (maTranAnh is null || maTranAnh.IsEmpty)
+            {
+                throw new ArgumentException("Không thể đọc dữ liệu ảnh được gửi lên.", nameof(maTranAnh));
             }
 
             using var anhXam = new Mat();

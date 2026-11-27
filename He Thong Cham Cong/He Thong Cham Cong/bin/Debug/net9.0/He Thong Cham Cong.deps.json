@@ -8,8 +8,10 @@
     ".NETCoreApp,Version=v9.0": {
       "He Thong Cham Cong/1.0.0": {
         "dependencies": {
-          "Emgu.CV": "5.0.0.6584",
-          "Emgu.CV.runtime.windows": "5.0.0.6584",
+          "ClosedXML": "0.105.1",
+          "Emgu.CV": "4.10.0.5680",
+          "Emgu.CV.Bitmap": "4.10.0.5680",
+          "Emgu.CV.runtime.windows": "4.10.0.5680",
           "Microsoft.EntityFrameworkCore.SqlServer": "9.0.0",
           "Microsoft.EntityFrameworkCore.Tools": "9.0.0",
           "System.Drawing.Common": "9.0.0"
@@ -22,9 +24,7 @@
         "dependencies": {
           "Microsoft.Bcl.AsyncInterfaces": "7.0.0",
           "System.ClientModel": "1.0.0",
-          "System.Memory.Data": "1.0.2",
-          "System.Text.Encodings.Web": "10.0.9",
-          "System.Text.Json": "10.0.9"
+          "System.Memory.Data": "1.0.2"
         },
         "runtime": {
           "lib/net6.0/Azure.Core.dll": {
@@ -38,8 +38,7 @@
           "Azure.Core": "1.38.0",
           "Microsoft.Identity.Client": "4.61.3",
           "Microsoft.Identity.Client.Extensions.Msal": "4.61.3",
-          "System.Security.Cryptography.ProtectedData": "6.0.0",
-          "System.Text.Json": "10.0.9"
+          "System.Security.Cryptography.ProtectedData": "6.0.0"
         },
         "runtime": {
           "lib/netstandard2.0/Azure.Identity.dll": {
@@ -48,176 +47,248 @@
           }
         }
       },
-      "Emgu.CV/5.0.0.6584": {
+      "ClosedXML/0.105.1": {
         "dependencies": {
-          "System.Text.Json": "10.0.9"
+          "ClosedXML.Parser": "2.0.0",
+          "DocumentFormat.OpenXml": "3.1.1",
+          "ExcelNumberFormat": "1.1.0",
+          "RBush.Signed": "4.0.0",
+          "SixLabors.Fonts": "1.0.0"
         },
         "runtime": {
-          "lib/netstandard2.0/Emgu.CV.dll": {
-            "assemblyVersion": "5.0.0.6584",
-            "fileVersion": "5.0.0.6584"
+          "lib/netstandard2.1/ClosedXML.dll": {
+            "assemblyVersion": "0.105.1.0",
+            "fileVersion": "0.105.1.0"
           }
         }
       },
-      "Emgu.CV.runtime.windows/5.0.0.6584": {
+      "ClosedXML.Parser/2.0.0": {
+        "runtime": {
+          "lib/netstandard2.1/ClosedXML.Parser.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "DocumentFormat.OpenXml/3.1.1": {
         "dependencies": {
-          "Emgu.CV": "5.0.0.6584",
-          "Emgu.runtime.windows.msvc.rt.arm64": "19.51.36257",
-          "Emgu.runtime.windows.msvc.rt.x64": "19.51.36257",
-          "Emgu.runtime.windows.msvc.rt.x86": "19.51.36257"
+          "DocumentFormat.OpenXml.Framework": "3.1.1"
+        },
+        "runtime": {
+          "lib/net8.0/DocumentFormat.OpenXml.dll": {
+            "assemblyVersion": "3.1.1.0",
+            "fileVersion": "3.1.1.0"
+          }
+        }
+      },
+      "DocumentFormat.OpenXml.Framework/3.1.1": {
+        "dependencies": {
+          "System.IO.Packaging": "8.0.1"
+        },
+        "runtime": {
+          "lib/net8.0/DocumentFormat.OpenXml.Framework.dll": {
+            "assemblyVersion": "3.1.1.0",
+            "fileVersion": "3.1.1.0"
+          }
+        }
+      },
+      "Emgu.CV/4.10.0.5680": {
+        "runtime": {
+          "lib/netstandard2.0/Emgu.CV.dll": {
+            "assemblyVersion": "4.10.0.5680",
+            "fileVersion": "4.10.0.5680"
+          }
+        }
+      },
+      "Emgu.CV.Bitmap/4.10.0.5680": {
+        "dependencies": {
+          "Emgu.CV": "4.10.0.5680",
+          "System.Drawing.Common": "9.0.0"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Emgu.CV.Bitmap.dll": {
+            "assemblyVersion": "4.10.0.5680",
+            "fileVersion": "4.10.0.5680"
+          }
+        }
+      },
+      "Emgu.CV.runtime.windows/4.10.0.5680": {
+        "dependencies": {
+          "Emgu.CV": "4.10.0.5680",
+          "Emgu.runtime.windows.msvc.rt.arm64": "19.42.34435",
+          "Emgu.runtime.windows.msvc.rt.x64": "19.42.34435",
+          "Emgu.runtime.windows.msvc.rt.x86": "19.42.34435"
         },
         "runtimeTargets": {
           "runtimes/win-arm64/native/cvextern.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "5.0.0.6584"
+            "fileVersion": "4.10.0.5680"
           },
           "runtimes/win-x64/native/cvextern.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "5.0.0.6584"
+            "fileVersion": "4.10.0.5680"
           },
-          "runtimes/win-x64/native/opencv_videoio_ffmpeg500_64.dll": {
+          "runtimes/win-x64/native/libusb-1.0.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "2024.11.0.0"
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/win-x64/native/opencv_videoio_ffmpeg4100_64.dll": {
+            "rid": "win-x64",
+            "assetType": "native",
+            "fileVersion": "2024.5.0.0"
           },
           "runtimes/win-x86/native/cvextern.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "5.0.0.6584"
+            "fileVersion": "4.10.0.5680"
           },
-          "runtimes/win-x86/native/opencv_videoio_ffmpeg500.dll": {
+          "runtimes/win-x86/native/libusb-1.0.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "2024.11.0.0"
+            "fileVersion": "0.0.0.0"
+          },
+          "runtimes/win-x86/native/opencv_videoio_ffmpeg4100.dll": {
+            "rid": "win-x86",
+            "assetType": "native",
+            "fileVersion": "2024.5.0.0"
           }
         }
       },
-      "Emgu.runtime.windows.msvc.rt.arm64/19.51.36257": {
+      "Emgu.runtime.windows.msvc.rt.arm64/19.42.34435": {
         "runtimeTargets": {
           "runtimes/win-arm64/native/concrt140.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-arm64/native/msvcp140.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-arm64/native/msvcp140_1.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-arm64/native/msvcp140_2.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-arm64/native/msvcp140_atomic_wait.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-arm64/native/msvcp140_codecvt_ids.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-arm64/native/vcruntime140.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-arm64/native/vcruntime140_1.dll": {
             "rid": "win-arm64",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           }
         }
       },
-      "Emgu.runtime.windows.msvc.rt.x64/19.51.36257": {
+      "Emgu.runtime.windows.msvc.rt.x64/19.42.34435": {
         "runtimeTargets": {
           "runtimes/win-x64/native/concrt140.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-x64/native/msvcp140.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-x64/native/msvcp140_1.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-x64/native/msvcp140_2.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-x64/native/msvcp140_atomic_wait.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-x64/native/msvcp140_codecvt_ids.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-x64/native/vcruntime140.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-x64/native/vcruntime140_1.dll": {
             "rid": "win-x64",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           }
         }
       },
-      "Emgu.runtime.windows.msvc.rt.x86/19.51.36257": {
+      "Emgu.runtime.windows.msvc.rt.x86/19.42.34435": {
         "runtimeTargets": {
           "runtimes/win-x86/native/concrt140.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-x86/native/msvcp140.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-x86/native/msvcp140_1.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-x86/native/msvcp140_2.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-x86/native/msvcp140_atomic_wait.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-x86/native/msvcp140_codecvt_ids.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
           },
           "runtimes/win-x86/native/vcruntime140.dll": {
             "rid": "win-x86",
             "assetType": "native",
-            "fileVersion": "14.51.36247.0"
+            "fileVersion": "14.42.34433.0"
+          }
+        }
+      },
+      "ExcelNumberFormat/1.1.0": {
+        "runtime": {
+          "lib/netstandard2.0/ExcelNumberFormat.dll": {
+            "assemblyVersion": "1.1.0.0",
+            "fileVersion": "1.1.0.0"
           }
         }
       },
@@ -406,8 +477,7 @@
           "Humanizer.Core": "2.14.1",
           "Microsoft.Bcl.AsyncInterfaces": "7.0.0",
           "Microsoft.CodeAnalysis.Common": "4.8.0",
-          "System.Composition": "7.0.0",
-          "System.IO.Pipelines": "10.0.9"
+          "System.Composition": "7.0.0"
         },
         "runtime": {
           "lib/net7.0/Microsoft.CodeAnalysis.Workspaces.dll": {
@@ -460,8 +530,7 @@
       "Microsoft.CodeAnalysis.Workspaces.MSBuild/4.8.0": {
         "dependencies": {
           "Microsoft.CodeAnalysis.Common": "4.8.0",
-          "Microsoft.CodeAnalysis.Workspaces.Common": "4.8.0",
-          "System.Text.Json": "10.0.9"
+          "Microsoft.CodeAnalysis.Workspaces.Common": "4.8.0"
         },
         "runtime": {
           "lib/net7.0/Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll": {
@@ -524,8 +593,7 @@
           "Microsoft.IdentityModel.Protocols.OpenIdConnect": "6.35.0",
           "Microsoft.SqlServer.Server": "1.0.0",
           "System.Configuration.ConfigurationManager": "6.0.1",
-          "System.Runtime.Caching": "6.0.0",
-          "System.Text.Encodings.Web": "10.0.9"
+          "System.Runtime.Caching": "6.0.0"
         },
         "runtime": {
           "lib/net6.0/Microsoft.Data.SqlClient.dll": {
@@ -600,8 +668,7 @@
           "Microsoft.CodeAnalysis.Workspaces.MSBuild": "4.8.0",
           "Microsoft.EntityFrameworkCore.Relational": "9.0.0",
           "Microsoft.Extensions.DependencyModel": "9.0.0",
-          "Mono.TextTemplating": "3.0.0",
-          "System.Text.Json": "10.0.9"
+          "Mono.TextTemplating": "3.0.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.EntityFrameworkCore.Design.dll": {
@@ -624,8 +691,7 @@
       "Microsoft.EntityFrameworkCore.SqlServer/9.0.0": {
         "dependencies": {
           "Microsoft.Data.SqlClient": "5.1.6",
-          "Microsoft.EntityFrameworkCore.Relational": "9.0.0",
-          "System.Text.Json": "10.0.9"
+          "Microsoft.EntityFrameworkCore.Relational": "9.0.0"
         },
         "runtime": {
           "lib/net8.0/Microsoft.EntityFrameworkCore.SqlServer.dll": {
@@ -680,9 +746,7 @@
       },
       "Microsoft.IdentityModel.JsonWebTokens/6.35.0": {
         "dependencies": {
-          "Microsoft.IdentityModel.Tokens": "6.35.0",
-          "System.Text.Encodings.Web": "10.0.9",
-          "System.Text.Json": "10.0.9"
+          "Microsoft.IdentityModel.Tokens": "6.35.0"
         },
         "runtime": {
           "lib/net6.0/Microsoft.IdentityModel.JsonWebTokens.dll": {
@@ -772,10 +836,25 @@
           }
         }
       },
+      "RBush.Signed/4.0.0": {
+        "runtime": {
+          "lib/net8.0/RBush.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.0.0.0"
+          }
+        }
+      },
+      "SixLabors.Fonts/1.0.0": {
+        "runtime": {
+          "lib/netcoreapp3.1/SixLabors.Fonts.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
       "System.ClientModel/1.0.0": {
         "dependencies": {
-          "System.Memory.Data": "1.0.2",
-          "System.Text.Json": "10.0.9"
+          "System.Memory.Data": "1.0.2"
         },
         "runtime": {
           "lib/net6.0/System.ClientModel.dll": {
@@ -891,19 +970,15 @@
           }
         }
       },
-      "System.IO.Pipelines/10.0.9": {
+      "System.IO.Packaging/8.0.1": {
         "runtime": {
-          "lib/net9.0/System.IO.Pipelines.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.926.27113"
+          "lib/net8.0/System.IO.Packaging.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.0.1024.46610"
           }
         }
       },
       "System.Memory.Data/1.0.2": {
-        "dependencies": {
-          "System.Text.Encodings.Web": "10.0.9",
-          "System.Text.Json": "10.0.9"
-        },
         "runtime": {
           "lib/netstandard2.0/System.Memory.Data.dll": {
             "assemblyVersion": "1.0.2.0",
@@ -957,40 +1032,6 @@
           }
         }
       },
-      "System.Text.Encodings.Web/10.0.9": {
-        "runtime": {
-          "lib/net9.0/System.Text.Encodings.Web.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.926.27113"
-          }
-        },
-        "runtimeTargets": {
-          "runtimes/browser/lib/net8.0/System.Text.Encodings.Web.dll": {
-            "rid": "browser",
-            "assetType": "runtime",
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.926.27113"
-          },
-          "runtimes/win/lib/net9.0/System.Text.Encodings.Web.dll": {
-            "rid": "win",
-            "assetType": "runtime",
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.926.27113"
-          }
-        }
-      },
-      "System.Text.Json/10.0.9": {
-        "dependencies": {
-          "System.IO.Pipelines": "10.0.9",
-          "System.Text.Encodings.Web": "10.0.9"
-        },
-        "runtime": {
-          "lib/net9.0/System.Text.Json.dll": {
-            "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.926.27113"
-          }
-        }
-      },
       "System.Windows.Extensions/6.0.0": {
         "dependencies": {
           "System.Drawing.Common": "9.0.0"
@@ -1032,40 +1073,82 @@
       "path": "azure.identity/1.11.4",
       "hashPath": "azure.identity.1.11.4.nupkg.sha512"
     },
-    "Emgu.CV/5.0.0.6584": {
+    "ClosedXML/0.105.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-N9HYojUggspEphBeajO1rCdTowZYrylrL+8wMSxDoJzUlTnID7WC2yYK+4fYyaN6rwbACMKkJSvbe5NUk1W9eA==",
-      "path": "emgu.cv/5.0.0.6584",
-      "hashPath": "emgu.cv.5.0.0.6584.nupkg.sha512"
+      "sha512": "sha512-X1ruIP9h2FBEK7jmO0peq3s6/Zqt5ve5a9f9kn6WUjdsUWvGbQlqxuGLz822xuFLlmnSeAfWFTGeX/tZlmAt+g==",
+      "path": "closedxml/0.105.1",
+      "hashPath": "closedxml.0.105.1.nupkg.sha512"
     },
-    "Emgu.CV.runtime.windows/5.0.0.6584": {
+    "ClosedXML.Parser/2.0.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-At5T6gC2G9/g1GSGysuHzWJGCaoK8rWUu5bXmMlWJwow/PTJeJZzzIu4k2MAKmhGViqfwtViVu1QV9+8gf/qpA==",
-      "path": "emgu.cv.runtime.windows/5.0.0.6584",
-      "hashPath": "emgu.cv.runtime.windows.5.0.0.6584.nupkg.sha512"
+      "sha512": "sha512-ngTqjYreDYNytG1W5d3ewHsw0ukmmrgV7EKnS4/40rXoYZGt07jrBvo+N+GxT49rcageUMUiprV0jYT4nwVBHQ==",
+      "path": "closedxml.parser/2.0.0",
+      "hashPath": "closedxml.parser.2.0.0.nupkg.sha512"
     },
-    "Emgu.runtime.windows.msvc.rt.arm64/19.51.36257": {
+    "DocumentFormat.OpenXml/3.1.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-VWjz+GKS/to3npExX1ICZkFsvzatTAwKksQxDf5T4TL7dSymd//rbPV7KMxGdUdFap066ncLb4e4kPumNKjHfg==",
-      "path": "emgu.runtime.windows.msvc.rt.arm64/19.51.36257",
-      "hashPath": "emgu.runtime.windows.msvc.rt.arm64.19.51.36257.nupkg.sha512"
+      "sha512": "sha512-2z9QBzeTLNNKWM9SaOSDMegfQk/7hDuElOsmF77pKZMkFRP/GHA/W/4yOAQD9kn15N/FsFxHn3QVYkatuZghiA==",
+      "path": "documentformat.openxml/3.1.1",
+      "hashPath": "documentformat.openxml.3.1.1.nupkg.sha512"
     },
-    "Emgu.runtime.windows.msvc.rt.x64/19.51.36257": {
+    "DocumentFormat.OpenXml.Framework/3.1.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-erukNuc6Zwwy1xyxdM5tuI/NGXVO5h/sH2LRadwElmD1iEhTJUIvpg0z9sgqSaFgecew+kpfesjNehh2jHZWkw==",
-      "path": "emgu.runtime.windows.msvc.rt.x64/19.51.36257",
-      "hashPath": "emgu.runtime.windows.msvc.rt.x64.19.51.36257.nupkg.sha512"
+      "sha512": "sha512-6APEp/ElZV58S/4v8mf4Ke3ONEDORs64MqdD64Z7wWpcHANB9oovQsGIwtqjnKihulOj7T0a6IxHIHOfMqKOng==",
+      "path": "documentformat.openxml.framework/3.1.1",
+      "hashPath": "documentformat.openxml.framework.3.1.1.nupkg.sha512"
     },
-    "Emgu.runtime.windows.msvc.rt.x86/19.51.36257": {
+    "Emgu.CV/4.10.0.5680": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-jsNd3m9vsXDSUCLyRxnoO0vipKaJdjXPODslJmefVCWW7nwLMBDRwSzNHUX6624rF2xDE7ALXkXVCxNpO3Dt8w==",
-      "path": "emgu.runtime.windows.msvc.rt.x86/19.51.36257",
-      "hashPath": "emgu.runtime.windows.msvc.rt.x86.19.51.36257.nupkg.sha512"
+      "sha512": "sha512-nMCgw4gwhH1Kj+MvzL4cb+Sfa8+HoYGIkjj/BHR0KRnGi4rDF63Me3JbqqbzZlca+1zZlC2taT4udlQ3YQgjsQ==",
+      "path": "emgu.cv/4.10.0.5680",
+      "hashPath": "emgu.cv.4.10.0.5680.nupkg.sha512"
+    },
+    "Emgu.CV.Bitmap/4.10.0.5680": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-eiKzSXlMlv9qycceNiWyZow7CeiajREmfL/bt8MajNazgt+8Ky+BEpp77DJADIJemeCqpPiICISeQg/21jNRhw==",
+      "path": "emgu.cv.bitmap/4.10.0.5680",
+      "hashPath": "emgu.cv.bitmap.4.10.0.5680.nupkg.sha512"
+    },
+    "Emgu.CV.runtime.windows/4.10.0.5680": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-WzBJWWENbF1oQKBo92ODtt9V/Eh4MFo8Y3MxxpWdoKJnZAjStxlE5epy3rB7442ZPAIRAiAaqPPZfrdml5Q9vQ==",
+      "path": "emgu.cv.runtime.windows/4.10.0.5680",
+      "hashPath": "emgu.cv.runtime.windows.4.10.0.5680.nupkg.sha512"
+    },
+    "Emgu.runtime.windows.msvc.rt.arm64/19.42.34435": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-tb+JdhPLkX0MsMweKhL8zY/XUm+opxl6FLP7fyMf93EqUrUmR3YAyxmzcTyDyndh4XQ4bl+Eain9ugm7y/e26g==",
+      "path": "emgu.runtime.windows.msvc.rt.arm64/19.42.34435",
+      "hashPath": "emgu.runtime.windows.msvc.rt.arm64.19.42.34435.nupkg.sha512"
+    },
+    "Emgu.runtime.windows.msvc.rt.x64/19.42.34435": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-3aIW16hRIV05a9oRW899LjPhdea/FJamPwZulwNB2P9YItwq+6XMqMeV3lg80giIQalAHQlVRVbwC54N6q3NMw==",
+      "path": "emgu.runtime.windows.msvc.rt.x64/19.42.34435",
+      "hashPath": "emgu.runtime.windows.msvc.rt.x64.19.42.34435.nupkg.sha512"
+    },
+    "Emgu.runtime.windows.msvc.rt.x86/19.42.34435": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-NrCzZrq+S9jJOLWgh0ybVeHEQgillrASOFhlvV7FRrW1ufxCI3uZgySIpsGYSWQaJYpi5A4jfTP6Ekcjl3shDw==",
+      "path": "emgu.runtime.windows.msvc.rt.x86/19.42.34435",
+      "hashPath": "emgu.runtime.windows.msvc.rt.x86.19.42.34435.nupkg.sha512"
+    },
+    "ExcelNumberFormat/1.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-R3BVHPs9O+RkExbZYTGT0+9HLbi8ZrNij1Yziyw6znd3J7P3uoIR07uwTLGOogtz1p6+0sna66eBoXu7tBiVQA==",
+      "path": "excelnumberformat/1.1.0",
+      "hashPath": "excelnumberformat.1.1.0.nupkg.sha512"
     },
     "Humanizer.Core/2.14.1": {
       "type": "package",
@@ -1263,6 +1346,20 @@
       "path": "mono.texttemplating/3.0.0",
       "hashPath": "mono.texttemplating.3.0.0.nupkg.sha512"
     },
+    "RBush.Signed/4.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-aP5KQxL5RnFNGW1f0euYVBfCatkLw5iEzMRJcXKq8LWWP4Cp3+qoSq1tDDL2vvJ2rM0ychmVMa2VaEKLS6uX4w==",
+      "path": "rbush.signed/4.0.0",
+      "hashPath": "rbush.signed.4.0.0.nupkg.sha512"
+    },
+    "SixLabors.Fonts/1.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-LFQsCZlV0xlUyXAOMUo5kkSl+8zAQXXbbdwWchtk0B4o7zotZhQsQOcJUELGHdfPfm/xDAsz6hONAuV25bJaAg==",
+      "path": "sixlabors.fonts/1.0.0",
+      "hashPath": "sixlabors.fonts.1.0.0.nupkg.sha512"
+    },
     "System.ClientModel/1.0.0": {
       "type": "package",
       "serviceable": true,
@@ -1340,12 +1437,12 @@
       "path": "system.identitymodel.tokens.jwt/6.35.0",
       "hashPath": "system.identitymodel.tokens.jwt.6.35.0.nupkg.sha512"
     },
-    "System.IO.Pipelines/10.0.9": {
+    "System.IO.Packaging/8.0.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-raEAXJHu1ERuQnLhfaMUhK19A+i/CLHH5tFWi+azKxq2O4kzgvdeNuZTzMzyT7pyM1+zE2Pqb2g/DXJsuPp/LQ==",
-      "path": "system.io.pipelines/10.0.9",
-      "hashPath": "system.io.pipelines.10.0.9.nupkg.sha512"
+      "sha512": "sha512-KYkIOAvPexQOLDxPO2g0BVoWInnQhPpkFzRqvNrNrMhVT6kqhVr0zEb6KCHlptLFukxnZrjuMVAnxK7pOGUYrw==",
+      "path": "system.io.packaging/8.0.1",
+      "hashPath": "system.io.packaging.8.0.1.nupkg.sha512"
     },
     "System.Memory.Data/1.0.2": {
       "type": "package",
@@ -1374,20 +1471,6 @@
       "sha512": "sha512-T/uuc7AklkDoxmcJ7LGkyX1CcSviZuLCa4jg3PekfJ7SU0niF0IVTXwUiNVP9DSpzou2PpxJ+eNY2IfDM90ZCg==",
       "path": "system.security.permissions/6.0.0",
       "hashPath": "system.security.permissions.6.0.0.nupkg.sha512"
-    },
-    "System.Text.Encodings.Web/10.0.9": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-65bbI+LWcVgq1mzPtv6bJF+ZXeeIawld/puK9ixD1l3gJGM2IU4gkYbZoKLVjsXJXbrZqSRf86RlKf1TcCTY1Q==",
-      "path": "system.text.encodings.web/10.0.9",
-      "hashPath": "system.text.encodings.web.10.0.9.nupkg.sha512"
-    },
-    "System.Text.Json/10.0.9": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-mD4f7hUvjXEbLAnROibQswbYguGnfzN17gtkuqAHU1a0gJsqe7LXtV+0tItJsYrCBBpPYHiHFlLtjzG2ZEt5uQ==",
-      "path": "system.text.json/10.0.9",
-      "hashPath": "system.text.json.10.0.9.nupkg.sha512"
     },
     "System.Windows.Extensions/6.0.0": {
       "type": "package",

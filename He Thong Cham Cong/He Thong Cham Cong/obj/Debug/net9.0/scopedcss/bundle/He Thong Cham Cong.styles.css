@@ -1,3 +1,101 @@
+/* /Views/Shared/_Layout - NhanVien.cshtml.rz.scp.css */
+/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+a.navbar-brand[b-277yv7g3wd] {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+a[b-277yv7g3wd] {
+  color: #0077cc;
+}
+
+.btn-primary[b-277yv7g3wd] {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.nav-pills .nav-link.active[b-277yv7g3wd], .nav-pills .show > .nav-link[b-277yv7g3wd] {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.border-top[b-277yv7g3wd] {
+  border-top: 1px solid #e5e5e5;
+}
+.border-bottom[b-277yv7g3wd] {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow[b-277yv7g3wd] {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy[b-277yv7g3wd] {
+  font-size: 1rem;
+  line-height: inherit;
+}
+
+.footer[b-277yv7g3wd] {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}
+/* /Views/Shared/_Layout - QuanLy.cshtml.rz.scp.css */
+/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+a.navbar-brand[b-9cxih2bqhl] {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+a[b-9cxih2bqhl] {
+  color: #0077cc;
+}
+
+.btn-primary[b-9cxih2bqhl] {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.nav-pills .nav-link.active[b-9cxih2bqhl], .nav-pills .show > .nav-link[b-9cxih2bqhl] {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.border-top[b-9cxih2bqhl] {
+  border-top: 1px solid #e5e5e5;
+}
+.border-bottom[b-9cxih2bqhl] {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow[b-9cxih2bqhl] {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy[b-9cxih2bqhl] {
+  font-size: 1rem;
+  line-height: inherit;
+}
+
+.footer[b-9cxih2bqhl] {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}
 /* /Views/Shared/_Layout.cshtml.rz.scp.css */
 /* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
 for details on configuring this project to bundle and minify static web assets. */

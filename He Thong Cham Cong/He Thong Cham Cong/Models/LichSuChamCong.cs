@@ -17,11 +17,13 @@ public partial class LichSuChamCong
 
     public string MaCa { get; set; } = null!;
 
-    public int TrangThai { get; set; }
-
     public string? GhiChu { get; set; }
+
+    public int? TrangThai { get; set; }
 
     public virtual ICollection<KhieuNai> KhieuNais { get; set; } = new List<KhieuNai>();
 
     public virtual PhanCong PhanCong { get; set; } = null!;
+
+    public virtual TrangThaiChamCong? TrangThaiNavigation { get; set; }
 }

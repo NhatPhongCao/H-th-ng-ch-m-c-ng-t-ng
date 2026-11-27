@@ -29,7 +29,7 @@
                 NgaySinh = nhanVien.NgaySinh,
                 GioiTinh = nhanVien.GioiTinh,
                 Email = nhanVien.Email,
-                MaPb = nhanVien.MaPb,
+               
                 Sdt = nhanVien.Sdt,
                 DiaChi = nhanVien.DiaChi,
                 
@@ -44,7 +44,7 @@
                 NgaySinh = nhanVien.NgaySinh,
                 GioiTinh = nhanVien.GioiTinh,
                 Email = nhanVien.Email,
-                MaPb = nhanVien.MaPb,
+               
                 Sdt = nhanVien.Sdt,
                 DiaChi = nhanVien.DiaChi,
                 

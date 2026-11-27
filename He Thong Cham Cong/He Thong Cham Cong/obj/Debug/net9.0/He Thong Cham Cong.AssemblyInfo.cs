@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("He Thong Cham Cong")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a33c2a7e063b3bc5335e23808c5665b6afc37557")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2854d348ab87539dca96eae25332d5ad7d89b536")]
 [assembly: System.Reflection.AssemblyProductAttribute("He Thong Cham Cong")]
 [assembly: System.Reflection.AssemblyTitleAttribute("He Thong Cham Cong")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

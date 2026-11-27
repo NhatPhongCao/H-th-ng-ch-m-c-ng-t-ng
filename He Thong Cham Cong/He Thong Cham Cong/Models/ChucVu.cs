@@ -9,7 +9,7 @@ public partial class ChucVu
 
     public string ChucVu1 { get; set; } = null!;
 
-    public int Soluong { get; set; }
+    public int? Soluong { get; set; }
 
-    public virtual ICollection<NhanVien> NhanViens { get; set; } = new List<NhanVien>();
+    public virtual ICollection<TaiKhoan> TaiKhoans { get; set; } = new List<TaiKhoan>();
 }

@@ -1,4 +1,7 @@
 ﻿@model CNhanVien
+@{
+    Layout = "~/Views/Shared/_Layout - QuanLy.cshtml";
+}
 <!DOCTYPE html>
     <html>
     <head>
@@ -16,11 +19,7 @@
             <input class="form-control" type="text" asp-for=HoTen" />
 
         </div>
-        <div class="mb-3">
-            <label class="form-lable">Phòng Ban:</label>
-            <select class="form-select" asp-items="@ViewBag.PhongBans" asp-for="MaPb">
-            </select>
-        </div>
+      
         <div class="mb-3">
             <label class="form-lable">Ngày sinh: </label>
             <input class="form-control" type="date" asp-for="NgaySinh" />
@@ -48,6 +47,7 @@
             <input class="form-control" type="text" asp-for="DiaChi" />
            
         </div>
+        
         <div class="mb-3">
             <button class="btn btn-success" type="submit">Thêm nhân viên <viên></viên></button>
         </div>

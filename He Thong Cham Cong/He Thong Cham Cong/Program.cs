@@ -1,4 +1,5 @@
 using He_Thong_Cham_Cong.Models;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,7 +9,12 @@ builder.Services.AddDbContext<HeThongChamCongContext>(options =>
 builder.Services.AddScoped<He_Thong_Cham_Cong.Service.FaceService>();
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(option =>
+    {
+        option.LoginPath = "/TaiKhoan/DangNhap";
+        option.AccessDeniedPath = "/TaiKhoan/DangNhap";
+    });
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -21,6 +27,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
+app.UseAuthentication();
 
 app.UseAuthorization();
 
@@ -28,7 +35,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=TaiKhoan}/{action=DangNhap}/{id?}")
     .WithStaticAssets();
 
 
