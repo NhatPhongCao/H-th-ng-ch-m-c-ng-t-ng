@@ -62,6 +62,7 @@ wwwroot\lib\jquery\dist\jquery.slim.min.js
 wwwroot\lib\jquery\dist\jquery.slim.min.map
 wwwroot\lib\jquery\LICENSE.txt
 wwwroot\models\haarcascade_frontalface_default.xml
+wwwroot\uploads\khieu-nai\KN_NV001_2026-12-03_be4b.jpg
 D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\wwwroot\models\haarcascade_frontalface_default.xml
 D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\wwwroot\lib\jquery\LICENSE.txt
 D:\workspace\Do An\H-th-ng-ch-m-c-ng-t-ng\He Thong Cham Cong\He Thong Cham Cong\wwwroot\lib\jquery\dist\jquery.slim.min.map

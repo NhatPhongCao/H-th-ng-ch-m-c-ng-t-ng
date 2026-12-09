@@ -58,10 +58,11 @@
        
     </table>
     <div class="option" display="flex">
-        <a class="btn btn-danger" asp-action="CanhBao" asp-route-id="@Model.MaNv" >Xóa Nhân viên</a>
+        @* <a class="btn btn-danger" asp-action="CanhBao" asp-route-id="@Model.MaNv" >Xóa Nhân viên</a> *@
         <a class="btn btn-success" asp-action="FormCapNhat" asp-route-id="@Model.MaNv">Cập nhật thông tin</a>
         <a class="btn btn-dark" asp-controller="KhuonMat" asp-action="Index" asp-route-id="@Model.MaNv">Thiết lập hồ sơ khuôn mặt</a>
-        <a class="btn btn-dark" asp-controller="LichSuChamCongCaNhan" asp-action="Index" asp-route-manv="@Model.MaNv">Xem lịch sử chấm công</a>
+        <a class="btn btn-primary" asp-controller="LichSuChamCongCaNhan" asp-action="Index" asp-route-manv="@Model.MaNv">Xem lịch sử chấm công</a>
+        
     </div>
    
 </body>

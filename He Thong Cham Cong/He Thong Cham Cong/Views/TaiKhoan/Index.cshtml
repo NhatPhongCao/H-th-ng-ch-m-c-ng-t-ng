@@ -1,0 +1,96 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model IEnumerable<TaiKhoan>
+@{
+    ViewData["Title"] = "Quản lý tài khoản nhân viên";
+    Layout = "~/Views/Shared/_Layout - QuanLy.cshtml";
+}
+<h3>Quản lý tài khoản nhân viên</h3>
+
+<div class="card mb-3 shadow-sm">
+    <div class="card-body">
+        <form method="get" asp-action="Index" class="row g-3 align-items-center">
+            <!-- Ô nhập từ khóa tìm kiếm -->
+            <div class="col-md-5">
+                <label class="form-label fw-bold">Tìm kiếm nhân viên</label>
+                <input type="text"
+                       name="tuKhoa"
+                       value="@ViewBag.TuKhoa"
+                       class="form-control"
+                       placeholder="Nhập mã NV hoặc họ tên..." />
+            </div>
+
+            <!-- Dropdown lọc theo Trạng thái -->
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Trạng thái tài khoản</label>
+                <select name="trangThai" class="form-select" onchange="this.form.submit()">
+                    <option value="">-- Tất cả trạng thái --</option>
+                    <option value="1" selected="@(ViewBag.TrangThai == 1)">Hoạt động</option>
+                    <option value="0" selected="@(ViewBag.TrangThai == 0)">Ngừng hoạt động</option>
+                </select>
+            </div>
+
+            <!-- Nút bấm Tìm kiếm & Xóa lọc -->
+            <div class="col-md-3 align-self-end">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-search"></i> Tìm kiếm
+                </button>
+                @if (!string.IsNullOrEmpty(ViewBag.TuKhoa as string) || ViewBag.TrangThai != null)
+                {
+                    <a asp-action="Index" class="btn btn-outline-secondary ms-1">
+                        <i class="bi bi-x-circle"></i> Xóa lọc
+                    </a>
+                }
+            </div>
+        </form>
+    </div>
+</div>
+@if (TempData["Loi"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["Loi"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["ThongBao"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i> @TempData["ThongBao"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tên đăng nhập</th>
+            <th>Họ và tên</th>
+            <th>Chức vụ</th>
+            <th>Trạng thái</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaNv</td>
+                <td>@item.MaNvNavigation.HoTen</td>
+                <td>@item.MaCvNavigation.ChucVu1</td>
+                <td>@(item.TrangThai==1 ? "Hoạt động" : "Ngừng hoạt động")</td>
+                <td>
+                    @if (item.TrangThai == 1)
+                    {
+                        <a class="btn btn-danger" asp-action="DoiTrangThai" asp-route-id="@item.MaNv">Khóa tài khoản</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-success" asp-action="DoiTrangThai" asp-route-id="@item.MaNv">Mở khóa tài khoản</a>
+                    }
+                    | <a class="btn btn-group" asp-action="ResetPassword" asp-route-id="@item.MaNv">Đặt lại mật khẩu</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

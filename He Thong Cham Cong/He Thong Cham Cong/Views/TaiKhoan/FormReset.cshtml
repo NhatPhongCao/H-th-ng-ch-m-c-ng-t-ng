@@ -1,0 +1,31 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model He_Thong_Cham_Cong.ViewModels.TaiKhoanViewModel
+@{
+    if (User.IsInRole("QL"))
+        Layout = "/Views/Shared/_Layout - QuanLy.cshtml";
+    else
+        Layout = "/Views/Shared/_Layout - NhanVien.cshtml";
+    ViewData["Title"] = "Reset mật khẩu";
+}
+<h1> Reset mật khẩu</h1>
+<form method="post" asp-action="DoiMatKhau">
+    <div asp-validation-summary="ModelOnly" class="text-bg-danger"> </div>
+    <div class="mb-3">
+        <label class="form-label">Tài khoản</label>
+        <input type="text" class="form-control" asp-for="MaNv" value="@ViewBag.MaNv" readonly>
+        <span asp-validation-for="MaNv" class="text-danger"></span>
+    </div><div class="mb-3">
+    <label class="form-label">Mật khẩu hiện tại</label>
+    <input type="password" class="form-control" asp-for="MatKhau">
+    <span asp-validation-for="MatKhau" class="text-danger"></span>
+    <label class="form-label">Mật khẩu mới</label>
+    <input type="password" class="form-control" asp-for="MatKhauMoi">
+    <span asp-validation-for="MatKhauMoi" class="text-danger"></span>
+    <label class="form-label">Xác nhận mật khẩu mới</label>
+    <input type="password" class="form-control" asp-for="MatKhauMoiXacNhan">
+    <span asp-validation-for="MatKhauMoiXacNhan" class="text-danger"></span>
+</div>
+<button type="submit" class="btn btn-primary">Đổi Mật Khẩu</button>
+</form>

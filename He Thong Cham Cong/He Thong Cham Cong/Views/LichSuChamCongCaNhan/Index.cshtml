@@ -16,12 +16,19 @@
 
             <!-- CHỌN THÁNG -->
             <div class="col-auto">
-                <label class="fw-bold me-2">Tháng:</label>
+                <label class="fw-bold me-2">Tháng:</label>  
                 <select name="thang" class="form-select d-inline-block w-auto" onchange="this.form.submit()">
                     @for (int m = 1; m <= 12; m++)
                     {
                         <!-- Nếu m trùng với Model.Thang thì tự đánh dấu selected -->
-                        <option value="@m" selected="@(m == Model.Thang)">Tháng @m</option>
+                        if (m == Model.Thang)
+                        {
+                            <option value="@m" selected>Tháng @m</option>
+                        }
+                        else
+                        {
+                            <option value="@m">Tháng @m</option>
+                        }
                     }
                 </select>
             </div>
@@ -33,7 +40,14 @@
                     @for (int y = DateTime.Now.Year - 2; y <= DateTime.Now.Year + 1; y++)
                     {
                         <!-- Nếu y trùng với Model.Nam thì tự đánh dấu selected -->
-                        <option value="@y" selected="@(y == Model.Nam)">Năm @y</option>
+                        if (y == Model.Nam)
+                        {
+                            <option value="@y" selected>Năm @y</option>
+                        }
+                        else
+                        {
+                            <option value="@y">Năm @y</option>
+                        }
                     }
                 </select>
             </div>
@@ -46,10 +60,10 @@
             </div> *@
 
         </form>
-        <div class="col-auto align-self-end">
+        @* <div class="col-auto align-self-end">
             <button type="submit" class="btn btn-primary">
                 <i class="bi bi-search"></i> Xem báo cáo
-            </button>
+            </button> *@
 
             <!-- NÚT XUẤT EXCEL -->
             <a asp-action="XuatExcel"
@@ -102,16 +116,33 @@
                     <th>Số giờ</th>
                     <th>Trạng thái</th>
                     <th>Ghi chú</th>
+                    <th>Thao tác</th>
                 </tr>
             </thead>
             <tbody>
+                @if (TempData["ThongBaoGuiKhieuNai"] is string thongBaoKN)
+                {
+                <tr>
+                    <td colspan="8" class="text-center">
+                        <div class="alert alert-success mb-0" role="alert">@thongBaoKN</div>
+                    </td>
+                </tr>
+                }
+                @if (TempData["LoiGuiKhieuNai"] is string loiKN)
+                {
+                    <tr>
+                        <td colspan="8" class="text-center">
+                            <div class="alert alert-danger mb-0" role="alert">@loiKN</div>
+                        </td>
+                    </tr>
+                }
                 @if (Model.DanhSachChamCong.Any())
                 {
                     @foreach (var item in Model.DanhSachChamCong)
                     {
                         <tr>
                             <td>@item.NgayLamViec.ToString("dd/MM/yyyy")</td>
-                            <td>@item.MaCa)</td>
+                            <td>@item.MaCa</td>
                             <td>@item.ThoiGianVaoThucTe.ToString("HH:mm:ss")</td>
                             <td>@(item.ThoiGianRaThucTe.HasValue ? item.ThoiGianRaThucTe.Value.ToString("HH:mm:ss") : "--:--:--")</td>
                             <td>@(item.SoGioLam.HasValue ? $"{item.SoGioLam.Value}h" : "0h")</td>
@@ -136,16 +167,102 @@
                                 }
                             </td>
                             <td>@item.GhiChu</td>
+                            @if (User.IsInRole("NV"))
+                            {
+                                <td class="text-center">
+                                    @if (item.TrangThai != (int)AttendanceStatus.OnTime)
+                                    {
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-warning btn-gui-kn"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#modalKhieuNai"
+                                                data-manv="@item.MaNv"
+                                                data-ngay="@item.NgayLamViec.ToString("yyyy-MM-dd")"
+                                                data-maca="@item.MaCa">
+                                            Khiếu nại
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-light text-success">Hợp lệ</span>
+                                    }
+                                </td>
+                            }
                         </tr>
                     }
                 }
                 else
                 {
                     <tr>
-                        <td colspan="7" class="text-center text-muted py-4">Không tìm thấy dữ liệu chấm công cho tháng này.</td>
+                        <td colspan="8" class="text-center text-muted py-4">Không tìm thấy dữ liệu chấm công cho tháng này.</td>
                     </tr>
                 }
             </tbody>
         </table>
     </div>
 </div>
+<!-- MODAL POPUP GỬI KHIẾU NẠI -->
+<div class="modal fade" id="modalKhieuNai" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-warning">
+                <h5 class="modal-title fw-bold">GỬI KHIẾU NẠI CHẤM CÔNG</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form asp-controller="KhieuNai" asp-action="GuiKhieuNai" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <!-- Khóa ẩn -->
+                    <input type="hidden" id="modalMaNv" name="MaNv" />
+                    <input type="hidden" id="modalNgayLamViec" name="NgayChamCong" />
+                    <input type="hidden" id="modalMaCa" name="MaCa" />
+                    <div class="mb-3">
+                        <label class="form-label">Ngày làm việc: <span id="textNgayHienThi" class="text-primary"></span></label>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"> Mã ca: <span id="textCaHienThi" class="text-primary"></span></label>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"> Lý do khiếu nại (*):</label>
+                        <textarea name="LyDo" class="form-control" rows="3" required placeholder="Nhập lý do khiếu nại..."></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"> Ảnh / Minh chứng:</label>
+                        <input type="file" name="FileMinhChung" class="form-control" accept="image/*,.pdf" />
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-warning fw-bold">Gửi khiếu nại</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const buttons = document.querySelectorAll(".btn-gui-kn");
+            buttons.forEach(btn => {
+                btn.addEventListener("click", function () {
+                    const manv = this.getAttribute("data-manv");
+                    const ngay = this.getAttribute("data-ngay");
+                    const maca = this.getAttribute("data-maca");
+
+                    // Gán đúng MaNv của dòng bản ghi vào Input
+                    document.getElementById("modalMaNv").value = manv;
+                    document.getElementById("modalNgayLamViec").value = ngay;
+                    document.getElementById("modalMaCa").value = maca;
+
+                    document.getElementById("textNgayHienThi").innerText = ngay;
+                    document.getElementById("textCaHienThi").innerText = maca;
+                });
+            });
+        });
+    </script>
+}

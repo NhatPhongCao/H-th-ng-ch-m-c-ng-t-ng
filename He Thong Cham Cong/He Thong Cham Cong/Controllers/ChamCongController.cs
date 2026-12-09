@@ -16,23 +16,80 @@ public class ChamCongController : Controller
         this.db = db;
     }
 
-    public async Task<IActionResult> Index(DateOnly? ngayLamViec)
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ChamCongRaThuCong(ChamCongThuCongTheoCaViewModel model)
     {
-        IQueryable<LichSuChamCong> query = db.LichSuChamCongs
-            .AsNoTracking()
-            .Include(ls => ls.PhanCong).ThenInclude(pc => pc.MaCaNavigation)
-            .Include(ls => ls.PhanCong).ThenInclude(pc => pc.ManvNavigation);
+        List<string> maNhanViens = (model.MaNhanViens ?? [])
+            .Where(maNv => !string.IsNullOrWhiteSpace(maNv))
+            .Distinct()
+            .ToList();
 
-        if (ngayLamViec.HasValue)
+        if (maNhanViens.Count == 0)
         {
-            query = query.Where(ls => ls.NgayLamViec == ngayLamViec.Value);
+            ModelState.AddModelError(nameof(model.MaNhanViens), "Vui lòng chọn ít nhất một nhân viên cần chấm ra.");
         }
 
-        ViewBag.NgayLamViec = ngayLamViec?.ToString("yyyy-MM-dd");
+        if (!string.IsNullOrWhiteSpace(model.MaCa) &&
+            !await db.CaLamViecs.AnyAsync(ca => ca.MaCa == model.MaCa))
+        {
+            ModelState.AddModelError(nameof(model.MaCa), "Ca làm được chọn không tồn tại.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            await NapDanhSachThuCongTheoCaAsync(model);
+            return View("Them", model);
+        }
+
+        DateOnly ngay = DateOnly.FromDateTime(model.NgayLamViec!.Value.Date);
+        var nhatKys = await db.LichSuChamCongs
+            .Include(ls => ls.PhanCong).ThenInclude(pc => pc.MaCaNavigation)
+            .Where(ls => ls.NgayLamViec == ngay && ls.MaCa == model.MaCa &&
+                maNhanViens.Contains(ls.MaNv) && ls.ThoiGianRaThucTe == null)
+            .ToListAsync();
+
+        if (nhatKys.Count != maNhanViens.Count)
+        {
+            ModelState.AddModelError(nameof(model.MaNhanViens),
+                "Một hoặc nhiều nhân viên chưa chấm vào, đã chấm ra hoặc không thuộc ca đã chọn.");
+            await NapDanhSachThuCongTheoCaAsync(model);
+            return View("Them", model);
+        }
+
+        DateTime thoiGianRa = DateTime.Now;
+        foreach (var nhatKy in nhatKys)
+        {
+            nhatKy.ThoiGianRaThucTe = thoiGianRa;
+            nhatKy.SoGioLam = Math.Max(0, (int)(thoiGianRa - nhatKy.ThoiGianVaoThucTe).TotalHours);
+            nhatKy.TrangThai = (int)TinhTrangThai(
+                nhatKy.PhanCong, nhatKy.ThoiGianVaoThucTe, thoiGianRa);
+        }
+
+        await db.SaveChangesAsync();
+        TempData["ThongBao"] = $"Đã chấm ra thủ công cho {nhatKys.Count} nhân viên.";
+        return RedirectToAction(nameof(Index), new { ngayLamViec = ngay });
+    }
+
+    public async Task<IActionResult> Index(DateOnly? ngayLamViec)
+    {
+        DateOnly ngay = ngayLamViec ?? DateOnly.FromDateTime(DateTime.Today);
+
+        var query = db.LichSuChamCongs
+        .AsNoTracking()
+        .Where(ls => ls.NgayLamViec == ngay) // Đã sửa lỗi tại đây
+        .Include(ls => ls.PhanCong).ThenInclude(pc => pc.MaCaNavigation)
+        .Include(ls => ls.PhanCong).ThenInclude(pc => pc.ManvNavigation);
+
+        ViewBag.NgayLamViec = ngay.ToString("yyyy-MM-dd");
         ViewBag.TrangThais = TaoDanhSachTrangThai();
-        return View(await query.OrderByDescending(ls => ls.NgayLamViec)
+
+        var result = await query
+            .OrderByDescending(ls => ls.NgayLamViec)
             .ThenBy(ls => ls.ThoiGianVaoThucTe)
-            .ToListAsync());
+            .ToListAsync();
+        
+        return View(result);
     }
 
     [HttpGet]
@@ -46,7 +103,7 @@ public class ChamCongController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> LuuThuCong(ChamCongThuCongTheoCaViewModel model)
+    public async Task<IActionResult> ChamCongVaoThuCong(ChamCongThuCongTheoCaViewModel model)
     {
         List<string> maNhanViens = (model.MaNhanViens ?? [])
             .Where(maNv => !string.IsNullOrWhiteSpace(maNv))
@@ -125,7 +182,9 @@ public class ChamCongController : Controller
 
         TempData["ThongBao"] = $"Đã chấm công thủ công cho {phanCongsDaChon.Count} nhân viên.";
         return RedirectToAction(nameof(Index), new { ngayLamViec = ngayLam });
+
     }
+
 
     [HttpGet]
     public async Task<IActionResult> Sua(string maNv, DateOnly ngayLamViec)
@@ -281,6 +340,7 @@ public class ChamCongController : Controller
             MaNv = pc.Manv,
             HoTen = pc.ManvNavigation.HoTen,
             DaChamCong = pc.LichSuChamCongs.Any(),
+            DaChamCongRa = pc.LichSuChamCongs.Any(ls => ls.ThoiGianRaThucTe.HasValue),
             DuocChon = !pc.LichSuChamCongs.Any() && model.MaNhanViens.Contains(pc.Manv)
         }).ToList();
     }

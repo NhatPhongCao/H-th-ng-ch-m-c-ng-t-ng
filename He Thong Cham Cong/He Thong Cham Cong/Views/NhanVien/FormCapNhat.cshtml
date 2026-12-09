@@ -2,7 +2,10 @@
     For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 *@
 @{
-    Layout = "~/Views/Shared/_Layout - QuanLy.cshtml";
+    if (User.IsInRole("QL"))
+        Layout = "/Views/Shared/_Layout - QuanLy.cshtml";
+    else
+        Layout = "/Views/Shared/_Layout - NhanVien.cshtml";
 }
 @model CNhanVien
 <!DOCTYPE html>
@@ -11,7 +14,7 @@
     <title>Cap Nhat nhan vien</title>
 </head>
 <body>
-    <a class="btn btn-close-white" asp-action="ChiTiet" asp-route-manv="@Model.MaNv"><</a>
+    
     <div class="mb-3" asp-validation-summary="ModelOnly"></div>
     <form method="post" asp-action="CapNhat">
         <div class="mb-3">
@@ -32,8 +35,8 @@
         <div class="mb-3">
             <label class="form-lable">Giới tính:</label>
             <select class="form-select" asp-for="GioiTinh">
-                <option value="true">Nam</option>
-                <option value="false">Nữ</option>
+                <option value="Nam">Nam</option>
+                <option value="Nữ">Nữ</option>
             </select>
         </div>
         <div class="mb-3">

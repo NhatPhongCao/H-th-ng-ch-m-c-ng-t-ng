@@ -28,11 +28,11 @@
 
 @if (Model.DaTaiDanhSachNhanVien)
 {
-    <form asp-action="LuuThuCong" method="post" class="card card-body">
+    <form asp-action="ChamCongVaoThuCong" method="post" class="card card-body">
         <input type="hidden" asp-for="NgayLamViec" />
         <input type="hidden" asp-for="MaCa" />
         <div asp-validation-summary="All" class="text-danger"></div>
-        <p>Chọn nhân viên cần chấm công. Giờ vào sẽ lấy theo thời gian xác nhận.</p>
+        <p>Chọn nhân viên, sau đó chọn thao tác chấm vào hoặc chấm ra. Thời gian sẽ lấy theo lúc xác nhận.</p>
 
         @if (Model.DanhSachNhanVien.Count > 0)
         {
@@ -56,11 +56,13 @@
                                            name="MaNhanViens"
                                            value="@nhanVien.MaNv"
                                            checked="@nhanVien.DuocChon"
-                                           disabled="@nhanVien.DaChamCong" />
+                                           disabled="@(nhanVien.DaChamCong && nhanVien.DaChamCongRa)" />
                                 </td>
                                 <td>@nhanVien.MaNv</td>
                                 <td>@nhanVien.HoTen</td>
-                                <td>@(nhanVien.DaChamCong ? "Đã chấm công" : "Chưa chấm công")</td>
+                                 <td>
+                                     @(nhanVien.DaChamCongRa ? "Đã chấm đủ" : nhanVien.DaChamCong ? "Đã chấm vào, chưa chấm ra" : "Chưa chấm vào")
+                                 </td>
                             </tr>
                         }
                     </tbody>
@@ -68,7 +70,11 @@
             </div>
             @if (Model.DanhSachNhanVien.Any(nv => !nv.DaChamCong))
             {
-                <button type="submit" class="btn btn-success">Xác nhận chấm công</button>
+                <button type="submit" class="btn btn-success">Chấm công vào</button>
+            }
+            @if (Model.DanhSachNhanVien.Any(nv => nv.DaChamCong && !nv.DaChamCongRa))
+            {
+                <button type="submit" formaction="/ChamCong/ChamCongRaThuCong" class="btn btn-warning">Chấm công ra</button>
             }
         }
         else

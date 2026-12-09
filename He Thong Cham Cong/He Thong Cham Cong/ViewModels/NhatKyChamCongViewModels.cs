@@ -55,6 +55,7 @@ public class NhanVienChamCongThuCongItemViewModel
     public string MaNv { get; set; } = string.Empty;
     public string HoTen { get; set; } = string.Empty;
     public bool DaChamCong { get; set; }
+    public bool DaChamCongRa { get; set; }
     public bool DuocChon { get; set; }
 }
 

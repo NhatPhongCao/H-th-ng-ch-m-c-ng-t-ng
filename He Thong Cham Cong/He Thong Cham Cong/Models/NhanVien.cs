@@ -26,6 +26,8 @@ public partial class NhanVien
     public virtual ICollection<KhuonMat> KhuonMats { get; set; } = new List<KhuonMat>();
 
     public virtual ICollection<PhanCong> PhanCongs { get; set; } = new List<PhanCong>();
+    public string? MaPb { get; set; }
+    public virtual PhongBan? MaPbNavigation { get; set; }
 
     public virtual TaiKhoan? TaiKhoan { get; set; }
 }

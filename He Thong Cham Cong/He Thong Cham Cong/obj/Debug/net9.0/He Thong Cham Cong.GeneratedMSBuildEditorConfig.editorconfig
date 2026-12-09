@@ -55,6 +55,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/KhieuNai/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS2hpZXVOYWlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/KhuonMat/FormThem.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcS2h1b25NYXRcRm9ybVRoZW0uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
@@ -105,6 +109,14 @@ build_metadata.AdditionalFiles.CssScope =
 
 [D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/TaiKhoan/DangNhap.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFpS2hvYW5cRGFuZ05oYXAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/TaiKhoan/FormReset.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFpS2hvYW5cRm9ybVJlc2V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/TaiKhoan/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFpS2hvYW5cSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/workspace/Do An/H-th-ng-ch-m-c-ng-t-ng/He Thong Cham Cong/He Thong Cham Cong/Views/_ViewImports.cshtml]

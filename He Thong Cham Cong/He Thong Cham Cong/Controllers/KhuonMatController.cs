@@ -9,13 +9,13 @@ namespace He_Thong_Cham_Cong.Controllers
 {
     public class KhuonMatController : Controller
     {
-        HeThongChamCongContext db = new HeThongChamCongContext();
-        FaceService dichVu;
+        private readonly HeThongChamCongContext db;
+        private readonly FaceService dichVu;
         
-        public KhuonMatController(FaceService DichVu, HeThongChamCongContext DB)
+        public KhuonMatController(FaceService dichVu, HeThongChamCongContext db)
         {
-            dichVu = DichVu;
-            db = DB;
+            this.dichVu = dichVu;
+            this.db = db;
         }
         
         public async Task<IActionResult> Index(string id)
@@ -26,7 +26,7 @@ namespace He_Thong_Cham_Cong.Controllers
             ViewBag.ID = id;
             return View(ds);
         }
-        public async Task<IActionResult> FormThem(string id)
+        public IActionResult FormThem(string id)
         {
             CKhuonMat v = new CKhuonMat
             {
@@ -75,9 +75,9 @@ namespace He_Thong_Cham_Cong.Controllers
             if (v != null)
             {
                 db.KhuonMats.Remove(v);
-                db.SaveChanges();
+                await db.SaveChangesAsync();
             }
-            return RedirectToAction("Index",new NhanVien { MaNv=v.MaNv});
+            return RedirectToAction("Index", new { id = v?.MaNv });
         }
     }
 }

@@ -1,22 +1,32 @@
-﻿using Microsoft.AspNetCore.Mvc;
-
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using He_Thong_Cham_Cong.Models;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Emgu.CV.CvEnum;
 namespace He_Thong_Cham_Cong.Controllers
 {
-    [Authorize(Roles ="QL")]
+    //[Authorize(Roles ="QL")]
     public class NhanVienController : Controller
     {
-        HeThongChamCongContext db = new HeThongChamCongContext();
+        private readonly HeThongChamCongContext db;
 
-        public async Task<IActionResult> Index()
+        public NhanVienController(HeThongChamCongContext db)
         {
-            List<NhanVien> ds = await db.NhanViens.ToListAsync();
+            this.db = db;
+        }
 
-            return View(ds);
+        public async Task<IActionResult> Index(string?  tuKhoa)
+        {
+            IQueryable<NhanVien> truyVan = db.NhanViens.AsNoTracking();
+
+            if (!string.IsNullOrWhiteSpace(tuKhoa))
+            {
+                tuKhoa = tuKhoa.Trim();
+                truyVan = truyVan.Where(n => n.MaNv.Contains(tuKhoa) ||
+                    n.HoTen.Contains(tuKhoa) || n.Sdt.Contains(tuKhoa));
+            }
+
+            return View(await truyVan.ToListAsync());
         }
         public async Task<IActionResult> ChiTiet(string manv)
         {
@@ -27,49 +37,49 @@ namespace He_Thong_Cham_Cong.Controllers
             }
             return View(nv);
         }
-        public async Task<IActionResult> CanhBao(string id)
-        {
+        //public async Task<IActionResult> CanhBao(string id)
+        //{
 
 
-                NhanVien? nv = await db.NhanViens.FindAsync(id);
-                if (nv == null)
-                {
-                    return RedirectToAction("Index");
-                }
+        //        NhanVien? nv = await db.NhanViens.FindAsync(id);
+        //        if (nv == null)
+        //        {
+        //            return RedirectToAction("Index");
+        //        }
               
-                 TempData["XacNhan"] = $"Bạn có thật sự muốn xóa nhân viên {nv.HoTen}";
+        //         TempData["XacNhan"] = $"Bạn có thật sự muốn xóa nhân viên {nv.HoTen}";
 
-                return RedirectToAction("ChiTiet",nv);
-
-
-
-        }
-        [Authorize(Roles = "QL")]
-        public async Task<IActionResult> Xoa(string id)
-        {
+        //        return RedirectToAction("ChiTiet",nv);
 
 
-            NhanVien? nv = await db.NhanViens.FindAsync(id);
-            if (nv == null)
-            {
-                return RedirectToAction("Index");
-            }
 
-            try
-            {
+        //}
+  
+        //public async Task<IActionResult> Xoa(string id)
+        //{
+
+
+        //    NhanVien? nv = await db.NhanViens.FindAsync(id);
+        //    if (nv == null)
+        //    {
+        //        return RedirectToAction("Index");
+        //    }
+
+        //    try
+        //    {
                 
-                db.NhanViens.Remove(nv);
-                await db.SaveChangesAsync();
-            }
-            catch(Exception)
-            {
-                ModelState.AddModelError("", "Không thể xóa nhân viên vì còn dữ liệu hoạt động trong hệ thống");
-                return View("ChiTiet", nv);
-            }
+        //        db.NhanViens.Remove(nv);
+        //        await db.SaveChangesAsync();
+        //    }
+        //    catch(Exception)
+        //    {
+        //        ModelState.AddModelError("", "Không thể xóa nhân viên vì còn dữ liệu hoạt động trong hệ thống");
+        //        return View("ChiTiet", nv);
+        //    }
 
-            return RedirectToAction("Index");
+        //    return RedirectToAction("Index");
 
-        }
+        //}
         
         public async Task<IActionResult> FormThem()
         {
@@ -93,6 +103,11 @@ namespace He_Thong_Cham_Cong.Controllers
                     TrangThai =1
                 };
                 await db.TaiKhoans.AddAsync(taiKhoanMoi);
+                ChucVu? cv = await db.ChucVus.FindAsync("NV");
+                if (cv != null)
+                {
+                    cv.Soluong++;
+                }
                 await db.SaveChangesAsync();
             }
             catch (Exception )
@@ -103,9 +118,11 @@ namespace He_Thong_Cham_Cong.Controllers
             return RedirectToAction("Index");
 
         }
-        public async Task<IActionResult> FormCapNhat(string id)
+        [Authorize(Roles = "QL,NV")]
+        public async Task<IActionResult> FormCapNhat(string? id)
         {
-            NhanVien? nv = await db.NhanViens.FindAsync(id);
+            string manv = id ?? User.Identity.Name;
+            NhanVien? nv = await db.NhanViens.FindAsync(manv);
             if (nv != null)
             {
                 CNhanVien nvTam = CNhanVien.ChuyenDoi(nv);
@@ -122,13 +139,15 @@ namespace He_Thong_Cham_Cong.Controllers
             {
                 NhanVien nvSauCapNhat = CNhanVien.ChuyenDoi(nv);
                 db.Update(nvSauCapNhat);
-                db.SaveChanges();
+                await db.SaveChangesAsync();
             }catch(Exception)
             {
                 ModelState.AddModelError("", "Lỗi không thể cập nhật nhân viên");
                 return View("FormCapNhat", nv);
             }
-            return RedirectToAction("Index");
+            if(User.IsInRole("QL"))
+                return RedirectToAction("Index");
+            return View("FormCapNhat", nv);
         }
         public async Task<IActionResult> ThietLapCaLam(string id)
         {

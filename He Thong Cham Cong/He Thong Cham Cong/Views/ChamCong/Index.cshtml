@@ -15,9 +15,14 @@
     <form asp-action="Index" method="get" class="d-flex gap-2 align-items-end">
         <div>
             <label for="ngayLamViec" class="form-label">Ngày làm việc</label>
-            <input id="ngayLamViec" name="ngayLamViec" type="date" value="@ViewBag.NgayLamViec" class="form-control" />
+            <input id="ngayLamViec"
+                   name="ngayLamViec"
+                   type="date"
+                   value="@ViewBag.NgayLamViec"
+                   class="form-control"
+                   onchange="this.form.submit()" />
         </div>
-        <button type="submit" class="btn btn-outline-primary">Lọc</button>
+        
         <a asp-action="Index" class="btn btn-outline-secondary">Tất cả</a>
     </form>
     <a asp-action="Them" class="btn btn-primary">Thêm nhật ký</a>

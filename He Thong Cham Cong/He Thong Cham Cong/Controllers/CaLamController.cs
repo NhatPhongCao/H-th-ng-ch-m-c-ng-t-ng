@@ -1,13 +1,17 @@
 ﻿using He_Thong_Cham_Cong.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace He_Thong_Cham_Cong.Controllers
 {
     public class CaLamController : Controller
     {
-        private HeThongChamCongContext db = new HeThongChamCongContext();
+        private readonly HeThongChamCongContext db;
+
+        public CaLamController(HeThongChamCongContext db)
+        {
+            this.db = db;
+        }
         public async Task<IActionResult> Index()
         {
             List<CaLamViec> ds = await db.CaLamViecs.ToListAsync();
@@ -15,17 +19,12 @@ namespace He_Thong_Cham_Cong.Controllers
         }
         public async Task<IActionResult> ChiTiet(string id, DateTime? ngay)
         {
-            DateTime ngayCanTim = DateTime.Today;
-            if (ngay != null)
-            {
-                ngayCanTim = ngay.Value;
-            }
-            List <PhanCong> ds = await db.PhanCongs
-                .Where(pc => pc.MaCa == id && pc.NgayLamViec.ToShortDateString() == ngayCanTim.ToShortDateString()).ToListAsync();
+            DateOnly ngayCanTim = DateOnly.FromDateTime(ngay ?? DateTime.Today);
+            List<PhanCong> ds = await db.PhanCongs
+                .Where(pc => pc.MaCa == id && pc.NgayLamViec == ngayCanTim)
+                .ToListAsync();
 
-
-
-            ViewBag.soLuong = ds.Count();
+            ViewBag.soLuong = ds.Count;
             return View(ds);
         }
     }

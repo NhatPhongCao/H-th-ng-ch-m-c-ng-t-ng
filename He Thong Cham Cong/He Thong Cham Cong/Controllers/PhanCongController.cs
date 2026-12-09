@@ -9,7 +9,12 @@ namespace He_Thong_Cham_Cong.Controllers
 {
     public class PhanCongController : Controller
     {
-        private HeThongChamCongContext db = new HeThongChamCongContext();
+        private readonly HeThongChamCongContext db;
+
+        public PhanCongController(HeThongChamCongContext db)
+        {
+            this.db = db;
+        }
         public async Task<IActionResult> Index(string id, DateTime? date)
         {
             if (date == null)
@@ -74,6 +79,7 @@ namespace He_Thong_Cham_Cong.Controllers
             DateOnly ngayKetThuc = DateOnly.FromDateTime(model.NgayKetThuc!.Value.Date);
             List<string> nhanVienHopLe = await db.NhanViens
                 .Where(nv => maNhanViens.Contains(nv.MaNv) &&
+                    db.TaiKhoans.Any(tk=>tk.MaNv == nv.MaNv && tk.TrangThai == 1) &&
                     !db.PhanCongs.Any(pc => pc.Manv == nv.MaNv &&
                         pc.NgayLamViec >= ngayBatDau && pc.NgayLamViec <= ngayKetThuc))
                 .Select(nv => nv.MaNv)
@@ -161,7 +167,7 @@ namespace He_Thong_Cham_Cong.Controllers
             DateOnly ngayKetThuc = DateOnly.FromDateTime(model.NgayKetThuc.Value.Date);
             model.DaTaiDanhSachNhanVien = true;
             model.DanhSachNhanVien = await db.NhanViens
-                .AsNoTracking()
+                .Where(nv => db.TaiKhoans.Any(tk => tk.MaNv == nv.MaNv && tk.TrangThai == 1))
                 .Where(nv => !db.PhanCongs.Any(pc => pc.Manv == nv.MaNv &&
                     pc.NgayLamViec >= ngayBatDau && pc.NgayLamViec <= ngayKetThuc))
                 .OrderBy(nv => nv.HoTen)

@@ -120,14 +120,24 @@ public partial class CameraForm : Form
 
     private void HienThiKhungHinh(Mat khungHinh)
     {
-        using var anh = khungHinh.ToBitmap();
-        Bitmap anhHienThi = new(anh.Width, anh.Height, PixelFormat.Format24bppRgb);
-        using (Graphics graphics = Graphics.FromImage(anhHienThi))
-        {
-            graphics.DrawImageUnscaled(anh, 0, 0);
-        }
+        if (IsDisposed || !IsHandleCreated) return;
 
-        CapNhatAnh(anhHienThi);
+        // Chuyển trực tiếp Mat sang Bitmap (bỏ phần Graphics.DrawImage thủ công gây ngốn RAM)
+        Bitmap anhMoi = khungHinh.ToBitmap();
+
+        BeginInvoke(() =>
+        {
+            if (IsDisposed || CameraPic.IsDisposed)
+            {
+                anhMoi.Dispose();
+                return;
+            }
+
+            // GIẢI PHÓNG BITMAP CŨ: Tránh tình trạng tích tụ hàng trăm Image trong bộ nhớ
+            var anhCu = CameraPic.Image;
+            CameraPic.Image = anhMoi;
+            anhCu?.Dispose();
+        });
     }
 
     private async Task NhanDienVaChamCongAsync(Mat khungHinh)
@@ -184,32 +194,44 @@ public partial class CameraForm : Form
     private async Task GhiNhanChamCongAsync(string maNv, string hoTen, double doTuongDong, DateTime thoiGianCham)
     {
         await using var db = new HeThongChamCongContext();
+
+        // -------------------------------------------------------------
+        // 1. XỬ LÝ CHẤM RA (CHECK-OUT)
+        // -------------------------------------------------------------
         var nhatKyMo = await db.LichSuChamCongs
             .Include(ls => ls.PhanCong).ThenInclude(pc => pc.MaCaNavigation)
             .Where(ls => ls.MaNv == maNv && ls.ThoiGianRaThucTe == null)
             .OrderByDescending(ls => ls.NgayLamViec)
             .FirstOrDefaultAsync();
 
-        if (nhatKyMo is not null)
+        if (nhatKyMo?.PhanCong?.MaCaNavigation is not null)
         {
             var khoangCa = LayKhoangCa(nhatKyMo.PhanCong);
-            if (thoiGianCham >= khoangCa.Start && thoiGianCham <= khoangCa.End)
+
+            // SỬA LỖI: Cho phép chấm ra từ sau khi vào ca 30 phút đến 4 tiếng sau khi ca kết thúc (tăng ca/về trễ)
+            if (thoiGianCham >= khoangCa.Start.AddMinutes(30) && thoiGianCham <= khoangCa.End.AddHours(4))
             {
                 nhatKyMo.ThoiGianRaThucTe = thoiGianCham;
                 nhatKyMo.SoGioLam = Math.Max(0, (int)(thoiGianCham - nhatKyMo.ThoiGianVaoThucTe).TotalHours);
                 nhatKyMo.TrangThai = TinhTrangThai(nhatKyMo.PhanCong, nhatKyMo.ThoiGianVaoThucTe, thoiGianCham);
+                nhatKyMo.GhiChu = $"Chấm công tự động";
                 await db.SaveChangesAsync();
+
                 CapNhatThongTin($"Nhân viên: {hoTen} ({maNv})", $"Ca: {nhatKyMo.MaCa} - ĐÃ CHẤM RA", $"Độ tương đồng: {doTuongDong:F1}%");
                 CapNhatThongBao("Chấm ra thành công.", Color.Green);
                 return;
             }
         }
 
+        // -------------------------------------------------------------
+        // 2. XỬ LÝ CHẤM VÀO (CHECK-IN) CA MỚI
+        // -------------------------------------------------------------
         DateOnly ngayHienTai = DateOnly.FromDateTime(thoiGianCham);
         var phanCongs = await db.PhanCongs
             .Include(pc => pc.MaCaNavigation)
             .Where(pc => pc.Manv == maNv && pc.NgayLamViec == ngayHienTai)
             .ToListAsync();
+
         var caPhuHop = phanCongs
             .Select(pc => new { PhanCong = pc, KhoangCa = LayKhoangCa(pc) })
             .Where(x => thoiGianCham >= x.KhoangCa.Start - ThoiGianChoPhep && thoiGianCham <= x.KhoangCa.End)
@@ -218,7 +240,7 @@ public partial class CameraForm : Form
 
         if (caPhuHop is null)
         {
-            CapNhatThongBao($"{hoTen}: hiện không trong thời gian ca được phân công.", Color.DarkOrange);
+            CapNhatThongBao($"{hoTen}: Hiện không trong thời gian ca được phân công.", Color.DarkOrange);
             return;
         }
 
@@ -228,10 +250,13 @@ public partial class CameraForm : Form
             MaCa = caPhuHop.PhanCong.MaCa,
             NgayLamViec = ngayHienTai,
             ThoiGianVaoThucTe = thoiGianCham,
-            TrangThai = TinhTrangThai(caPhuHop.PhanCong, thoiGianCham, null)
+            TrangThai = TinhTrangThai(caPhuHop.PhanCong, thoiGianCham, null),
+            GhiChu  = $"Chấm công tự động"
         };
+
         db.LichSuChamCongs.Add(nhatKy);
         await db.SaveChangesAsync();
+
         CapNhatThongTin($"Nhân viên: {hoTen} ({maNv})", $"Ca: {nhatKy.MaCa} - ĐÃ CHẤM VÀO", $"Độ tương đồng: {doTuongDong:F1}%");
         CapNhatThongBao("Chấm vào thành công.", Color.Green);
     }

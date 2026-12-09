@@ -13,7 +13,13 @@ namespace He_Thong_Cham_Cong.Controllers
     [Authorize(Roles = "NV,QL")]
     public class LichSuChamCongCaNhanController : Controller
     {
-        HeThongChamCongContext db = new HeThongChamCongContext();
+        private readonly HeThongChamCongContext db;
+
+        public LichSuChamCongCaNhanController(HeThongChamCongContext db)
+        {
+            this.db = db;
+        }
+
         public async Task<IActionResult> Index(string? manv, int? thang,int? nam)
         {
             
@@ -28,8 +34,9 @@ namespace He_Thong_Cham_Cong.Controllers
             NhanVien? nv = await db.NhanViens.FindAsync(nvHienTai);
 
             List<LichSuChamCong> ds = await db.LichSuChamCongs
+                .AsNoTracking()
                 .Where(ls => ls.MaNv == nvHienTai && ls.NgayLamViec.Month == month && ls.NgayLamViec.Year == year)
-                 .OrderByDescending(ls => ls.NgayLamViec).ToListAsync();
+                .OrderByDescending(ls => ls.NgayLamViec).ToListAsync();
             LichSuChamCongThangViewModel ls = new LichSuChamCongThangViewModel
             {
                 MaNv = nvHienTai,
@@ -96,7 +103,7 @@ namespace He_Thong_Cham_Cong.Controllers
                     cell.Value = headers[i];
                     cell.Style.Font.Bold = true;
                    
-                    cell.Style.Font.FontColor = XLColor.White;
+                    cell.Style.Font.FontColor = XLColor.Black;
                     cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
                 }
 
