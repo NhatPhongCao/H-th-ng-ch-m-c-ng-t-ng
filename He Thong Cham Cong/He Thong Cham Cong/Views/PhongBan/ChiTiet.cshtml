@@ -1,24 +1,104 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
 @model He_Thong_Cham_Cong.Models.PhongBan
 @{
-    if (User.IsInRole("QL")) Layout = "~/Views/Shared/_Layout - QuanLy.cshtml";
-    else Layout = "~/Views/Shared/_Layout - NhanVien.cshtml";
+    bool laQuanLy = User.IsInRole("QL");
+    Layout = laQuanLy ? "~/Views/Shared/_Layout - QuanLy.cshtml" : "~/Views/Shared/_Layout - NhanVien.cshtml";
     ViewData["Title"] = "Chi tiết phòng ban";
+    var danhSachPhongBanDich = ViewBag.DanhSachPhongBanDich as SelectList;
+    bool coPhongBanDich = danhSachPhongBanDich != null && danhSachPhongBanDich.Any();
 }
-<h2>@Model.TenPb</h2>
-<dl class="row">
-    <dt class="col-sm-3">Mã phòng ban</dt><dd class="col-sm-9">@Model.MaPb</dd>
-    <dt class="col-sm-3">Mô tả</dt><dd class="col-sm-9">@(Model.MoTa ?? "-")</dd>
-    <dt class="col-sm-3">Trưởng phòng</dt><dd class="col-sm-9">@(Model.TruongPhongNavigation?.HoTen ?? "Chưa phân công")</dd>
-</dl>
-<h4>Nhân viên (@Model.NhanViens.Count)</h4>
-<table class="table"><thead><tr><th>Mã nhân viên</th><th>Họ tên</th><th>Email</th><th>Số điện thoại</th><th></th></tr></thead>
-<tbody>
-@foreach (var nv in Model.NhanViens.OrderBy(n => n.HoTen))
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@Model.TenPb</h2>
+    <div>
+        @if (laQuanLy)
+        {
+            <a asp-action="Sua" asp-route-id="@Model.MaPb" class="btn btn-warning">Sửa / Bổ nhiệm trưởng phòng</a>
+        }
+        <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+    </div>
+</div>
+
+@if (TempData["ThongBao"] is string thongBao)
 {
-    <tr>
-        <td>@nv.MaNv</td><td>@nv.HoTen</td><td>@nv.Email</td><td>@nv.Sdt</td>
-        
-    </tr>
+    <div class="alert alert-success">@thongBao</div>
 }
-</tbody></table>
-<a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+@if (TempData["Loi"] is string loi)
+{
+    <div class="alert alert-danger">@loi</div>
+}
+
+<dl class="row">
+    <dt class="col-sm-3">Mã phòng ban</dt>
+    <dd class="col-sm-9">@Model.MaPb</dd>
+    <dt class="col-sm-3">Mô tả</dt>
+    <dd class="col-sm-9">@(Model.MoTa ?? "-")</dd>
+    <dt class="col-sm-3">Trưởng phòng</dt>
+    <dd class="col-sm-9">@(Model.TruongPhongNavigation != null ? $"{Model.TruongPhongNavigation.HoTen} ({Model.TruongPhongNavigation.MaNv})" : "Chưa phân công")</dd>
+</dl>
+
+<h4>Nhân viên (@Model.NhanViens.Count)</h4>
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Mã nhân viên</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Số điện thoại</th>
+            @if (laQuanLy)
+            {
+                <th>Chuyển phòng ban</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+    @if (!Model.NhanViens.Any())
+    {
+        <tr>
+            <td colspan="@(laQuanLy ? 5 : 4)" class="text-muted text-center">Chưa có nhân viên nào trong phòng ban này.</td>
+        </tr>
+    }
+    else
+    {
+        foreach (var nv in Model.NhanViens.OrderBy(n => n.HoTen))
+        {
+            bool laTruongPhongHienTai = string.Equals(Model.TruongPhong, nv.MaNv, StringComparison.OrdinalIgnoreCase);
+            <tr>
+                <td>@nv.MaNv</td>
+                <td>
+                    @nv.HoTen
+                    @if (laTruongPhongHienTai)
+                    {
+                        <span class="badge bg-primary ms-1">Trưởng phòng</span>
+                    }
+                </td>
+                <td>@nv.Email</td>
+                <td>@nv.Sdt</td>
+                @if (laQuanLy)
+                {
+                    <td>
+                        @if (laTruongPhongHienTai)
+                        {
+                            <span class="text-muted small">Đổi trưởng phòng trước khi chuyển</span>
+                        }
+                        else if (!coPhongBanDich)
+                        {
+                            <span class="text-muted small">Chưa có phòng ban khác</span>
+                        }
+                        else
+                        {
+                            <form asp-action="ChuyenNhanVien" method="post" class="d-flex gap-2 align-items-center">
+                                <input type="hidden" name="maNv" value="@nv.MaNv" />
+                                <input type="hidden" name="returnMaPb" value="@Model.MaPb" />
+                                <select name="maPbDich" asp-items="danhSachPhongBanDich" class="form-select form-select-sm" style="max-width: 220px;" required>
+                                    <option value="">-- Chọn phòng đích --</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Chuyển</button>
+                            </form>
+                        }
+                    </td>
+                }
+            </tr>
+        }
+    }
+    </tbody>
+</table>

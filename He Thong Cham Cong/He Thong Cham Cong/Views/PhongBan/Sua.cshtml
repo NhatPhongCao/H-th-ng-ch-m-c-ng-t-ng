@@ -1,14 +1,53 @@
 @model He_Thong_Cham_Cong.Models.PhongBan
-@{ Layout = "~/Views/Shared/_Layout - QuanLy.cshtml"; ViewData["Title"] = "Sửa phòng ban"; }
+@{
+    Layout = "~/Views/Shared/_Layout - QuanLy.cshtml";
+    ViewData["Title"] = "Sửa phòng ban";
+    bool choPhepChuaPhanCong = ViewBag.ChoPhepChuaPhanCong is bool choPhep && choPhep;
+    int soUngVien = ViewBag.SoUngVien is int sl ? sl : 0;
+}
 <h2>Sửa phòng ban</h2>
 <form asp-action="Sua" asp-route-id="@Model.MaPb" method="post">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-    <div class="mb-3"><label asp-for="MaPb" class="form-label"></label><input asp-for="MaPb" class="form-control" readonly/></div>
-    <div class="mb-3"><label asp-for="TenPb" class="form-label"></label><input asp-for="TenPb" class="form-control"/><span asp-validation-for="TenPb" class="text-danger"></span></div>
-    <div class="mb-3"><label asp-for="MoTa" class="form-label"></label><textarea asp-for="MoTa" class="form-control"></textarea><span asp-validation-for="MoTa" class="text-danger"></span></div>
-    <div class="mb-3"><label asp-for="TruongPhong" class="form-label">Trưởng phòng</label>
-        <select asp-for="TruongPhong" asp-items="ViewBag.DanhSachNhanVien" class="form-select"><option value="">-- Chưa phân công --</option></select>
-        <span asp-validation-for="TruongPhong" class="text-danger"></span>
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="mb-3">
+        <label asp-for="MaPb" class="form-label">Mã phòng ban</label>
+        <input asp-for="MaPb" class="form-control" readonly />
     </div>
-    <button class="btn btn-primary" type="submit">Lưu thay đổi</button> <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+    <div class="mb-3">
+        <label asp-for="TenPb" class="form-label">Tên phòng ban</label>
+        <input asp-for="TenPb" class="form-control" maxlength="100" />
+        <span asp-validation-for="TenPb" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="MoTa" class="form-label">Mô tả</label>
+        <textarea asp-for="MoTa" class="form-control" maxlength="255"></textarea>
+        <span asp-validation-for="MoTa" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TruongPhong" class="form-label">Trưởng phòng</label>
+        <select asp-for="TruongPhong" asp-items="ViewBag.DanhSachNhanVien" class="form-select">
+            @if (choPhepChuaPhanCong)
+            {
+                <option value="">-- Chưa có nhân viên đủ điều kiện --</option>
+            }
+            else if (string.IsNullOrWhiteSpace(Model.TruongPhong))
+            {
+                <option value="">-- Chọn trưởng phòng --</option>
+            }
+        </select>
+        <span asp-validation-for="TruongPhong" class="text-danger"></span>
+        @if (soUngVien == 0)
+        {
+            <div class="form-text text-warning">
+                Phòng ban hiện chưa có nhân viên đủ điều kiện làm trưởng phòng (thuộc phòng này, có tài khoản đang hoạt động và không giữ vai trò QL).
+            </div>
+        }
+        else
+        {
+            <div class="form-text">
+                Chỉ hiển thị nhân viên thuộc phòng ban này, có tài khoản đang hoạt động và không giữ vai trò Quản lý (QL).
+            </div>
+        }
+    </div>
+    <button class="btn btn-primary" type="submit">Lưu thay đổi</button>
+    <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
 </form>
