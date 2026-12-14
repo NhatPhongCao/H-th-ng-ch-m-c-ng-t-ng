@@ -33,7 +33,10 @@
                         <td id="r">@item.Vector</td>
                         <td>@item.NgayTao</td>
                         <td>
-                        <a class="btn btn-danger" asp-action="Xoa" asp-route-id="@item.MaVector">Xóa</a>
+                        <form asp-action="Xoa" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@item.MaVector" />
+                            <button type="submit" class="btn btn-danger">Xóa</button>
+                        </form>
                         </td>
                     </tr>
                 }

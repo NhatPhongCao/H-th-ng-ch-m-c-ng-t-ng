@@ -1,0 +1,33 @@
+@model IEnumerable<He_Thong_Cham_Cong.Models.PhongBan>
+@{
+    if (User.IsInRole("QL")) Layout = "~/Views/Shared/_Layout - QuanLy.cshtml";
+    else Layout = "~/Views/Shared/_Layout - NhanVien.cshtml";
+    ViewData["Title"] = "Quản lý phòng ban";
+}
+<h2>Quản lý phòng ban</h2>
+@if (TempData["ThongBao"] is string thongBao) { <div class="alert alert-success">@thongBao</div> }
+@if (TempData["Loi"] is string loi) { <div class="alert alert-danger">@loi</div> }
+@if (User.IsInRole("QL")) { <p><a asp-action="Them" class="btn btn-primary">Thêm phòng ban</a></p> }
+<table class="table table-striped">
+    <thead><tr><th>Mã</th><th>Tên phòng ban</th><th>Trưởng phòng</th><th>Số nhân viên</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var pb in Model)
+    {
+        <tr>
+            <td>@pb.MaPb</td><td>@pb.TenPb</td>
+            <td>@(pb.TruongPhongNavigation?.HoTen ?? "Chưa phân công")</td>
+            <td>@pb.NhanViens.Count</td>
+            <td>
+                <a asp-action="ChiTiet" asp-route-id="@pb.MaPb" class="btn btn-sm btn-info">Chi tiết</a>
+                @if (User.IsInRole("QL"))
+                {
+                    <a asp-action="Sua" asp-route-id="@pb.MaPb" class="btn btn-sm btn-warning">Sửa</a>
+                    <form asp-action="Xoa" asp-route-id="@pb.MaPb" method="post" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa phòng ban này?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -9,11 +9,11 @@ public partial class LichSuChamCong
 
     public DateOnly NgayLamViec { get; set; }
 
-    public DateTime ThoiGianVaoThucTe { get; set; }
+    public DateTime? ThoiGianVaoThucTe { get; set; }
 
     public DateTime? ThoiGianRaThucTe { get; set; }
 
-    public int? SoGioLam { get; set; }
+    public decimal? SoGioLam { get; set; }
 
     public string MaCa { get; set; } = null!;
 

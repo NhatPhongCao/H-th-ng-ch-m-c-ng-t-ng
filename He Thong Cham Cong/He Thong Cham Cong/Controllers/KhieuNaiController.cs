@@ -15,23 +15,46 @@ namespace He_Thong_Cham_Cong.Controllers
             _db = db;
             _webHost = webHost; // Gán trực tiếp, KHÔNG dùng new!
         }
-        public async Task<IActionResult> Index()
+        [Authorize(Roles = "QL,TP")]
+        public IActionResult Index()
         {
-            List<KhieuNai> ds = await _db.KhieuNais.ToListAsync();
+            List<KhieuNai> ds = _db.KhieuNais
+                .Include(kn => kn.ManvNavigation)
+                .Include(kn => kn.NguoiDuyetNavigation)
+                .OrderByDescending(kn => kn.NgayLamViec)
+                .ToList();
+
+            if (User.IsInRole("TP"))
+            {
+                var truongPhong = _db.NhanViens.Find(User.Identity?.Name);
+                if (truongPhong == null || string.IsNullOrWhiteSpace(truongPhong.MaPb))
+                    return Forbid();
+
+                string maTruongPhong = User.Identity?.Name ?? string.Empty;
+                ds = ds.Where(kn => kn.ManvNavigation.MaPb == truongPhong.MaPb &&
+                                    !string.Equals(kn.Manv, maTruongPhong, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+
             return View(ds);
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> GuiKhieuNai(GuiKhieuNaiViewModel model)
+        [Authorize(Roles = "NV,TP")]
+        public IActionResult GuiKhieuNai(GuiKhieuNaiViewModel model)
         {
+            string? maNvDangNhap = User.Identity?.Name;
+            if (string.IsNullOrWhiteSpace(maNvDangNhap)) return Challenge();
+            model.MaNv = maNvDangNhap;
+
             if (!ModelState.IsValid)
             {
                 TempData["LoiGuiKhieuNai"] = "Vui lòng điền đầy đủ lý do khiếu nại.";
                 return RedirectToAction("Index", "LichSuChamCongCaNhan");
             }
 
-            var tonTaiChamCong = await _db.LichSuChamCongs.AnyAsync(ls =>
-                ls.MaNv == model.MaNv &&
+            var tonTaiChamCong = _db.LichSuChamCongs.Any(ls =>
+                ls.MaNv == maNvDangNhap &&
                 ls.NgayLamViec == model.NgayChamCong &&
                 ls.MaCa == model.MaCa);
 
@@ -41,29 +64,48 @@ namespace He_Thong_Cham_Cong.Controllers
                 return RedirectToAction("Index", "LichSuChamCongCaNhan");
             }
 
+            bool daCoKhieuNaiDangCho = _db.KhieuNais.Any(kn =>
+                kn.Manv == maNvDangNhap &&
+                kn.NgayLamViec == model.NgayChamCong &&
+                kn.Maca == model.MaCa &&
+                kn.TrangThaiDuyet == null);
+            if (daCoKhieuNaiDangCho)
+            {
+                TempData["LoiGuiKhieuNai"] = "Bản ghi chấm công này đã có khiếu nại đang chờ xử lý.";
+                return RedirectToAction("Index", "LichSuChamCongCaNhan");
+            }
+
             string? duongDanFile = null;
 
             // Lưu file vào wwwroot/uploads/khieu-nai/
             if (model.FileMinhChung != null && model.FileMinhChung.Length > 0)
             {
-                string folderPath = Path.Combine(_webHost.WebRootPath, "uploads", "khieu-nai");
+                string phanMoRong = Path.GetExtension(model.FileMinhChung.FileName).ToLowerInvariant();
+                string[] phanMoRongChoPhep = [".jpg", ".jpeg", ".png", ".webp", ".pdf"];
+                if (model.FileMinhChung.Length > 10 * 1024 * 1024 ||
+                    !phanMoRongChoPhep.Contains(phanMoRong))
+                {
+                    TempData["LoiGuiKhieuNai"] = "Minh chứng phải là ảnh hoặc PDF và không vượt quá 10 MB.";
+                    return RedirectToAction("Index", "LichSuChamCongCaNhan");
+                }
+
+                string folderPath = Path.Combine(_webHost.ContentRootPath, "App_Data", "uploads", "khieu-nai");
                 if (!Directory.Exists(folderPath)) Directory.CreateDirectory(folderPath);
 
-                string ext = Path.GetExtension(model.FileMinhChung.FileName);
-                string fileName = $"KN_{model.MaNv}_{DateTime.Now:yyyy-MM-dd}_{Guid.NewGuid().ToString("N")[..4]}{ext}";
+                string fileName = $"KN_{model.MaNv}_{DateTime.Now:yyyy-MM-dd}_{Guid.NewGuid():N}{phanMoRong}";
                 string fullPath = Path.Combine(folderPath, fileName);
 
                 using (var stream = new FileStream(fullPath, FileMode.Create))
                 {
-                    await model.FileMinhChung.CopyToAsync(stream);
+                    model.FileMinhChung.CopyTo(stream);
                 }
 
-                duongDanFile = $"/uploads/khieu-nai/{fileName}";
+                duongDanFile = $"private:{fileName}";
             }
 
             var kn = new KhieuNai
             {
-                Manv = model.MaNv,
+                Manv = maNvDangNhap,
                 NgayLamViec = model.NgayChamCong,
                 Maca = model.MaCa,
                 LyDo = model.LyDo,
@@ -72,27 +114,95 @@ namespace He_Thong_Cham_Cong.Controllers
             };
 
             _db.KhieuNais.Add(kn);
-            await _db.SaveChangesAsync();
+            _db.SaveChanges();
 
             TempData["ThongBaoGuiKhieuNai"] = "Đã gửi khiếu nại thành công.";
             return RedirectToAction("Index", "LichSuChamCongCaNhan");
         }
-        [HttpPost]
-        [Authorize(Roles = "QL")] // Chỉ Quản lý mới được phép thực hiện
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DuyetKhieuNai(int maKn, bool dongY)
+
+        [HttpGet]
+        [Authorize(Roles = "QL,TP")]
+        public IActionResult XemMinhChung(int maKn)
         {
-            // 1. Tìm bản ghi khiếu nại theo Mã khiếu nại
-            var khieuNai = await _db.KhieuNais.FindAsync(maKn);
+            var khieuNai = _db.KhieuNais
+                .Include(kn => kn.ManvNavigation)
+                .FirstOrDefault(kn => kn.Makn == maKn);
+            if (khieuNai == null || string.IsNullOrWhiteSpace(khieuNai.MinhChung))
+                return NotFound();
+
+            if (User.IsInRole("TP"))
+            {
+                var truongPhong = _db.NhanViens.Find(User.Identity?.Name);
+                if (truongPhong == null ||
+                    string.IsNullOrWhiteSpace(truongPhong.MaPb) ||
+                    khieuNai.ManvNavigation.MaPb != truongPhong.MaPb)
+                    return Forbid();
+            }
+
+            string tenTep = Path.GetFileName(khieuNai.MinhChung.StartsWith("private:", StringComparison.Ordinal)
+                ? khieuNai.MinhChung["private:".Length..]
+                : khieuNai.MinhChung);
+            if (string.IsNullOrWhiteSpace(tenTep)) return NotFound();
+
+            string duongDanTep;
+            if (khieuNai.MinhChung.StartsWith("private:", StringComparison.Ordinal))
+            {
+                duongDanTep = Path.Combine(_webHost.ContentRootPath, "App_Data", "uploads", "khieu-nai", tenTep);
+            }
+            else
+            {
+                // Đọc minh chứng cũ đang nằm trong wwwroot qua action đã kiểm tra quyền.
+                duongDanTep = Path.Combine(_webHost.WebRootPath, "uploads", "khieu-nai", tenTep);
+            }
+
+            if (!System.IO.File.Exists(duongDanTep)) return NotFound();
+
+            string contentType = Path.GetExtension(tenTep).ToLowerInvariant() switch
+            {
+                ".jpg" or ".jpeg" => "image/jpeg",
+                ".png" => "image/png",
+                ".webp" => "image/webp",
+                ".pdf" => "application/pdf",
+                _ => "application/octet-stream"
+            };
+
+            return PhysicalFile(duongDanTep, contentType);
+        }
+
+        [HttpPost]
+        [Authorize(Roles = "QL,TP")]
+        [ValidateAntiForgeryToken]
+        public IActionResult DuyetKhieuNai(int maKn, bool dongY)
+        {
+            var khieuNai = _db.KhieuNais
+                .Include(kn => kn.ManvNavigation)
+                .FirstOrDefault(kn => kn.Makn == maKn);
             if (khieuNai == null)
             {
                 TempData["LoiDuyetKhieuNai"] = "Không tìm thấy thông tin khiếu nại!";
-                return RedirectToAction("index");
+                return RedirectToAction(nameof(Index));
+            }
+
+            if (khieuNai.TrangThaiDuyet != null)
+            {
+                TempData["LoiDuyetKhieuNai"] = "Khiếu nại này đã được xử lý trước đó.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            string maNguoiDuyet = User.Identity?.Name ?? string.Empty;
+            if (string.IsNullOrWhiteSpace(maNguoiDuyet)) return Challenge();
+
+            if (User.IsInRole("TP"))
+            {
+                var truongPhong = _db.NhanViens.Find(maNguoiDuyet);
+                if (truongPhong == null ||
+                    string.IsNullOrWhiteSpace(truongPhong.MaPb) ||
+                    khieuNai.ManvNavigation.MaPb != truongPhong.MaPb ||
+                    string.Equals(khieuNai.Manv, maNguoiDuyet, StringComparison.OrdinalIgnoreCase))
+                    return Forbid();
             }
 
             // 2. Lấy mã Quản lý đang đăng nhập
-            string maNguoiDuyet = User.Identity?.Name ?? "";
-
             if (dongY)
             {
                 // 3a. THIẾT LẬP KHI CHẤP NHẬN KHIẾU NẠI
@@ -100,7 +210,7 @@ namespace He_Thong_Cham_Cong.Controllers
                 khieuNai.NguoiDuyet = maNguoiDuyet;
 
                 // Dựa vào bộ 3 (Manv, NgayLamViec, Maca) để tìm bản ghi Chấm công tương ứng
-                var lichSu = await _db.LichSuChamCongs.FirstOrDefaultAsync(ls =>
+                var lichSu = _db.LichSuChamCongs.FirstOrDefault(ls =>
                     ls.MaNv == khieuNai.Manv &&
                     ls.NgayLamViec == khieuNai.NgayLamViec &&
                     ls.MaCa == khieuNai.Maca);
@@ -108,11 +218,18 @@ namespace He_Thong_Cham_Cong.Controllers
                 if (lichSu != null)
                 {
                     // Tự động cập nhật trạng thái chấm công thành Đúng giờ (OnTime = 1)
-                    lichSu.TrangThai = 1;
+                    lichSu.TrangThai = (int)AttendanceStatus.OnTime;
 
                     // Ghi bổ sung ghi chú vết duyệt khiếu nại
-                    lichSu.GhiChu = (string.IsNullOrEmpty(lichSu.GhiChu) ? "" : lichSu.GhiChu + " | ")
-                                  + $"Đã duyệt KN #{khieuNai.Makn}";
+                    string ghiChuDuyet = $"Đã duyệt KN #{khieuNai.Makn}";
+                    string ghiChuCu = lichSu.GhiChu ?? string.Empty;
+                    int soKyTuChoGhiChuCu = Math.Max(0, 255 - ghiChuDuyet.Length - 3);
+                    if (ghiChuCu.Length > soKyTuChoGhiChuCu)
+                        ghiChuCu = ghiChuCu[..soKyTuChoGhiChuCu];
+
+                    lichSu.GhiChu = string.IsNullOrEmpty(ghiChuCu)
+                        ? ghiChuDuyet
+                        : ghiChuCu + " | " + ghiChuDuyet;
                 }
             }
             else
@@ -123,7 +240,7 @@ namespace He_Thong_Cham_Cong.Controllers
             }
 
             // 4. Lưu tất cả thay đổi vào CSDL trong 1 lần gọi
-            await _db.SaveChangesAsync();
+            _db.SaveChanges();
 
             // 5. Thông báo kết quả và chuyển hướng trang
             TempData["ThongBaoDuyetKhieuNai"] = dongY

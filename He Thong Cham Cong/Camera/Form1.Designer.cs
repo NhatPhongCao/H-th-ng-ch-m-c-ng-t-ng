@@ -109,7 +109,6 @@ partial class CameraForm
 
     #endregion
 
-    private PictureBox pictureBox1;
     private Label lblThongBao;
     private Label lblThoiGian;
     private Label lblNhanVien;

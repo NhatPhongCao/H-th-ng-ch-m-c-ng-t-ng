@@ -15,7 +15,7 @@ namespace He_Thong_Cham_Cong.ViewModels
         public int TongSoNgayCong { get; set; }
         public int SoLanDiMuon { get; set; }
         public int SoLanVeSom { get; set; }
-        public double TongSoGioLam { get; set; }
+        public decimal TongSoGioLam { get; set; }
 
         // Danh sách nhật ký chi tiết
         public List<LichSuChamCong> DanhSachChamCong { get; set; } = new();

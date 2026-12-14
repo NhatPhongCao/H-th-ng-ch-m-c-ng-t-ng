@@ -1,0 +1,24 @@
+@model He_Thong_Cham_Cong.Models.PhongBan
+@{
+    if (User.IsInRole("QL")) Layout = "~/Views/Shared/_Layout - QuanLy.cshtml";
+    else Layout = "~/Views/Shared/_Layout - NhanVien.cshtml";
+    ViewData["Title"] = "Chi tiết phòng ban";
+}
+<h2>@Model.TenPb</h2>
+<dl class="row">
+    <dt class="col-sm-3">Mã phòng ban</dt><dd class="col-sm-9">@Model.MaPb</dd>
+    <dt class="col-sm-3">Mô tả</dt><dd class="col-sm-9">@(Model.MoTa ?? "-")</dd>
+    <dt class="col-sm-3">Trưởng phòng</dt><dd class="col-sm-9">@(Model.TruongPhongNavigation?.HoTen ?? "Chưa phân công")</dd>
+</dl>
+<h4>Nhân viên (@Model.NhanViens.Count)</h4>
+<table class="table"><thead><tr><th>Mã nhân viên</th><th>Họ tên</th><th>Email</th><th>Số điện thoại</th><th></th></tr></thead>
+<tbody>
+@foreach (var nv in Model.NhanViens.OrderBy(n => n.HoTen))
+{
+    <tr>
+        <td>@nv.MaNv</td><td>@nv.HoTen</td><td>@nv.Email</td><td>@nv.Sdt</td>
+        
+    </tr>
+}
+</tbody></table>
+<a asp-action="Index" class="btn btn-secondary">Quay lại</a>

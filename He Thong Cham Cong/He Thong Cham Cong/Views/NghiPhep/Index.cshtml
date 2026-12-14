@@ -1,0 +1,62 @@
+@model IEnumerable<He_Thong_Cham_Cong.Models.DonNghiPhep>
+@{
+    Layout = "~/Views/Shared/_Layout - NhanVien.cshtml";
+    ViewData["Title"] = "Đơn nghỉ phép của tôi";
+}
+
+<h2>Đơn nghỉ phép của tôi</h2>
+
+@if (TempData["ThongBao"] != null)
+{
+    <div class="alert alert-success">@TempData["ThongBao"]</div>
+}
+
+<p>
+    <a asp-action="TaoDon" class="btn btn-primary">Tạo đơn nghỉ phép</a>
+</p>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Mã đơn</th>
+            <th>Thời gian nghỉ</th>
+            <th>Lý do</th>
+            <th>Ngày gửi</th>
+            <th>Trạng thái</th>
+            <th>Người duyệt</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr><td colspan="6" class="text-center">Bạn chưa gửi đơn nghỉ phép nào.</td></tr>
+        }
+        else
+        {
+            @foreach (var don in Model)
+            {
+                <tr>
+                    <td>@don.MaDonNghi</td>
+                    <td>@don.NgayBatDau.ToString("dd/MM/yyyy") - @don.NgayKetThuc.ToString("dd/MM/yyyy")</td>
+                    <td>@don.LyDo</td>
+                    <td>@don.NgayGui.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        @if (don.TrangThai == 1)
+                        {
+                            <span class="badge bg-success">Đã duyệt</span>
+                        }
+                        else if (don.TrangThai == 2)
+                        {
+                            <span class="badge bg-danger">Đã từ chối</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Chờ duyệt</span>
+                        }
+                    </td>
+                    <td>@(don.NguoiDuyetNavigation?.HoTen ?? "Chưa xử lý")</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

@@ -1,6 +1,9 @@
 @model IEnumerable<He_Thong_Cham_Cong.Models.LichSuChamCong>
 @{
-    Layout = "~/Views/Shared/_Layout - QuanLy.cshtml";
+    if (User.IsInRole("QL"))
+        Layout = "/Views/Shared/_Layout - QuanLy.cshtml";
+    else
+        Layout = "/Views/Shared/_Layout - NhanVien.cshtml";
     ViewData["Title"] = "Nhật ký chấm công";
 }
 
@@ -25,7 +28,10 @@
         
         <a asp-action="Index" class="btn btn-outline-secondary">Tất cả</a>
     </form>
-    <a asp-action="Them" class="btn btn-primary">Thêm nhật ký</a>
+    @if (User.IsInRole("QL"))
+    {
+        <a asp-action="Them" class="btn btn-primary">Thêm nhật ký</a>
+    }
 </div>
 
 <div class="table-responsive">
@@ -52,21 +58,24 @@
             {
                 @foreach (var item in Model)
                 {
-                    var tenTrangThai = (He_Thong_Cham_Cong.Models.AttendanceStatus)item.TrangThai switch
-                    {
-                        He_Thong_Cham_Cong.Models.AttendanceStatus.OnTime => "Đúng giờ",
-                        He_Thong_Cham_Cong.Models.AttendanceStatus.Late => "Đi muộn",
-                        He_Thong_Cham_Cong.Models.AttendanceStatus.EarlyLeave => "Về sớm",
-                        He_Thong_Cham_Cong.Models.AttendanceStatus.Leave => "Nghỉ phép",
-                        He_Thong_Cham_Cong.Models.AttendanceStatus.LateAndEarly => "Đi muộn và về sớm",
-                        _ => "Không xác định"
-                    };
+                    var tenTrangThai = item.TrangThai is int trangThai &&
+                        Enum.IsDefined(typeof(He_Thong_Cham_Cong.Models.AttendanceStatus), trangThai)
+                        ? ((He_Thong_Cham_Cong.Models.AttendanceStatus)trangThai) switch
+                        {
+                            He_Thong_Cham_Cong.Models.AttendanceStatus.OnTime => "Đúng giờ",
+                            He_Thong_Cham_Cong.Models.AttendanceStatus.Late => "Đi muộn",
+                            He_Thong_Cham_Cong.Models.AttendanceStatus.EarlyLeave => "Về sớm",
+                            He_Thong_Cham_Cong.Models.AttendanceStatus.Leave => "Nghỉ phép",
+                            He_Thong_Cham_Cong.Models.AttendanceStatus.LateAndEarly => "Đi muộn và về sớm",
+                            _ => "Không xác định"
+                        }
+                        : "Không xác định";
                     <tr>
                         <td>@item.NgayLamViec.ToString("dd/MM/yyyy")</td>
                         <td>@item.MaNv</td>
                         <td>@item.PhanCong.ManvNavigation.HoTen</td>
                         <td>@item.MaCa</td>
-                        <td>@item.ThoiGianVaoThucTe.ToString("HH:mm")</td>
+                        <td>@(item.ThoiGianVaoThucTe?.ToString("HH:mm") ?? "—")</td>
                         <td>@(item.ThoiGianRaThucTe?.ToString("HH:mm") ?? "—")</td>
                         <td>@tenTrangThai</td>
                         <td>@item.GhiChu</td>

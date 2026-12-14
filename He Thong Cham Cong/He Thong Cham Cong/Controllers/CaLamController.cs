@@ -1,31 +1,33 @@
 ﻿using He_Thong_Cham_Cong.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace He_Thong_Cham_Cong.Controllers
 {
+    [Authorize(Roles = "QL")]
     public class CaLamController : Controller
     {
-        private readonly HeThongChamCongContext db;
+        private readonly HeThongChamCongContext _db;
 
-        public CaLamController(HeThongChamCongContext db)
+        public CaLamController(HeThongChamCongContext context)
         {
-            this.db = db;
+            _db = context;
         }
-        public async Task<IActionResult> Index()
+        public IActionResult Index()
         {
-            List<CaLamViec> ds = await db.CaLamViecs.ToListAsync();
-            return View(ds);
+            var caLams = _db.CaLamViecs.ToList();
+            return View(caLams);
         }
-        public async Task<IActionResult> ChiTiet(string id, DateTime? ngay)
+        public IActionResult ChiTiet(string id, DateTime? ngay)
         {
             DateOnly ngayCanTim = DateOnly.FromDateTime(ngay ?? DateTime.Today);
-            List<PhanCong> ds = await db.PhanCongs
+            var phanCongs = _db.PhanCongs
                 .Where(pc => pc.MaCa == id && pc.NgayLamViec == ngayCanTim)
-                .ToListAsync();
+                .ToList();
 
-            ViewBag.soLuong = ds.Count;
-            return View(ds);
+            ViewBag.soLuong = phanCongs.Count;
+            return View(phanCongs);
         }
     }
 }

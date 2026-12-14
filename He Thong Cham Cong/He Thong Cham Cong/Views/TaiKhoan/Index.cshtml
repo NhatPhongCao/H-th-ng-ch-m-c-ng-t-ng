@@ -15,7 +15,7 @@
             <div class="col-md-5">
                 <label class="form-label fw-bold">Tìm kiếm nhân viên</label>
                 <input type="text"
-                       name="tuKhoa"
+                       name="search"
                        value="@ViewBag.TuKhoa"
                        class="form-control"
                        placeholder="Nhập mã NV hoặc họ tên..." />
@@ -77,18 +77,27 @@
             <tr>
                 <td>@item.MaNv</td>
                 <td>@item.MaNvNavigation.HoTen</td>
-                <td>@item.MaCvNavigation.ChucVu1</td>
+                <td>@(item.MaCvNavigation?.ChucVu1 ?? "Chưa gán")</td>
                 <td>@(item.TrangThai==1 ? "Hoạt động" : "Ngừng hoạt động")</td>
                 <td>
                     @if (item.TrangThai == 1)
                     {
-                        <a class="btn btn-danger" asp-action="DoiTrangThai" asp-route-id="@item.MaNv">Khóa tài khoản</a>
+                        <form asp-action="DoiTrangThai" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@item.MaNv" />
+                            <button type="submit" class="btn btn-danger">Khóa tài khoản</button>
+                        </form>
                     }
                     else
                     {
-                        <a class="btn btn-success" asp-action="DoiTrangThai" asp-route-id="@item.MaNv">Mở khóa tài khoản</a>
+                        <form asp-action="DoiTrangThai" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@item.MaNv" />
+                            <button type="submit" class="btn btn-success">Mở khóa tài khoản</button>
+                        </form>
                     }
-                    | <a class="btn btn-group" asp-action="ResetPassword" asp-route-id="@item.MaNv">Đặt lại mật khẩu</a>
+                    | <form asp-action="ResetPassword" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@item.MaNv" />
+                        <button type="submit" class="btn btn-group">Đặt lại mật khẩu</button>
+                    </form>
                 </td>
             </tr>
         }

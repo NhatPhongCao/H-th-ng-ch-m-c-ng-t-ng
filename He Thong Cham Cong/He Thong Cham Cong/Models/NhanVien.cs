@@ -23,6 +23,10 @@ public partial class NhanVien
 
     public virtual ICollection<KhieuNai> KhieuNaiNguoiDuyetNavigations { get; set; } = new List<KhieuNai>();
 
+    public virtual ICollection<DonNghiPhep> DonNghiPhepNguoiGui { get; set; } = new List<DonNghiPhep>();
+
+    public virtual ICollection<DonNghiPhep> DonNghiPhepNguoiDuyet { get; set; } = new List<DonNghiPhep>();
+
     public virtual ICollection<KhuonMat> KhuonMats { get; set; } = new List<KhuonMat>();
 
     public virtual ICollection<PhanCong> PhanCongs { get; set; } = new List<PhanCong>();

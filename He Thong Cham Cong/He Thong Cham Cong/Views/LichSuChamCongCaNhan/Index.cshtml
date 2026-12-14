@@ -1,7 +1,4 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@model He_Thong_Cham_Cong.ViewModels.LichSuChamCongThangViewModel
+﻿@model He_Thong_Cham_Cong.ViewModels.LichSuChamCongThangViewModel
 @{
     if (User.IsInRole("QL"))
         Layout = "/Views/Shared/_Layout - QuanLy.cshtml";
@@ -11,16 +8,21 @@
 }
 <div class="card mb-4 shadow-sm">
     <div class="card-body">
-        <!-- Form gửi dữ liệu dạng GET lên Action Index -->
         <form method="get" asp-action="Index" id="formLocChamCong" class="row g-3 align-items-center">
-
-            <!-- CHỌN THÁNG -->
+            @if (ViewBag.ChoPhepChonNhanVien == true)
+            {
+                <div class="col-auto">
+                    <label class="fw-bold me-2" for="manv">Nhân viên:</label>
+                    <select id="manv" name="manv" asp-items="ViewBag.DanhSachNhanVien"
+                            class="form-select d-inline-block w-auto" onchange="this.form.submit()">
+                    </select>
+                </div>
+            }
             <div class="col-auto">
                 <label class="fw-bold me-2">Tháng:</label>  
                 <select name="thang" class="form-select d-inline-block w-auto" onchange="this.form.submit()">
                     @for (int m = 1; m <= 12; m++)
                     {
-                        <!-- Nếu m trùng với Model.Thang thì tự đánh dấu selected -->
                         if (m == Model.Thang)
                         {
                             <option value="@m" selected>Tháng @m</option>
@@ -33,13 +35,11 @@
                 </select>
             </div>
 
-            <!-- CHỌN NĂM -->
             <div class="col-auto">
                 <label class="fw-bold me-2">Năm:</label>
                 <select name="nam" class="form-select d-inline-block w-auto" onchange="this.form.submit()">
                     @for (int y = DateTime.Now.Year - 2; y <= DateTime.Now.Year + 1; y++)
                     {
-                        <!-- Nếu y trùng với Model.Nam thì tự đánh dấu selected -->
                         if (y == Model.Nam)
                         {
                             <option value="@y" selected>Năm @y</option>
@@ -52,29 +52,19 @@
                 </select>
             </div>
 
-            <!-- NÚT LỌC THỦ CÔNG (TÙY CHỌN) -->
-            @* <div class="col-auto">
-                <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-filter"></i> Lọc dữ liệu
-                </button>
-            </div> *@
-
         </form>
-        @* <div class="col-auto align-self-end">
-            <button type="submit" class="btn btn-primary">
-                <i class="bi bi-search"></i> Xem báo cáo
-            </button> *@
 
-            <!-- NÚT XUẤT EXCEL -->
             <a asp-action="XuatExcel"
+               asp-route-manv="@Model.MaNv"
                asp-route-thang="@Model.Thang"
                asp-route-nam="@Model.Nam"
                class="btn btn-success ms-2">
                 <i class="bi bi-file-earmark-excel"></i> Xuất Excel
             </a>
-        </div>
-    </div>
-</div>
+     </div>
+ </div>
+
+
 <div class="row mb-4">
     <div class="col-md-3">
         <div class="card text-dark text-center p-3 shadow-sm">
@@ -143,9 +133,9 @@
                         <tr>
                             <td>@item.NgayLamViec.ToString("dd/MM/yyyy")</td>
                             <td>@item.MaCa</td>
-                            <td>@item.ThoiGianVaoThucTe.ToString("HH:mm:ss")</td>
+                            <td>@(item.ThoiGianVaoThucTe?.ToString("HH:mm:ss") ?? "--:--:--")</td>
                             <td>@(item.ThoiGianRaThucTe.HasValue ? item.ThoiGianRaThucTe.Value.ToString("HH:mm:ss") : "--:--:--")</td>
-                            <td>@(item.SoGioLam.HasValue ? $"{item.SoGioLam.Value}h" : "0h")</td>
+                            <td>@(item.SoGioLam.HasValue ? $"{item.SoGioLam.Value:0.0}h" : "0.0h")</td>
                             <td>
                                 @switch (item.TrangThai)
                                 {
@@ -158,6 +148,9 @@
                                     case (int)AttendanceStatus.EarlyLeave:
                                         <span class="badge bg-danger">Về sớm</span>
                                         break;
+                                    case (int)AttendanceStatus.Leave:
+                                        <span class="badge bg-secondary">Nghỉ phép</span>
+                                        break;
                                     case (int)AttendanceStatus.LateAndEarly:
                                         <span class="badge bg-danger">Đi muộn & Về sớm</span>
                                         break;
@@ -167,10 +160,11 @@
                                 }
                             </td>
                             <td>@item.GhiChu</td>
-                            @if (User.IsInRole("NV"))
+                            @if ((User.IsInRole("NV") || (User.IsInRole("TP") && User.Identity?.Name == item.MaNv)))
                             {
                                 <td class="text-center">
-                                    @if (item.TrangThai != (int)AttendanceStatus.OnTime)
+                                    @if (item.TrangThai != (int)AttendanceStatus.OnTime &&
+                                         item.TrangThai != (int)AttendanceStatus.Leave)
                                     {
                                         <button type="button"
                                                 class="btn btn-sm btn-outline-warning btn-gui-kn"

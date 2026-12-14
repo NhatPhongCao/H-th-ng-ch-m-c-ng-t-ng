@@ -1,0 +1,10 @@
+@model He_Thong_Cham_Cong.Models.PhongBan
+@{ Layout = "~/Views/Shared/_Layout - QuanLy.cshtml"; ViewData["Title"] = "Thêm phòng ban"; }
+<h2>Thêm phòng ban</h2>
+<form asp-action="Them" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="MaPb" class="form-label"></label><input asp-for="MaPb" class="form-control"/><span asp-validation-for="MaPb" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="TenPb" class="form-label"></label><input asp-for="TenPb" class="form-control"/><span asp-validation-for="TenPb" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="MoTa" class="form-label"></label><textarea asp-for="MoTa" class="form-control"></textarea><span asp-validation-for="MoTa" class="text-danger"></span></div>
+    <button class="btn btn-primary" type="submit">Lưu</button> <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+</form>

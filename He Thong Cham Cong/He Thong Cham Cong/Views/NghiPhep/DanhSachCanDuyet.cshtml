@@ -1,0 +1,75 @@
+@model IEnumerable<He_Thong_Cham_Cong.Models.DonNghiPhep>
+@{
+    Layout = User.IsInRole("QL")
+        ? "~/Views/Shared/_Layout - QuanLy.cshtml"
+        : "~/Views/Shared/_Layout - NhanVien.cshtml";
+    ViewData["Title"] = "Duyệt đơn nghỉ phép";
+}
+
+<h2>Đơn nghỉ phép chờ duyệt</h2>
+
+@if (TempData["Loi"] != null)
+{
+    <div class="alert alert-danger">@TempData["Loi"]</div>
+}
+@if (TempData["ThongBao"] != null)
+{
+    <div class="alert alert-success">@TempData["ThongBao"]</div>
+}
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Mã đơn</th>
+            <th>Nhân viên</th>
+            <th>Thời gian nghỉ</th>
+            <th>Lý do</th>
+            <th>Ngày gửi</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr><td colspan="6" class="text-center">Không có đơn đang chờ duyệt.</td></tr>
+        }
+        else
+        {
+            @foreach (var don in Model)
+            {
+                <tr>
+                    <td>@don.MaDonNghi</td>
+                    <td>@don.MaNvNavigation.HoTen (@don.MaNv)</td>
+                    <td>@don.NgayBatDau.ToString("dd/MM/yyyy") - @don.NgayKetThuc.ToString("dd/MM/yyyy")</td>
+                    <td>@don.LyDo</td>
+                    <td>@don.NgayGui.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        @if (don.TrangThai == 0)
+                        {
+                            <form asp-action="XuLy" asp-route-id="@don.MaDonNghi" method="post" class="d-inline">
+                                <input type="hidden" name="dongY" value="true" />
+                                <button type="submit" class="btn btn-success btn-sm">Duyệt</button>
+                            </form>
+                            <form asp-action="XuLy" asp-route-id="@don.MaDonNghi" method="post" class="d-inline">
+                                <input type="hidden" name="dongY" value="false" />
+                                <button type="submit" class="btn btn-danger btn-sm">Từ chối</button>
+                            </form>
+                        }
+                        else
+                        {
+                            if (don.TrangThai == 1)
+                            {
+                                <span class="badge bg-success">Đã duyệt</span>
+                            }
+                            else if (don.TrangThai == 2)
+                            {
+                                <span class="badge bg-danger">Đã từ chối</span>
+                            }
+                        }
+                        
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

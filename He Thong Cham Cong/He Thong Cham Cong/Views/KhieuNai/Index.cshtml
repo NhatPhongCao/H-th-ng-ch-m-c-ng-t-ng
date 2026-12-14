@@ -5,7 +5,9 @@
 }
 @model IEnumerable<He_Thong_Cham_Cong.Models.KhieuNai>
 @{
-    Layout = "~/Views/Shared/_Layout - QuanLy.cshtml";
+    Layout = User.IsInRole("QL")
+        ? "~/Views/Shared/_Layout - QuanLy.cshtml"
+        : "~/Views/Shared/_Layout - NhanVien.cshtml";
     ViewData["Title"] = "Duyệt khiếu nại";
 }
 
@@ -48,14 +50,14 @@
                 {
                     <tr>
                         <td>#@item.Makn</td>
-                        <td>@item.Manv</td>
+                        <td>@item.ManvNavigation?.HoTen (@item.Manv)</td>
                         <td>@item.NgayLamViec.ToString("dd/MM/yyyy")</td>
                         <td>@item.Maca</td>
                         <td>@item.LyDo</td>
                         <td>
                             @if (!string.IsNullOrEmpty(item.MinhChung))
                             {
-                                <a href="@item.MinhChung" target="_blank">Xem ảnh</a>
+                                <a asp-action="XemMinhChung" asp-route-maKn="@item.Makn" target="_blank" rel="noopener">Xem minh chứng</a>
                             }
                             else
                             {
@@ -97,7 +99,12 @@
                             }
                             else
                             {
-                                <small class="text-muted">Đã duyệt bởi: @item.NguoiDuyet</small>
+                                <small class="text-muted">
+                                    @(item.TrangThaiDuyet == true ? "Đã duyệt bởi: " : "Đã từ chối bởi: ")
+                                    @(item.NguoiDuyetNavigation == null
+                                        ? item.NguoiDuyet ?? "Không rõ"
+                                        : $"{item.NguoiDuyetNavigation.HoTen} ({item.NguoiDuyet})")
+                                </small>
                             }
                         </td>
                     </tr>

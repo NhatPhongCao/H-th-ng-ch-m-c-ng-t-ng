@@ -361,3 +361,18 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Temporary audit/review/build output folders & VS/build artifacts
+.audit-camera-build/
+.audit-web-build/
+.build-check/
+.review-final-camera/
+.review-final-web/
+.vs/
+bin/
+obj/
+
+# User uploads and archive backups
+**/wwwroot/uploads/
+**/App_Data/uploads/
+*.zip

@@ -28,10 +28,16 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="NhanVien" asp-action="Index">Nhân Viên</a>
                         </li>
                         <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="PhongBan" asp-action="Index">Phòng ban</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="CaLam" asp-action="Index">Ca làm việc</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="ChamCong" asp-action="Index">Nhật ký chấm công</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="ThongKe" asp-action="Index">Thống kê</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="TaiKhoan" asp-action="Index">Quản lý tài khoản nhân viên</a>
@@ -40,7 +46,12 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="KhieuNai" asp-action="Index">Khiếu nại</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark col-12" asp-area="" asp-controller="TaiKhoan" asp-action="DangXuat">Đăng xuất</a>
+                            <a class="nav-link text-dark" asp-controller="NghiPhep" asp-action="DanhSachCanDuyet">Duyệt nghỉ phép</a>
+                        </li>
+                        <li class="nav-item">
+                            <form asp-area="" asp-controller="TaiKhoan" asp-action="DangXuat" method="post" class="d-inline">
+                                <button type="submit" class="nav-link text-dark border-0 bg-transparent">Đăng xuất</button>
+                            </form>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark col-12" asp-area="" asp-controller="TaiKhoan" asp-action="FormReset">Đổi mật khẩu</a>

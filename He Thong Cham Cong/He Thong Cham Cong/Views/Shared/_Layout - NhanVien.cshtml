@@ -23,15 +23,38 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="LichSuChamCongCaNhan" asp-action="Index">Trang chủ</a>
                         </li>
+                        @if (User.IsInRole("TP"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="ThongKe" asp-action="Index">Thống kê phòng ban</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="ChamCong" asp-action="Index">Lịch sử chấm công phòng ban</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="PhongBan" asp-action="ChiTiet">Phòng ban</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="KhieuNai" asp-action="Index">Duyệt khiếu nại</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="NghiPhep" asp-action="DanhSachCanDuyet">Duyệt nghỉ phép</a>
+                            </li>
+                        }
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="TaiKhoan" asp-action="DangXuat">Đăng xuất</a>
+                            <a class="nav-link text-dark" asp-controller="NghiPhep" asp-action="Index">Đơn nghỉ phép của tôi</a>
+                        </li>
+                        <li class="nav-item">
+                            <form asp-area="" asp-controller="TaiKhoan" asp-action="DangXuat" method="post" class="d-inline">
+                                <button type="submit" class="nav-link text-dark border-0 bg-transparent">Đăng xuất</button>
+                            </form>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="NhanVien" asp-action="FormCapNhat" >Thông tin</a>
 
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="TaiKhoan" asp-action="FormReset" asp-route-id="@User.Identity.Name">Đổi mật khẩu</a>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="TaiKhoan" asp-action="FormReset">Đổi mật khẩu</a>
 
                         </li>
                     </ul>

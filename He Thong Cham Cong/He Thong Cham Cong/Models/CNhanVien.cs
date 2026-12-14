@@ -25,6 +25,7 @@
             return new NhanVien
             {
                 MaNv = nhanVien.MaNv,
+                MaPb = string.IsNullOrWhiteSpace(nhanVien.MaPb) ? null : nhanVien.MaPb,
                 HoTen = nhanVien.HoTen,
                 NgaySinh = nhanVien.NgaySinh,
                 GioiTinh = nhanVien.GioiTinh,
@@ -40,6 +41,7 @@
             return new CNhanVien
             {
                 MaNv = nhanVien.MaNv,
+                MaPb = nhanVien.MaPb ?? string.Empty,
                 HoTen = nhanVien.HoTen,
                 NgaySinh = nhanVien.NgaySinh,
                 GioiTinh = nhanVien.GioiTinh,

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,11 +21,15 @@ public partial class HeThongChamCongContext : DbContext
 
     public virtual DbSet<KhieuNai> KhieuNais { get; set; }
 
+    public virtual DbSet<DonNghiPhep> DonNghiPheps { get; set; }
+
     public virtual DbSet<KhuonMat> KhuonMats { get; set; }
 
     public virtual DbSet<LichSuChamCong> LichSuChamCongs { get; set; }
 
     public virtual DbSet<NhanVien> NhanViens { get; set; }
+
+    public virtual DbSet<PhongBan> PhongBans { get; set; }
 
     public virtual DbSet<PhanCong> PhanCongs { get; set; }
 
@@ -35,12 +39,9 @@ public partial class HeThongChamCongContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        // The web application supplies the connection string through DI/configuration.
-        // Keep this fallback for the standalone Camera application, which creates this
-        // context directly, but never override an explicitly configured provider.
         if (!optionsBuilder.IsConfigured)
         {
-            optionsBuilder.UseSqlServer("Server=DESKTOP-A89VCHM;Database=HeThongChamCong;Trusted_Connection=True;TrustServerCertificate=True;");
+            optionsBuilder.UseSqlServer("Server=.;Database=HeThongChamCong;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true");
         }
     }
 
@@ -104,6 +105,40 @@ public partial class HeThongChamCongContext : DbContext
                 .HasConstraintName("FK_Khieu_Nai_Lich_Su_Cham_Cong");
         });
 
+        modelBuilder.Entity<DonNghiPhep>(entity =>
+        {
+            entity.HasKey(e => e.MaDonNghi);
+
+            entity.ToTable("DonNghiPhep");
+
+            entity.Property(e => e.MaDonNghi)
+                .HasMaxLength(5)
+                .IsUnicode(false);
+            entity.Property(e => e.MaNv)
+                .HasMaxLength(5)
+                .IsUnicode(false)
+                .HasColumnName("MaNV");
+            entity.Property(e => e.NguoiDuyet)
+                .HasMaxLength(5)
+                .IsUnicode(false);
+            entity.Property(e => e.NgayBatDau).HasColumnType("date");
+            entity.Property(e => e.NgayKetThuc).HasColumnType("date");
+            entity.Property(e => e.NgayGui).HasColumnType("date");
+            entity.Property(e => e.LyDo).HasMaxLength(255);
+
+            entity.HasOne(e => e.NguoiDuyetNavigation)
+                .WithMany(nv => nv.DonNghiPhepNguoiDuyet)
+                .HasForeignKey(e => e.NguoiDuyet)
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_DonNghiPhep_Nhan_Vien");
+
+            entity.HasOne(e => e.MaNvNavigation)
+                .WithMany(nv => nv.DonNghiPhepNguoiGui)
+                .HasForeignKey(e => e.MaNv)
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_DonNghiPhep_Nhan_Vien1");
+        });
+
         modelBuilder.Entity<KhuonMat>(entity =>
         {
             entity.HasKey(e => e.MaVector).HasName("PK__Vector_K__14346DAD7D536A19");
@@ -136,6 +171,7 @@ public partial class HeThongChamCongContext : DbContext
             entity.Property(e => e.MaCa)
                 .HasMaxLength(5)
                 .IsUnicode(false);
+            entity.Property(e => e.SoGioLam).HasPrecision(5, 1);
             entity.Property(e => e.ThoiGianRaThucTe).HasColumnType("datetime");
             entity.Property(e => e.ThoiGianVaoThucTe).HasColumnType("datetime");
 
@@ -168,11 +204,54 @@ public partial class HeThongChamCongContext : DbContext
                 .HasMaxLength(10)
                 .IsUnicode(false)
                 .HasColumnName("SDT");
+            entity.Property(e => e.MaPb)
+                .HasMaxLength(5)
+                .IsUnicode(false)
+                .HasColumnName("MaPB");
+
+            entity.HasOne(d => d.MaPbNavigation)
+                .WithMany(p => p.NhanViens)
+                .HasForeignKey(d => d.MaPb)
+                .OnDelete(DeleteBehavior.NoAction);
+        });
+
+        modelBuilder.Entity<PhongBan>(entity =>
+        {
+            entity.HasKey(e => e.MaPb);
+
+            entity.ToTable("Phong_Ban");
+
+            entity.HasIndex(e => e.TruongPhong)
+                .IsUnique()
+                .HasDatabaseName("UX_Phong_Ban_TruongPhong")
+                .HasFilter("[TruongPhong] IS NOT NULL");
+
+            entity.Property(e => e.MaPb)
+                .HasMaxLength(5)
+                .IsUnicode(false)
+                .HasColumnName("MaPB");
+            entity.Property(e => e.TenPb)
+                .HasMaxLength(100)
+                .HasColumnName("TenPB");
+            entity.Property(e => e.MoTa).HasMaxLength(255);
+            entity.Property(e => e.TruongPhong)
+                .HasMaxLength(5)
+                .IsUnicode(false);
+            entity.Property(e => e.Soluong).HasColumnName("Soluong");
+
+            entity.HasOne(d => d.TruongPhongNavigation)
+                .WithOne()
+                .HasForeignKey<PhongBan>(d => d.TruongPhong)
+                .OnDelete(DeleteBehavior.NoAction);
         });
 
         modelBuilder.Entity<PhanCong>(entity =>
         {
             entity.HasKey(e => new { e.Manv, e.MaCa, e.NgayLamViec }).HasName("PK_Phan_Cong_Ca");
+
+            entity.HasIndex(e => new { e.Manv, e.NgayLamViec })
+                .IsUnique()
+                .HasDatabaseName("UX_Phan_Cong_Manv_NgayLamViec");
 
             entity.ToTable("Phan_Cong");
 

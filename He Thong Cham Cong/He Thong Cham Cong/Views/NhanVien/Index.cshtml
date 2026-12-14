@@ -10,6 +10,10 @@
     </head>
     <body>
     <div class="container-fluid mt-3">
+        @if (TempData["ThongBao"] is string thongBao)
+        {
+            <div class="alert alert-success">@thongBao</div>
+        }
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h3 class="fw-bold text-primary"><i class="bi bi-people-fill"></i> QUẢN LÝ NHÂN VIÊN</h3>
             <a asp-action="FormThem" class="btn btn-success">
@@ -26,13 +30,15 @@
                         <button type="submit" class="btn btn-primary">
                             <i class="bi bi-search"></i> Tìm kiếm
                         </button>
-                        @if (!string.IsNullOrEmpty(ViewBag.TuKhoa as string))
-                        {
-                            <a asp-action="Index" class="btn btn-outline-secondary">Xóa lọc</a>
-                        }
+                       
+                         <a asp-action="Index" class="btn btn-outline-secondary">Xóa lọc</a>
+                        
                     </div>
                 </div>
             </form>
+               @* <a class="btn btn-secondary" asp-action="Index">
+                    <i class="bi bi-arrow-clockwise"></i> Làm mới
+                </a> *@
         </div>
     </div>
     <table class="table">
@@ -42,6 +48,7 @@
                 <th>Họ và tên</th>
                 <th>Ngày Sinh</th>
                 <th>Giới tính</th>
+                <th>Phòng ban</th>
                 
                 
                 <th></th>
@@ -56,6 +63,7 @@
                     <td>@item.HoTen</td>
                     <td>@item.NgaySinh.ToShortDateString()</td>
                     <td>@item.GioiTinh</td>
+                    <td>@(item.MaPbNavigation?.TenPb ?? "Chưa phân phòng")</td>
                     
                     
                     <td><a class="btn btn-primary" asp-action="ChiTiet" asp-route-manv="@item.MaNv">Chi Tiết</a></td>

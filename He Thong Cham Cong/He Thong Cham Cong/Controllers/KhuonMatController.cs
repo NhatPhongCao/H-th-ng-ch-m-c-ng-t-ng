@@ -2,11 +2,13 @@
 using He_Thong_Cham_Cong.Models;
 using He_Thong_Cham_Cong.Service;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using System.Xml;
 
 namespace He_Thong_Cham_Cong.Controllers
 {
+    [Authorize(Roles = "QL")]
     public class KhuonMatController : Controller
     {
         private readonly HeThongChamCongContext db;
@@ -18,9 +20,9 @@ namespace He_Thong_Cham_Cong.Controllers
             this.db = db;
         }
         
-        public async Task<IActionResult> Index(string id)
+        public IActionResult Index(string id)
         {
-            List<KhuonMat> ds = await db.KhuonMats.Include(nv => nv.MaNvNavigation).Where(nv=>nv.MaNv==id).ToListAsync();
+            List<KhuonMat> ds = db.KhuonMats.Include(nv => nv.MaNvNavigation).Where(nv=>nv.MaNv==id).ToList();
             
             
             ViewBag.ID = id;
@@ -38,12 +40,14 @@ namespace He_Thong_Cham_Cong.Controllers
 
             return View(v);
         }
-        public async Task<IActionResult> Them(CKhuonMat v, IFormFile fileAnh)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Them(CKhuonMat v, IFormFile fileAnh)
         {
             
-            if (fileAnh == null || fileAnh.Length == 0)
+            if (fileAnh == null || fileAnh.Length == 0 || fileAnh.Length > 10 * 1024 * 1024)
             {
-                ModelState.AddModelError("", "Ảnh không hợp lệ");
+                ModelState.AddModelError("", "Ảnh không hợp lệ hoặc vượt quá 10 MB.");
                 return View("FormThem", v);
             }
             try
@@ -53,8 +57,8 @@ namespace He_Thong_Cham_Cong.Controllers
                 v.NgayTao = DateTime.Now;
                 
 
-                await db.KhuonMats.AddAsync(CKhuonMat.ChuyenDoi(v));
-                await db.SaveChangesAsync();
+                db.KhuonMats.Add(CKhuonMat.ChuyenDoi(v));
+                db.SaveChanges();
                 
             }
             catch(InvalidCastException ex)
@@ -69,13 +73,15 @@ namespace He_Thong_Cham_Cong.Controllers
             }
             return RedirectToAction("Index", new { id = v.MaNv });
         }
-        public async Task<IActionResult> Xoa(int id)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Xoa(int id)
         {
-            KhuonMat? v = await db.KhuonMats.FindAsync(id);
+            KhuonMat? v = db.KhuonMats.Find(id);
             if (v != null)
             {
                 db.KhuonMats.Remove(v);
-                await db.SaveChangesAsync();
+                db.SaveChanges();
             }
             return RedirectToAction("Index", new { id = v?.MaNv });
         }

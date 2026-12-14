@@ -14,12 +14,29 @@
     <title>Cap Nhat nhan vien</title>
 </head>
 <body>
-    
+    @if (TempData["ThongBao"] is string thongBao)
+    {
+        <div class="alert alert-success">@thongBao</div>
+    }
     <div class="mb-3" asp-validation-summary="ModelOnly"></div>
     <form method="post" asp-action="CapNhat">
         <div class="mb-3">
             <label class="form-label">ID:</label>
             <input class="form-control" type="text" asp-for="MaNv" readonly />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Phòng ban:</label>
+            @if (User.IsInRole("QL"))
+            {
+                <select class="form-select" asp-for="MaPb" asp-items="ViewBag.PhongBans">
+                    <option value="">-- Chưa phân phòng --</option>
+                </select>
+                <span asp-validation-for="MaPb" class="text-danger"></span>
+            }
+            else
+            {
+                <input class="form-control" value="@ViewBag.TenPhongBan" readonly />
+            }
         </div>
         <div class="mb-3">
             <label class="form-lable">Họ và tên: </label>

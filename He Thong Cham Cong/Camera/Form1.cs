@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.Drawing;
-using System.Drawing.Imaging;
 using System.ComponentModel;
 using Emgu.CV;
 using He_Thong_Cham_Cong.Models;
@@ -12,7 +11,8 @@ namespace Camera;
 public partial class CameraForm : Form
 {
     private const double NguongNhanDien = 75.0;
-    private static readonly TimeSpan ThoiGianChoPhep = TimeSpan.FromMinutes(5);
+    private static readonly TimeSpan ThoiGianChoPhepDiMuon = TimeSpan.FromMinutes(10);
+    private static readonly TimeSpan ThoiGianChoPhepVeSom = TimeSpan.FromMinutes(5);
     private readonly SemaphoreSlim _khoaNhanDien = new(1, 1);
     private readonly Stopwatch _dongHoNhanDien = Stopwatch.StartNew();
     private readonly Dictionary<string, DateTime> _lanDaXuLy = [];
@@ -160,12 +160,13 @@ public partial class CameraForm : Form
                 .OrderByDescending(x => x.DoTuongDong)
                 .FirstOrDefault();
 
-            if (ketQua is null || ketQua.DoTuongDong < NguongNhanDien)
+            if (ketQua is null || !ketQua.DoTuongDong.HasValue || ketQua.DoTuongDong.Value < NguongNhanDien)
             {
                 CapNhatThongBao("Không nhận diện được nhân viên.", Color.DarkOrange);
                 return;
             }
 
+            double doTuongDong = ketQua.DoTuongDong.Value;
             string maNv = ketQua.KhuonMat.MaNv;
             DateTime thoiGianCham = DateTime.Now;
             if (_lanDaXuLy.TryGetValue(maNv, out DateTime lanTruoc) && thoiGianCham - lanTruoc < TimeSpan.FromSeconds(8))
@@ -174,7 +175,7 @@ public partial class CameraForm : Form
             }
 
             _lanDaXuLy[maNv] = thoiGianCham;
-            await GhiNhanChamCongAsync(maNv, ketQua.KhuonMat.MaNvNavigation.HoTen, ketQua.DoTuongDong.Value, thoiGianCham);
+            await GhiNhanChamCongAsync(maNv, ketQua.KhuonMat.MaNvNavigation.HoTen, doTuongDong, thoiGianCham);
         }
         catch (InvalidOperationException)
         {
@@ -200,9 +201,10 @@ public partial class CameraForm : Form
         // -------------------------------------------------------------
         var nhatKyMo = await db.LichSuChamCongs
             .Include(ls => ls.PhanCong).ThenInclude(pc => pc.MaCaNavigation)
-            .Where(ls => ls.MaNv == maNv && ls.ThoiGianRaThucTe == null)
+            .Where(ls => ls.MaNv == maNv && ls.ThoiGianVaoThucTe.HasValue &&
+                ls.ThoiGianRaThucTe == null && ls.TrangThai != (int)AttendanceStatus.Leave)
             .OrderByDescending(ls => ls.NgayLamViec)
-            .FirstOrDefaultAsync();
+            .FirstOrDefaultAsync();     
 
         if (nhatKyMo?.PhanCong?.MaCaNavigation is not null)
         {
@@ -212,8 +214,10 @@ public partial class CameraForm : Form
             if (thoiGianCham >= khoangCa.Start.AddMinutes(30) && thoiGianCham <= khoangCa.End.AddHours(4))
             {
                 nhatKyMo.ThoiGianRaThucTe = thoiGianCham;
-                nhatKyMo.SoGioLam = Math.Max(0, (int)(thoiGianCham - nhatKyMo.ThoiGianVaoThucTe).TotalHours);
-                nhatKyMo.TrangThai = TinhTrangThai(nhatKyMo.PhanCong, nhatKyMo.ThoiGianVaoThucTe, thoiGianCham);
+                DateTime thoiGianVao = nhatKyMo.ThoiGianVaoThucTe!.Value;
+                double soGioLamTron = Math.Ceiling((thoiGianCham - thoiGianVao).TotalMinutes / 30) * 0.5;
+                nhatKyMo.SoGioLam = (decimal)Math.Max(0, soGioLamTron);
+                nhatKyMo.TrangThai = (int)TinhTrangThai(nhatKyMo.PhanCong, thoiGianVao, thoiGianCham);
                 nhatKyMo.GhiChu = $"Chấm công tự động";
                 await db.SaveChangesAsync();
 
@@ -234,7 +238,7 @@ public partial class CameraForm : Form
 
         var caPhuHop = phanCongs
             .Select(pc => new { PhanCong = pc, KhoangCa = LayKhoangCa(pc) })
-            .Where(x => thoiGianCham >= x.KhoangCa.Start - ThoiGianChoPhep && thoiGianCham <= x.KhoangCa.End)
+            .Where(x => thoiGianCham >= x.KhoangCa.Start - ThoiGianChoPhepDiMuon && thoiGianCham <= x.KhoangCa.End)
             .OrderBy(x => Math.Abs((x.KhoangCa.Start - thoiGianCham).TotalMinutes))
             .FirstOrDefault();
 
@@ -250,7 +254,7 @@ public partial class CameraForm : Form
             MaCa = caPhuHop.PhanCong.MaCa,
             NgayLamViec = ngayHienTai,
             ThoiGianVaoThucTe = thoiGianCham,
-            TrangThai = TinhTrangThai(caPhuHop.PhanCong, thoiGianCham, null),
+            TrangThai = (int)TinhTrangThai(caPhuHop.PhanCong, thoiGianCham, null),
             GhiChu  = $"Chấm công tự động"
         };
 
@@ -273,33 +277,15 @@ public partial class CameraForm : Form
         return (batDau, ketThuc);
     }
 
-    private static int TinhTrangThai(PhanCong phanCong, DateTime vao, DateTime? ra)
+    private static AttendanceStatus TinhTrangThai(PhanCong phanCong, DateTime vao, DateTime? ra)
     {
         var khoangCa = LayKhoangCa(phanCong);
-        bool diMuon = vao > khoangCa.Start.Add(ThoiGianChoPhep);
-        bool veSom = ra.HasValue && ra.Value < khoangCa.End.Subtract(ThoiGianChoPhep);
-        return diMuon && veSom ? 4 : diMuon ? 1 : veSom ? 2 : 0;
-    }
-
-    private void CapNhatAnh(Bitmap anh)
-    {
-        if (IsDisposed || !IsHandleCreated)
-        {
-            anh.Dispose();
-            return;
-        }
-
-        BeginInvoke(() =>
-        {
-            if (IsDisposed || CameraPic.IsDisposed)
-            {
-                anh.Dispose();
-                return;
-            }
-
-            CameraPic.Image?.Dispose();
-            CameraPic.Image = anh;
-        });
+        bool diMuon = vao > khoangCa.Start.Add(ThoiGianChoPhepDiMuon);
+        bool veSom = ra.HasValue && ra.Value < khoangCa.End.Subtract(ThoiGianChoPhepVeSom);
+        if (diMuon && veSom) return AttendanceStatus.LateAndEarly;
+        if (diMuon) return AttendanceStatus.Late;
+        if (veSom) return AttendanceStatus.EarlyLeave;
+        return AttendanceStatus.OnTime;
     }
 
     private void CapNhatThongBao(string noiDung, Color mauSac)

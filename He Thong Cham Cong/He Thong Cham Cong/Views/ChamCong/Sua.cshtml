@@ -1,6 +1,8 @@
 @model He_Thong_Cham_Cong.ViewModels.SuaNhatKyChamCongViewModel
 @{
-    Layout = "~/Views/Shared/_Layout - QuanLy.cshtml";
+    Layout = User.IsInRole("QL")
+        ? "~/Views/Shared/_Layout - QuanLy.cshtml"
+        : "~/Views/Shared/_Layout - NhanVien.cshtml";
     ViewData["Title"] = "Sửa nhật ký chấm công";
 }
 
@@ -20,7 +22,7 @@
         <dt class="col-sm-3">Ca</dt>
         <dd class="col-sm-9">@Model.MaCa</dd>
         <dt class="col-sm-3">Giờ vào</dt>
-        <dd class="col-sm-9">@Model.ThoiGianVaoThucTe.ToString("dd/MM/yyyy HH:mm")</dd>
+        <dd class="col-sm-9">@(Model.ThoiGianVaoThucTe?.ToString("dd/MM/yyyy HH:mm") ?? "Không có giờ vào (nghỉ phép)")</dd>
         <dt class="col-sm-3">Giờ ra</dt>
         <dd class="col-sm-9">@(Model.ThoiGianRaThucTe?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa chấm công ra")</dd>
     </dl>
