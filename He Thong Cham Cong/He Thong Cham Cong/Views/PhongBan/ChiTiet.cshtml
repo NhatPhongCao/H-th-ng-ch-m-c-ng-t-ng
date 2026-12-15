@@ -7,165 +7,98 @@
     var danhSachPhongBanDich = ViewBag.DanhSachPhongBanDich as SelectList;
     bool coPhongBanDich = danhSachPhongBanDich != null && danhSachPhongBanDich.Any();
 }
-
-<!-- Tiêu đề & Nút thao tác cùng 1 hàng -->
-<div class="page-header">
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@Model.TenPb</h2>
     <div>
-        <h2 class="page-title">
-            <i class="bi bi-building-fill-check"></i>
-            <span>@Model.TenPb</span>
-        </h2>
-        <p class="page-subtitle">Thông tin chi tiết và danh sách nhân sự trực thuộc phòng ban</p>
-    </div>
-    <div class="d-flex align-items-center gap-2 flex-wrap">
         @if (laQuanLy)
         {
-            <a asp-action="Sua" asp-route-id="@Model.MaPb" class="btn btn-sm btn-warning fw-semibold">
-                <i class="bi bi-pencil-square me-1"></i>Sửa / Bổ nhiệm trưởng phòng
-            </a>
+            <a asp-action="Sua" asp-route-id="@Model.MaPb" class="btn btn-warning">Sửa / Bổ nhiệm trưởng phòng</a>
         }
-        <a asp-action="Index" class="btn btn-sm btn-outline-secondary">
-            <i class="bi bi-arrow-left me-1"></i>Quay lại
-        </a>
+        <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
     </div>
 </div>
 
 @if (TempData["ThongBao"] is string thongBao)
 {
-    <div class="alert alert-success alert-dismissible fade show d-flex align-items-center mb-3" role="alert">
-        <i class="bi bi-check-circle-fill me-2"></i>
-        <div>@thongBao</div>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
+    <div class="alert alert-success">@thongBao</div>
 }
 @if (TempData["Loi"] is string loi)
 {
-    <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center mb-3" role="alert">
-        <i class="bi bi-exclamation-triangle-fill me-2"></i>
-        <div>@loi</div>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
+    <div class="alert alert-danger">@loi</div>
 }
 
-<!-- Card Thông tin chung phòng ban -->
-<div class="card mb-4">
-    <div class="card-body">
-        <div class="row g-3">
-            <div class="col-sm-6 col-lg-3">
-                <div class="info-grid-label mb-1">Mã phòng ban</div>
-                <div class="info-grid-value">
-                    <span class="badge bg-light text-dark border font-monospace fs-6">@Model.MaPb</span>
-                </div>
-            </div>
-            <div class="col-sm-6 col-lg-4">
-                <div class="info-grid-label mb-1">Trưởng phòng</div>
-                <div class="info-grid-value">
-                    @if (Model.TruongPhongNavigation != null)
-                    {
-                        <span class="badge-status badge-status-info">
-                            <i class="bi bi-person-badge-fill"></i>
-                            @Model.TruongPhongNavigation.HoTen (@Model.TruongPhongNavigation.MaNv)
-                        </span>
-                    }
-                    else
-                    {
-                        <span class="badge-status badge-status-secondary">Chưa phân công</span>
-                    }
-                </div>
-            </div>
-            <div class="col-sm-12 col-lg-5">
-                <div class="info-grid-label mb-1">Mô tả</div>
-                <div class="info-grid-value">@(string.IsNullOrWhiteSpace(Model.MoTa) ? "-" : Model.MoTa)</div>
-            </div>
-        </div>
-    </div>
-</div>
+<dl class="row">
+    <dt class="col-sm-3">Mã phòng ban</dt>
+    <dd class="col-sm-9">@Model.MaPb</dd>
+    <dt class="col-sm-3">Mô tả</dt>
+    <dd class="col-sm-9">@(Model.MoTa ?? "-")</dd>
+    <dt class="col-sm-3">Trưởng phòng</dt>
+    <dd class="col-sm-9">@(Model.TruongPhongNavigation != null ? $"{Model.TruongPhongNavigation.HoTen} ({Model.TruongPhongNavigation.MaNv})" : "Chưa phân công")</dd>
+</dl>
 
-<!-- Card Danh sách nhân viên thuộc phòng ban -->
-<div class="card">
-    <div class="table-card-header">
-        <h5 class="table-card-title">
-            <i class="bi bi-people-fill text-primary"></i>
-            <span>Nhân viên (@Model.NhanViens.Count)</span>
-        </h5>
-    </div>
-    <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-            <thead>
-                <tr>
-                    <th>Mã nhân viên</th>
-                    <th>Họ tên</th>
-                    <th>Email</th>
-                    <th>Số điện thoại</th>
-                    @if (laQuanLy)
+<h4>Nhân viên (@Model.NhanViens.Count)</h4>
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Mã nhân viên</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Số điện thoại</th>
+            @if (laQuanLy)
+            {
+                <th>Chuyển phòng ban</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+    @if (!Model.NhanViens.Any())
+    {
+        <tr>
+            <td colspan="@(laQuanLy ? 5 : 4)" class="text-muted text-center">Chưa có nhân viên nào trong phòng ban này.</td>
+        </tr>
+    }
+    else
+    {
+        foreach (var nv in Model.NhanViens.OrderBy(n => n.HoTen))
+        {
+            bool laTruongPhongHienTai = string.Equals(Model.TruongPhong, nv.MaNv, StringComparison.OrdinalIgnoreCase);
+            <tr>
+                <td>@nv.MaNv</td>
+                <td>
+                    @nv.HoTen
+                    @if (laTruongPhongHienTai)
                     {
-                        <th>Chuyển phòng ban</th>
+                        <span class="badge bg-primary ms-1">Trưởng phòng</span>
                     }
-                </tr>
-            </thead>
-            <tbody>
-                @if (!Model.NhanViens.Any())
+                </td>
+                <td>@nv.Email</td>
+                <td>@nv.Sdt</td>
+                @if (laQuanLy)
                 {
-                    <tr>
-                        <td colspan="@(laQuanLy ? 5 : 4)" class="text-muted text-center py-5">
-                            <i class="bi bi-people fs-3 d-block mb-2"></i>
-                            Chưa có nhân viên nào trong phòng ban này.
-                        </td>
-                    </tr>
+                    <td>
+                        @if (laTruongPhongHienTai)
+                        {
+                            <span class="text-muted small">Đổi trưởng phòng trước khi chuyển</span>
+                        }
+                        else if (!coPhongBanDich)
+                        {
+                            <span class="text-muted small">Chưa có phòng ban khác</span>
+                        }
+                        else
+                        {
+                            <form asp-action="ChuyenNhanVien" method="post" class="d-flex gap-2 align-items-center">
+                                <input type="hidden" name="maNv" value="@nv.MaNv" />
+                                <input type="hidden" name="returnMaPb" value="@Model.MaPb" />
+                                <select name="maPbDich" asp-items="danhSachPhongBanDich" class="form-select form-select-sm" style="max-width: 220px;" required>
+                                    <option value="">-- Chọn phòng đích --</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Chuyển</button>
+                            </form>
+                        }
+                    </td>
                 }
-                else
-                {
-                    foreach (var nv in Model.NhanViens.OrderBy(n => n.HoTen))
-                    {
-                        bool laTruongPhongHienTai = string.Equals(Model.TruongPhong, nv.MaNv, StringComparison.OrdinalIgnoreCase);
-                        <tr>
-                            <td>
-                                <span class="badge bg-light text-dark border font-monospace">@nv.MaNv</span>
-                            </td>
-                            <td class="fw-semibold">
-                                @nv.HoTen
-                                @if (laTruongPhongHienTai)
-                                {
-                                    <span class="badge-status badge-status-info ms-1">
-                                        <i class="bi bi-star-fill"></i>Trưởng phòng
-                                    </span>
-                                }
-                            </td>
-                            <td>@nv.Email</td>
-                            <td>@nv.Sdt</td>
-                            @if (laQuanLy)
-                            {
-                                <td>
-                                    @if (laTruongPhongHienTai)
-                                    {
-                                        <span class="text-muted small">
-                                            <i class="bi bi-info-circle me-1"></i>Đổi trưởng phòng trước khi chuyển
-                                        </span>
-                                    }
-                                    else if (!coPhongBanDich)
-                                    {
-                                        <span class="text-muted small">Chưa có phòng ban khác</span>
-                                    }
-                                    else
-                                    {
-                                        <form asp-action="ChuyenNhanVien" method="post" class="d-inline-flex gap-2 align-items-center flex-nowrap">
-                                            @Html.AntiForgeryToken()
-                                            <input type="hidden" name="maNv" value="@nv.MaNv" />
-                                            <input type="hidden" name="returnMaPb" value="@Model.MaPb" />
-                                            <select name="maPbDich" asp-items="danhSachPhongBanDich" class="form-select form-select-sm" style="min-width: 175px; max-width: 220px;" required>
-                                                <option value="">-- Chọn phòng đích --</option>
-                                            </select>
-                                            <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap">
-                                                <i class="bi bi-arrow-left-right me-1"></i>Chuyển
-                                            </button>
-                                        </form>
-                                    }
-                                </td>
-                            }
-                        </tr>
-                    }
-                }
-            </tbody>
-        </table>
-    </div>
-</div>
+            </tr>
+        }
+    }
+    </tbody>
+</table>

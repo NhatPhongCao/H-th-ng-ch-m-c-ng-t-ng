@@ -1,95 +1,26 @@
-@model He_Thong_Cham_Cong.ViewModels.LichSuChamCongThangViewModel
+﻿@model He_Thong_Cham_Cong.ViewModels.LichSuChamCongThangViewModel
 @{
     if (User.IsInRole("QL"))
         Layout = "/Views/Shared/_Layout - QuanLy.cshtml";
-    else
+     else
         Layout = "/Views/Shared/_Layout - NhanVien.cshtml";
 
-    ViewData["Title"] = "Lịch sử chấm công cá nhân";
 }
-
-<!-- Tiêu đề trang -->
-<div class="page-header">
-    <div>
-        <h2 class="page-title">
-            <i class="bi bi-calendar2-week-fill"></i>
-            <span>Tổng quan chấm công tháng @Model.Thang/@Model.Nam</span>
-        </h2>
-        <p class="page-subtitle">Theo dõi ngày công, giờ làm thực tế và gửi khiếu nại trực tuyến</p>
-    </div>
-    <a asp-action="XuatExcel"
-       asp-route-manv="@Model.MaNv"
-       asp-route-thang="@Model.Thang"
-       asp-route-nam="@Model.Nam"
-       class="btn btn-success fw-semibold shadow-sm">
-        <i class="bi bi-file-earmark-excel-fill me-1"></i> Xuất Excel
-    </a>
-</div>
-
-<!-- 4 Thẻ KPI Tổng hợp ở đầu trang -->
-<div class="row g-3 mb-4">
-    <div class="col-sm-6 col-xl-3">
-        <div class="kpi-card">
-            <div class="kpi-icon kpi-icon-blue">
-                <i class="bi bi-calendar2-check-fill"></i>
-            </div>
-            <div class="kpi-content">
-                <div class="kpi-label">Tổng ngày công</div>
-                <div class="kpi-value">@Model.TongSoNgayCong <span class="kpi-unit">ngày</span></div>
-            </div>
-        </div>
-    </div>
-    <div class="col-sm-6 col-xl-3">
-        <div class="kpi-card">
-            <div class="kpi-icon kpi-icon-amber">
-                <i class="bi bi-alarm-fill"></i>
-            </div>
-            <div class="kpi-content">
-                <div class="kpi-label">Số lần đi muộn</div>
-                <div class="kpi-value">@Model.SoLanDiMuon <span class="kpi-unit">lần</span></div>
-            </div>
-        </div>
-    </div>
-    <div class="col-sm-6 col-xl-3">
-        <div class="kpi-card">
-            <div class="kpi-icon kpi-icon-orange">
-                <i class="bi bi-box-arrow-left"></i>
-            </div>
-            <div class="kpi-content">
-                <div class="kpi-label">Số lần về sớm</div>
-                <div class="kpi-value">@Model.SoLanVeSom <span class="kpi-unit">lần</span></div>
-            </div>
-        </div>
-    </div>
-    <div class="col-sm-6 col-xl-3">
-        <div class="kpi-card">
-            <div class="kpi-icon kpi-icon-green">
-                <i class="bi bi-clock-history"></i>
-            </div>
-            <div class="kpi-content">
-                <div class="kpi-label">Tổng giờ làm</div>
-                <div class="kpi-value">@Model.TongSoGioLam.ToString("0.0") <span class="kpi-unit">giờ</span></div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Bộ lọc tìm kiếm -->
-<div class="card mb-4">
-    <div class="card-body py-3">
-        <form method="get" asp-action="Index" id="formLocChamCong" class="row g-3 align-items-end">
+<div class="card mb-4 shadow-sm">
+    <div class="card-body">
+        <form method="get" asp-action="Index" id="formLocChamCong" class="row g-3 align-items-center">
             @if (ViewBag.ChoPhepChonNhanVien == true)
             {
-                <div class="col-12 col-md-4 col-lg-3">
-                    <label class="form-label" for="manv">Nhân viên</label>
+                <div class="col-auto">
+                    <label class="fw-bold me-2" for="manv">Nhân viên:</label>
                     <select id="manv" name="manv" asp-items="ViewBag.DanhSachNhanVien"
-                            class="form-select" onchange="this.form.submit()">
+                            class="form-select d-inline-block w-auto" onchange="this.form.submit()">
                     </select>
                 </div>
             }
-            <div class="col-6 col-md-3 col-lg-2">
-                <label class="form-label">Tháng</label>
-                <select name="thang" class="form-select" onchange="this.form.submit()">
+            <div class="col-auto">
+                <label class="fw-bold me-2">Tháng:</label>  
+                <select name="thang" class="form-select d-inline-block w-auto" onchange="this.form.submit()">
                     @for (int m = 1; m <= 12; m++)
                     {
                         if (m == Model.Thang)
@@ -104,9 +35,9 @@
                 </select>
             </div>
 
-            <div class="col-6 col-md-3 col-lg-2">
-                <label class="form-label">Năm</label>
-                <select name="nam" class="form-select" onchange="this.form.submit()">
+            <div class="col-auto">
+                <label class="fw-bold me-2">Năm:</label>
+                <select name="nam" class="form-select d-inline-block w-auto" onchange="this.form.submit()">
                     @for (int y = DateTime.Now.Year - 2; y <= DateTime.Now.Year + 1; y++)
                     {
                         if (y == Model.Nam)
@@ -120,97 +51,115 @@
                     }
                 </select>
             </div>
+
         </form>
+
+            <a asp-action="XuatExcel"
+               asp-route-manv="@Model.MaNv"
+               asp-route-thang="@Model.Thang"
+               asp-route-nam="@Model.Nam"
+               class="btn btn-success ms-2">
+                <i class="bi bi-file-earmark-excel"></i> Xuất Excel
+            </a>
+     </div>
+ </div>
+
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-dark text-center p-3 shadow-sm">
+            <h6>TỔNG NGÀY CÔNG</h6>
+            <h3>@Model.TongSoNgayCong ngày</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card  text-dark text-center p-3 shadow-sm">
+            <h6>SỐ LẦN ĐỊ MUỘN</h6>
+            <h3>@Model.SoLanDiMuon lần</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-dark text-center p-3 shadow-sm">
+            <h6>SỐ LẦN VỀ SỚM</h6>
+            <h3>@Model.SoLanVeSom lần</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card  text-dark text-center p-3 shadow-sm">
+            <h6>TỔNG GIỜ LÀM</h6>
+            <h3>@Model.TongSoGioLam.ToString("0.0") giờ</h3>
+        </div>
     </div>
 </div>
-
-@if (TempData["ThongBaoGuiKhieuNai"] is string thongBaoKN)
-{
-    <div class="alert alert-success alert-dismissible fade show d-flex align-items-center mb-3" role="alert">
-        <i class="bi bi-check-circle-fill me-2"></i>
-        <div>@thongBaoKN</div>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+<div class="card shadow-sm">
+    <div class="card-header bg-light fw-bold">
+        Chi tiết chấm công tháng @Model.Thang/@Model.Nam
     </div>
-}
-@if (TempData["LoiGuiKhieuNai"] is string loiKN)
-{
-    <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center mb-3" role="alert">
-        <i class="bi bi-exclamation-triangle-fill me-2"></i>
-        <div>@loiKN</div>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-}
-
-<!-- Bảng chi tiết chấm công -->
-<div class="card">
-    <div class="table-card-header">
-        <h5 class="table-card-title">
-            <i class="bi bi-table text-primary"></i>
-            <span>Chi tiết chấm công tháng @Model.Thang/@Model.Nam</span>
-        </h5>
-        <span class="badge bg-light text-secondary border">@Model.DanhSachChamCong.Count() bản ghi</span>
-    </div>
-    <div class="table-responsive">
+    <div class="card-body p-0">
         <table class="table table-hover align-middle mb-0">
-            <thead>
+            <thead class="table-dark">
                 <tr>
                     <th>Ngày làm việc</th>
-                    <th class="text-center">Ca làm</th>
-                    <th class="text-center">Giờ vào</th>
-                    <th class="text-center">Giờ ra</th>
-                    <th class="text-center">Số giờ</th>
-                    <th class="text-center">Trạng thái</th>
+                    <th>Ca làm</th>
+                    <th>Giờ vào</th>
+                    <th>Giờ ra</th>
+                    <th>Số giờ</th>
+                    <th>Trạng thái</th>
                     <th>Ghi chú</th>
-                    <th class="text-center">Thao tác</th>
+                    <th>Thao tác</th>
                 </tr>
             </thead>
             <tbody>
+                @if (TempData["ThongBaoGuiKhieuNai"] is string thongBaoKN)
+                {
+                <tr>
+                    <td colspan="8" class="text-center">
+                        <div class="alert alert-success mb-0" role="alert">@thongBaoKN</div>
+                    </td>
+                </tr>
+                }
+                @if (TempData["LoiGuiKhieuNai"] is string loiKN)
+                {
+                    <tr>
+                        <td colspan="8" class="text-center">
+                            <div class="alert alert-danger mb-0" role="alert">@loiKN</div>
+                        </td>
+                    </tr>
+                }
                 @if (Model.DanhSachChamCong.Any())
                 {
                     @foreach (var item in Model.DanhSachChamCong)
                     {
                         <tr>
-                            <td class="fw-semibold">@item.NgayLamViec.ToString("dd/MM/yyyy")</td>
-                            <td class="text-center">
-                                <span class="badge bg-light text-dark border">@item.MaCa</span>
-                            </td>
-                            <td class="text-center font-monospace">@(item.ThoiGianVaoThucTe?.ToString("HH:mm:ss") ?? "--:--:--")</td>
-                            <td class="text-center font-monospace">@(item.ThoiGianRaThucTe.HasValue ? item.ThoiGianRaThucTe.Value.ToString("HH:mm:ss") : "--:--:--")</td>
-                            <td class="text-center fw-semibold">@(item.SoGioLam.HasValue ? $"{item.SoGioLam.Value:0.0}h" : "0.0h")</td>
-                            <td class="text-center">
+                            <td>@item.NgayLamViec.ToString("dd/MM/yyyy")</td>
+                            <td>@item.MaCa</td>
+                            <td>@(item.ThoiGianVaoThucTe?.ToString("HH:mm:ss") ?? "--:--:--")</td>
+                            <td>@(item.ThoiGianRaThucTe.HasValue ? item.ThoiGianRaThucTe.Value.ToString("HH:mm:ss") : "--:--:--")</td>
+                            <td>@(item.SoGioLam.HasValue ? $"{item.SoGioLam.Value:0.0}h" : "0.0h")</td>
+                            <td>
                                 @switch (item.TrangThai)
                                 {
                                     case (int)AttendanceStatus.OnTime:
-                                        <span class="badge-status badge-status-success">
-                                            <i class="bi bi-check-circle-fill"></i>Đúng giờ
-                                        </span>
+                                        <span class="badge bg-success">Đúng giờ</span>
                                         break;
                                     case (int)AttendanceStatus.Late:
-                                        <span class="badge-status badge-status-warning">
-                                            <i class="bi bi-clock-fill"></i>Đi muộn
-                                        </span>
+                                        <span class="badge bg-warning text-dark">Đi muộn</span>
                                         break;
                                     case (int)AttendanceStatus.EarlyLeave:
-                                        <span class="badge-status badge-status-orange">
-                                            <i class="bi bi-box-arrow-left"></i>Về sớm
-                                        </span>
+                                        <span class="badge bg-danger">Về sớm</span>
                                         break;
                                     case (int)AttendanceStatus.Leave:
-                                        <span class="badge-status badge-status-info">
-                                            <i class="bi bi-calendar2-heart-fill"></i>Nghỉ phép
-                                        </span>
+                                        <span class="badge bg-secondary">Nghỉ phép</span>
                                         break;
                                     case (int)AttendanceStatus.LateAndEarly:
-                                        <span class="badge-status badge-status-orange">
-                                            <i class="bi bi-exclamation-triangle-fill"></i>Đi muộn &amp; Về sớm
-                                        </span>
+                                        <span class="badge bg-danger">Đi muộn & Về sớm</span>
                                         break;
                                     default:
-                                        <span class="badge-status badge-status-secondary">Khác</span>
+                                        <span class="badge bg-secondary">Khác</span>
                                         break;
                                 }
                             </td>
-                            <td class="text-muted">@(string.IsNullOrWhiteSpace(item.GhiChu) ? "—" : item.GhiChu)</td>
+                            <td>@item.GhiChu</td>
                             @if ((User.IsInRole("NV") || (User.IsInRole("TP") && User.Identity?.Name == item.MaNv)))
                             {
                                 <td class="text-center">
@@ -218,24 +167,20 @@
                                          item.TrangThai != (int)AttendanceStatus.Leave)
                                     {
                                         <button type="button"
-                                                class="btn btn-sm btn-outline-warning fw-semibold btn-gui-kn"
+                                                class="btn btn-sm btn-outline-warning btn-gui-kn"
                                                 data-bs-toggle="modal"
                                                 data-bs-target="#modalKhieuNai"
                                                 data-manv="@item.MaNv"
                                                 data-ngay="@item.NgayLamViec.ToString("yyyy-MM-dd")"
                                                 data-maca="@item.MaCa">
-                                            <i class="bi bi-flag-fill me-1"></i>Khiếu nại
+                                            Khiếu nại
                                         </button>
                                     }
                                     else
                                     {
-                                        <span class="badge-status badge-status-success">Hợp lệ</span>
+                                        <span class="badge bg-light text-success">Hợp lệ</span>
                                     }
                                 </td>
-                            }
-                            else
-                            {
-                                <td class="text-center text-muted">—</td>
                             }
                         </tr>
                     }
@@ -243,25 +188,19 @@
                 else
                 {
                     <tr>
-                        <td colspan="8" class="text-center text-muted py-5">
-                            <i class="bi bi-inbox fs-3 d-block mb-2"></i>
-                            Không tìm thấy dữ liệu chấm công cho tháng này.
-                        </td>
+                        <td colspan="8" class="text-center text-muted py-4">Không tìm thấy dữ liệu chấm công cho tháng này.</td>
                     </tr>
                 }
             </tbody>
         </table>
     </div>
 </div>
-
 <!-- MODAL POPUP GỬI KHIẾU NẠI -->
 <div class="modal fade" id="modalKhieuNai" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 shadow">
-            <div class="modal-header bg-warning bg-opacity-25 border-bottom">
-                <h5 class="modal-title fw-bold text-dark">
-                    <i class="bi bi-flag-fill text-warning me-2"></i>GỬI KHIẾU NẠI CHẤM CÔNG
-                </h5>
+        <div class="modal-content">
+            <div class="modal-header bg-warning">
+                <h5 class="modal-title fw-bold">GỬI KHIẾU NẠI CHẤM CÔNG</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
@@ -272,40 +211,33 @@
                     <input type="hidden" id="modalMaNv" name="MaNv" />
                     <input type="hidden" id="modalNgayLamViec" name="NgayChamCong" />
                     <input type="hidden" id="modalMaCa" name="MaCa" />
-
-                    <div class="row g-2 mb-3 p-2 rounded bg-light border">
-                        <div class="col-6">
-                            <span class="text-muted small d-block">Ngày làm việc</span>
-                            <span id="textNgayHienThi" class="fw-bold text-primary"></span>
-                        </div>
-                        <div class="col-6">
-                            <span class="text-muted small d-block">Mã ca</span>
-                            <span id="textCaHienThi" class="fw-bold text-primary"></span>
-                        </div>
+                    <div class="mb-3">
+                        <label class="form-label">Ngày làm việc: <span id="textNgayHienThi" class="text-primary"></span></label>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Lý do khiếu nại (*):</label>
+                        <label class="form-label"> Mã ca: <span id="textCaHienThi" class="text-primary"></span></label>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label"> Lý do khiếu nại (*):</label>
                         <textarea name="LyDo" class="form-control" rows="3" required placeholder="Nhập lý do khiếu nại..."></textarea>
                     </div>
 
-                    <div class="mb-1">
-                        <label class="form-label">Ảnh / Minh chứng:</label>
+                    <div class="mb-3">
+                        <label class="form-label"> Ảnh / Minh chứng:</label>
                         <input type="file" name="FileMinhChung" class="form-control" accept="image/*,.pdf" />
                     </div>
                 </div>
 
-                <div class="modal-footer bg-light">
-                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Hủy</button>
-                    <button type="submit" class="btn btn-warning btn-sm fw-bold">
-                        <i class="bi bi-send-fill me-1"></i>Gửi khiếu nại
-                    </button>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-warning fw-bold">Gửi khiếu nại</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
-
 @section Scripts {
     <script>
         document.addEventListener("DOMContentLoaded", function () {
