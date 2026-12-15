@@ -8,7 +8,7 @@ public class ThietLapCaLamViewModel
 {
     [Required(ErrorMessage = "Vui lòng chọn ca làm.")]
     public string? MaCa { get; set; }
-
+    
     [Required(ErrorMessage = "Vui lòng chọn ngày bắt đầu.")]
     [DataType(DataType.Date)]
     public DateTime? NgayBatDau { get; set; }

@@ -46,13 +46,12 @@
                 <th>Giờ ra</th>
                 <th>Trạng thái</th>
                 <th>Ghi chú</th>
-                <th></th>
             </tr>
         </thead>
         <tbody>
             @if (!Model.Any())
             {
-                <tr><td colspan="9" class="text-center">Chưa có nhật ký chấm công.</td></tr>
+                <tr><td colspan="8" class="text-center">Chưa có nhật ký chấm công.</td></tr>
             }
             else
             {
@@ -79,12 +78,6 @@
                         <td>@(item.ThoiGianRaThucTe?.ToString("HH:mm") ?? "—")</td>
                         <td>@tenTrangThai</td>
                         <td>@item.GhiChu</td>
-                        <td>
-                            <a class="btn btn-sm btn-outline-primary"
-                               asp-action="Sua"
-                               asp-route-maNv="@item.MaNv"
-                               asp-route-ngayLamViec="@item.NgayLamViec.ToString("yyyy-MM-dd")">Sửa</a>
-                        </td>
                     </tr>
                 }
             }

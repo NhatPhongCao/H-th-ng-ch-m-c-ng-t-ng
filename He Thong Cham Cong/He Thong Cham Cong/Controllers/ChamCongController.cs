@@ -10,9 +10,10 @@ namespace He_Thong_Cham_Cong.Controllers;
 [Authorize(Roles = "QL,TP")]
 public class ChamCongController : Controller
 {
+    // Quy định dung sai: cho phép đi muộn tối đa 10 phút, về sớm tối đa 5 phút
+    private const int SoPhutChoPhepDiMuon = 10;
+    private const int SoPhutChoPhepVeSom = 5;
 
-    private static readonly TimeSpan ThoiGianChoPhepDiMuon = TimeSpan.FromMinutes(10);
-    private static readonly TimeSpan ThoiGianChoPhepVeSom = TimeSpan.FromMinutes(5);
     private readonly HeThongChamCongContext _db;
 
     public ChamCongController(HeThongChamCongContext context)
@@ -20,149 +21,120 @@ public class ChamCongController : Controller
         _db = context;
     }
 
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    [Authorize(Roles = "QL")]
-    public IActionResult ChamCongRaThuCong(ChamCongThuCongTheoCaViewModel model)
-    {
-        List<string> maNhanViens = (model.MaNhanViens ?? [])
-            .Where(maNv => !string.IsNullOrWhiteSpace(maNv))
-            .Distinct()
-            .ToList();
-
-        if (maNhanViens.Count == 0)
-        {
-            ModelState.AddModelError(nameof(model.MaNhanViens), "Vui lòng chọn ít nhất một nhân viên cần chấm ra.");
-        }
-
-        if (ModelState.IsValid && !CoQuyenTruyCapNhanVien(maNhanViens))
-        {
-            ModelState.AddModelError(nameof(model.MaNhanViens), "Bạn không có quyền chấm công cho một hoặc nhiều nhân viên đã chọn.");
-        }
-
-        if (!string.IsNullOrWhiteSpace(model.MaCa) &&
-            !_db.CaLamViecs.Any(ca => ca.MaCa == model.MaCa))
-        {
-            ModelState.AddModelError(nameof(model.MaCa), "Ca làm được chọn không tồn tại.");
-        }
-
-        if (!ModelState.IsValid)
-        {
-            NapDanhSachThuCongTheoCa(model);
-            return View("Them", model);
-        }
-
-        DateOnly ngay = DateOnly.FromDateTime(model.NgayLamViec!.Value.Date);
-        var nhatKys = _db.LichSuChamCongs
-            .Include(ls => ls.PhanCong).ThenInclude(pc => pc.MaCaNavigation)
-            .Where(ls => ls.NgayLamViec == ngay && ls.MaCa == model.MaCa &&
-                maNhanViens.Contains(ls.MaNv) && ls.ThoiGianVaoThucTe.HasValue &&
-                ls.ThoiGianRaThucTe == null && ls.TrangThai != (int)AttendanceStatus.Leave)
-            .ToList();
-
-        if (nhatKys.Count != maNhanViens.Count)
-        {
-            ModelState.AddModelError(nameof(model.MaNhanViens),
-                "Một hoặc nhiều nhân viên chưa chấm vào, đã chấm ra hoặc không thuộc ca đã chọn.");
-            NapDanhSachThuCongTheoCa(model);
-            return View("Them", model);
-        }
-
-        DateTime thoiGianRa = DateTime.Now;
-        foreach (var nhatKy in nhatKys)
-        {
-            nhatKy.ThoiGianRaThucTe = thoiGianRa;
-            DateTime thoiGianVao = nhatKy.ThoiGianVaoThucTe!.Value;
-            double soGioLamTron = Math.Ceiling((thoiGianRa - thoiGianVao).TotalMinutes / 30) * 0.5;
-            nhatKy.SoGioLam = (decimal)Math.Max(0, soGioLamTron);
-            nhatKy.TrangThai = (int)TinhTrangThai(
-                nhatKy.PhanCong, thoiGianVao, thoiGianRa);
-        }
-
-        _db.SaveChanges();
-        TempData["ThongBao"] = $"Đã chấm ra thủ công cho {nhatKys.Count} nhân viên.";
-        return RedirectToAction(nameof(Index), new { ngayLamViec = ngay });
-    }
-
+    // 1. Xem danh sách nhật ký chấm công (Quản lý xem tất cả, Trưởng phòng xem phòng ban mình)
     public IActionResult Index(DateOnly? ngayLamViec)
     {
-        var ds = _db.LichSuChamCongs
-           .Include(ls => ls.PhanCong).ThenInclude(pc => pc.MaCaNavigation)
-           .Include(ls => ls.PhanCong).ThenInclude(pc => pc.ManvNavigation)
-           .OrderByDescending(ls => ls.NgayLamViec)
-           .ThenBy(ls => ls.ThoiGianVaoThucTe)
-           .ToList();
+        // Bước 1: Tạo truy vấn lấy lịch sử chấm công kèm thông tin phân công, ca làm và nhân viên
+        IQueryable<LichSuChamCong> truyVan = _db.LichSuChamCongs
+            .Include(ls => ls.PhanCong).ThenInclude(pc => pc.MaCaNavigation)
+            .Include(ls => ls.PhanCong).ThenInclude(pc => pc.ManvNavigation);
+
+        // Bước 2: Lọc theo ngày làm việc nếu người dùng có chọn ngày
+        if (ngayLamViec.HasValue)
+        {
+            truyVan = truyVan.Where(ls => ls.NgayLamViec == ngayLamViec.Value);
+        }
+
+        // Bước 3: Nếu là Trưởng phòng thì chỉ lấy nhân viên thuộc cùng phòng ban
+        if (User.IsInRole("TP"))
+        {
+            string? maTruongPhong = User.Identity?.Name;
+            if (string.IsNullOrEmpty(maTruongPhong))
+            {
+                return Forbid();
+            }
+
+            NhanVien? truongPhong = _db.NhanViens.Find(maTruongPhong);
+            if (truongPhong == null)
+            {
+                return Forbid();
+            }
+
+            truyVan = truyVan.Where(ls => ls.PhanCong.ManvNavigation.MaPb == truongPhong.MaPb);
+        }
+
+        // Bước 4: Sắp xếp mới nhất lên đầu và truyền dữ liệu sang View
+        List<LichSuChamCong> danhSachChamCong = truyVan
+            .OrderByDescending(ls => ls.NgayLamViec)
+            .ThenBy(ls => ls.ThoiGianVaoThucTe)
+            .ToList();
 
         if (ngayLamViec.HasValue)
         {
-            ds = ds.Where(ls => ls.NgayLamViec == ngayLamViec.Value).ToList();
+            ViewBag.NgayLamViec = ngayLamViec.Value.ToString("yyyy-MM-dd");
         }
-
-        // Trưởng phòng chỉ xem nhân viên thuộc phòng ban của mình
-        if (User.IsInRole("TP"))
+        else
         {
-            var truongPhong = _db.NhanViens.Find(User.Identity?.Name);
-            if (truongPhong == null) return Forbid();
-            ds = ds.Where(ls => ls.PhanCong.ManvNavigation.MaPb == truongPhong.MaPb).ToList();
+            ViewBag.NgayLamViec = null;
         }
-
-        ViewBag.NgayLamViec = ngayLamViec?.ToString("yyyy-MM-dd");
         ViewBag.TrangThais = TaoDanhSachTrangThai();
-        return View(ds);
+
+        return View(danhSachChamCong);
     }
 
+    // 2. Hiển thị trang chấm công thủ công theo ca (chỉ dành cho Quản lý)
     [HttpGet]
     [Authorize(Roles = "QL")]
     public IActionResult Them(ChamCongThuCongTheoCaViewModel model)
     {
-        model.NgayLamViec ??= DateTime.Today;
+        // Bước 1: Mặc định chọn ngày hôm nay nếu người dùng chưa chọn ngày
+        if (model.NgayLamViec == null)
+        {
+            model.NgayLamViec = DateTime.Today;
+        }
+
+        // Bước 2: Xóa thông báo lỗi mặc định khi mới mở trang và nạp danh sách ca / nhân viên
         ModelState.Clear();
         NapDanhSachThuCongTheoCa(model);
+
         return View(model);
     }
 
+    // 5. Xử lý chấm công VÀO thủ công cho các nhân viên được chọn (chỉ dành cho Quản lý)
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "QL")]
     public IActionResult ChamCongVaoThuCong(ChamCongThuCongTheoCaViewModel model)
     {
-        List<string> maNhanViens = (model.MaNhanViens ?? [])
-            .Where(maNv => !string.IsNullOrWhiteSpace(maNv))
-            .Distinct()
-            .ToList();
-        if (maNhanViens.Count == 0)
+        // Bước 1: Lọc danh sách mã nhân viên được tích chọn (bỏ rỗng và bỏ trùng)
+        List<string> danhSachMaNvChon = new List<string>();
+        if (model.MaNhanViens != null)
+        {
+            foreach (string maNv in model.MaNhanViens)
+            {
+                if (!string.IsNullOrWhiteSpace(maNv) && !danhSachMaNvChon.Contains(maNv))
+                {
+                    danhSachMaNvChon.Add(maNv);
+                }
+            }
+        }
+
+        // Bước 2: Kiểm tra điều kiện đầu vào (nhân viên, ca làm, quyền truy cập)
+        if (danhSachMaNvChon.Count == 0)
         {
             ModelState.AddModelError(nameof(model.MaNhanViens), "Vui lòng chọn ít nhất một nhân viên cần chấm công.");
         }
 
-        if (!string.IsNullOrWhiteSpace(model.MaCa) &&
-            !_db.CaLamViecs.Any(ca => ca.MaCa == model.MaCa))
+        if (!string.IsNullOrWhiteSpace(model.MaCa))
         {
-            ModelState.AddModelError(nameof(model.MaCa), "Ca làm được chọn không tồn tại.");
-        }
-
-        if (ModelState.IsValid)
-        {
-            if (!CoQuyenTruyCapNhanVien(maNhanViens))
+            CaLamViec? caLam = _db.CaLamViecs.FirstOrDefault(ca => ca.MaCa == model.MaCa);
+            if (caLam == null)
             {
-                ModelState.AddModelError(nameof(model.MaNhanViens), "Bạn không có quyền chấm công cho một hoặc nhiều nhân viên đã chọn.");
+                ModelState.AddModelError(nameof(model.MaCa), "Ca làm được chọn không tồn tại.");
             }
         }
 
         if (ModelState.IsValid)
         {
-            DateOnly ngay = DateOnly.FromDateTime(model.NgayLamViec!.Value.Date);
-            List<PhanCong> phanCongsHopLe = _db.PhanCongs
-                .AsNoTracking()
-                .Include(pc => pc.MaCaNavigation)
-                .Where(pc => pc.NgayLamViec == ngay && pc.MaCa == model.MaCa &&
-                    !_db.LichSuChamCongs.Any(ls => ls.MaNv == pc.Manv && ls.NgayLamViec == ngay))
-                .ToList();
-            var maNhanViensHopLe = phanCongsHopLe.Select(pc => pc.Manv).ToHashSet();
-            if (maNhanViens.Any(maNv => !maNhanViensHopLe.Contains(maNv)))
+            foreach (string maNv in danhSachMaNvChon)
             {
-                ModelState.AddModelError(nameof(model.MaNhanViens),
-                    "Một hoặc nhiều nhân viên không còn đủ điều kiện (chưa được phân công hoặc đã có nhật ký). Hãy tải lại danh sách.");
+                if (!CoQuyenTruyCapNhanVien(maNv))
+                {
+                    ModelState.AddModelError(
+                        nameof(model.MaNhanViens),
+                        "Bạn không có quyền chấm công cho một hoặc nhiều nhân viên đã chọn.");
+                    break;
+                }
             }
         }
 
@@ -172,31 +144,54 @@ public class ChamCongController : Controller
             return View("Them", model);
         }
 
+        // Bước 3: Kiểm tra từng nhân viên đã được phân công ca và chưa chấm công trong ngày
         DateOnly ngayLam = DateOnly.FromDateTime(model.NgayLamViec!.Value.Date);
-        var phanCongsDaChon = _db.PhanCongs
-            .AsNoTracking()
+
+        List<PhanCong> danhSachPhanCong = _db.PhanCongs
             .Include(pc => pc.MaCaNavigation)
-            .Where(pc => pc.NgayLamViec == ngayLam && pc.MaCa == model.MaCa && maNhanViens.Contains(pc.Manv) &&
-                !_db.LichSuChamCongs.Any(ls => ls.MaNv == pc.Manv && ls.NgayLamViec == ngayLam))
+            .Where(pc => pc.NgayLamViec == ngayLam
+                      && pc.MaCa == model.MaCa
+                      && danhSachMaNvChon.Contains(pc.Manv))
             .ToList();
 
-        if (phanCongsDaChon.Count != maNhanViens.Count)
+        List<string> danhSachMaNvDaCoNhatKy = _db.LichSuChamCongs
+            .Where(ls => ls.NgayLamViec == ngayLam && danhSachMaNvChon.Contains(ls.MaNv))
+            .Select(ls => ls.MaNv)
+            .ToList();
+
+        List<PhanCong> danhSachPhanCongHopLe = new List<PhanCong>();
+        foreach (PhanCong pc in danhSachPhanCong)
         {
-            ModelState.AddModelError(nameof(model.MaNhanViens), "Danh sách nhân viên vừa thay đổi. Hãy tải lại và thử lại.");
+            if (!danhSachMaNvDaCoNhatKy.Contains(pc.Manv))
+            {
+                danhSachPhanCongHopLe.Add(pc);
+            }
+        }
+
+        if (danhSachPhanCongHopLe.Count != danhSachMaNvChon.Count)
+        {
+            ModelState.AddModelError(
+                nameof(model.MaNhanViens),
+                "Một hoặc nhiều nhân viên không còn đủ điều kiện (chưa được phân công hoặc đã có nhật ký). Hãy tải lại danh sách.");
             NapDanhSachThuCongTheoCa(model);
             return View("Them", model);
         }
 
+        // Bước 4: Tạo bản ghi chấm công vào cho từng nhân viên và lưu xuống CSDL
         DateTime thoiGianVao = DateTime.Now;
-        _db.LichSuChamCongs.AddRange(phanCongsDaChon.Select(pc => new LichSuChamCong
+        foreach (PhanCong pc in danhSachPhanCongHopLe)
         {
-            MaNv = pc.Manv,
-            MaCa = pc.MaCa,
-            NgayLamViec = pc.NgayLamViec,
-            ThoiGianVaoThucTe = thoiGianVao,
-            TrangThai = (int)TinhTrangThai(pc, thoiGianVao, null),
-            GhiChu = "chấm công thủ công"
-        }));
+            LichSuChamCong nhatKyMoi = new LichSuChamCong
+            {
+                MaNv = pc.Manv,
+                MaCa = pc.MaCa,
+                NgayLamViec = pc.NgayLamViec,
+                ThoiGianVaoThucTe = thoiGianVao,
+                TrangThai = TinhTrangThaiChamCong(pc, thoiGianVao, null),
+                GhiChu = "chấm công thủ công"
+            };
+            _db.LichSuChamCongs.Add(nhatKyMoi);
+        }
 
         try
         {
@@ -204,219 +199,323 @@ public class ChamCongController : Controller
         }
         catch (DbUpdateException)
         {
-            ModelState.AddModelError(string.Empty, "Không thể lưu nhật ký; có thể một nhân viên vừa được chấm công. Hãy tải lại danh sách.");
+            ModelState.AddModelError(
+                string.Empty,
+                "Không thể lưu nhật ký; có thể một nhân viên vừa được chấm công. Hãy tải lại danh sách.");
             NapDanhSachThuCongTheoCa(model);
             return View("Them", model);
         }
 
-        TempData["ThongBao"] = $"Đã chấm công thủ công cho {phanCongsDaChon.Count} nhân viên.";
+        TempData["ThongBao"] = $"Đã chấm công thủ công cho {danhSachPhanCongHopLe.Count} nhân viên.";
         return RedirectToAction(nameof(Index), new { ngayLamViec = ngayLam });
-
     }
 
-
-    [HttpGet]
-    public IActionResult Sua(string maNv, DateOnly ngayLamViec)
-    {
-        var nhatKy = _db.LichSuChamCongs
-            .AsNoTracking()
-            .Include(ls => ls.PhanCong).ThenInclude(pc => pc.ManvNavigation)
-            .FirstOrDefault(ls => ls.MaNv == maNv && ls.NgayLamViec == ngayLamViec);
-        if (nhatKy is null)
-        {
-            return NotFound();
-        }
-        if (!CoQuyenTruyCapNhanVien(nhatKy.MaNv)) return Forbid();
-
-        return View(new SuaNhatKyChamCongViewModel
-        {
-            MaNv = nhatKy.MaNv,
-            NgayLamViec = nhatKy.NgayLamViec,
-            HoTen = nhatKy.PhanCong.ManvNavigation.HoTen,
-            MaCa = nhatKy.MaCa,
-            ThoiGianVaoThucTe = nhatKy.ThoiGianVaoThucTe,
-            ThoiGianRaThucTe = nhatKy.ThoiGianRaThucTe,
-            
-            GhiChu = nhatKy.GhiChu,
-            DanhSachTrangThai = TaoDanhSachTrangThai(nhatKy.TrangThai)
-        });
-    }
-
+    // 6. Xử lý chấm công RA thủ công cho các nhân viên được chọn (chỉ dành cho Quản lý)
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Sua(
-        string maNv,
-        DateOnly ngayLamViec,
-        SuaNhatKyChamCongViewModel model)
+    [Authorize(Roles = "QL")]
+    public IActionResult ChamCongRaThuCong(ChamCongThuCongTheoCaViewModel model)
     {
-        if (!Enum.IsDefined((AttendanceStatus)model.TrangThai))
+        // Bước 1: Lọc danh sách mã nhân viên được tích chọn (bỏ rỗng và bỏ trùng)
+        List<string> danhSachMaNvChon = new List<string>();
+        if (model.MaNhanViens != null)
         {
-            ModelState.AddModelError(nameof(model.TrangThai), "Trạng thái không hợp lệ.");
+            foreach (string maNv in model.MaNhanViens)
+            {
+                if (!string.IsNullOrWhiteSpace(maNv) && !danhSachMaNvChon.Contains(maNv))
+                {
+                    danhSachMaNvChon.Add(maNv);
+                }
+            }
         }
 
-        var nhatKy = _db.LichSuChamCongs
-            .FirstOrDefault(ls => ls.MaNv == maNv && ls.NgayLamViec == ngayLamViec);
-        if (nhatKy is null)
+        // Bước 2: Kiểm tra điều kiện đầu vào (nhân viên, quyền truy cập, ca làm)
+        if (danhSachMaNvChon.Count == 0)
         {
-            return NotFound();
-        }
-        if (!CoQuyenTruyCapNhanVien(nhatKy.MaNv)) return Forbid();
-
-        if (model.TrangThai == (int)AttendanceStatus.Leave &&
-            nhatKy.TrangThai != (int)AttendanceStatus.Leave)
-        {
-            ModelState.AddModelError(nameof(model.TrangThai),
-                "Trạng thái nghỉ phép chỉ được tạo khi đơn nghỉ phép được duyệt.");
+            ModelState.AddModelError(nameof(model.MaNhanViens), "Vui lòng chọn ít nhất một nhân viên cần chấm ra.");
         }
 
-        if (nhatKy.TrangThai == (int)AttendanceStatus.Leave &&
-            model.TrangThai != (int)AttendanceStatus.Leave)
+        if (ModelState.IsValid)
         {
-            ModelState.AddModelError(nameof(model.TrangThai),
-                "Không thể đổi trạng thái của bản ghi nghỉ phép đã được duyệt.");
+            foreach (string maNv in danhSachMaNvChon)
+            {
+                if (!CoQuyenTruyCapNhanVien(maNv))
+                {
+                    ModelState.AddModelError(
+                        nameof(model.MaNhanViens),
+                        "Bạn không có quyền chấm công cho một hoặc nhiều nhân viên đã chọn.");
+                    break;
+                }
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(model.MaCa))
+        {
+            CaLamViec? caLam = _db.CaLamViecs.FirstOrDefault(ca => ca.MaCa == model.MaCa);
+            if (caLam == null)
+            {
+                ModelState.AddModelError(nameof(model.MaCa), "Ca làm được chọn không tồn tại.");
+            }
         }
 
         if (!ModelState.IsValid)
         {
-            model.MaNv = nhatKy.MaNv;
-            model.NgayLamViec = nhatKy.NgayLamViec;
-            model.MaCa = nhatKy.MaCa;
-            model.ThoiGianVaoThucTe = nhatKy.ThoiGianVaoThucTe;
-            model.ThoiGianRaThucTe = nhatKy.ThoiGianRaThucTe;
-            var nhanVien = _db.NhanViens.AsNoTracking()
-                .Where(nv => nv.MaNv == maNv)
-                .Select(nv => nv.HoTen)
-                .First();
-            model.HoTen = nhanVien;
-            model.DanhSachTrangThai = TaoDanhSachTrangThai(nhatKy.TrangThai);
-            return View(model);
+            NapDanhSachThuCongTheoCa(model);
+            return View("Them", model);
         }
 
-        nhatKy.TrangThai = model.TrangThai;
-        nhatKy.GhiChu = model.GhiChu;
+        // Bước 3: Tìm các bản ghi đã chấm vào, chưa chấm ra và không phải Nghỉ phép
+        DateOnly ngayLam = DateOnly.FromDateTime(model.NgayLamViec!.Value.Date);
+        int trangThaiNghiPhep = (int)AttendanceStatus.Leave;
+
+        List<LichSuChamCong> danhSachNhatKy = _db.LichSuChamCongs
+            .Include(ls => ls.PhanCong).ThenInclude(pc => pc.MaCaNavigation)
+            .Where(ls => ls.NgayLamViec == ngayLam
+                      && ls.MaCa == model.MaCa
+                      && danhSachMaNvChon.Contains(ls.MaNv)
+                      && ls.ThoiGianVaoThucTe != null
+                      && ls.ThoiGianRaThucTe == null
+                      && ls.TrangThai != trangThaiNghiPhep)
+            .ToList();
+
+        if (danhSachNhatKy.Count != danhSachMaNvChon.Count)
+        {
+            ModelState.AddModelError(
+                nameof(model.MaNhanViens),
+                "Một hoặc nhiều nhân viên chưa chấm vào, đã chấm ra hoặc không thuộc ca đã chọn.");
+            NapDanhSachThuCongTheoCa(model);
+            return View("Them", model);
+        }
+
+        // Bước 4: Cập nhật giờ ra, tính số giờ làm (làm tròn lên theo nấc 0.5 giờ) và tính lại trạng thái
+        DateTime thoiGianRa = DateTime.Now;
+        foreach (LichSuChamCong nhatKy in danhSachNhatKy)
+        {
+            DateTime thoiGianVao = nhatKy.ThoiGianVaoThucTe!.Value;
+            double tongSoPhut = (thoiGianRa - thoiGianVao).TotalMinutes;
+            double soGioLamTron = Math.Ceiling(tongSoPhut / 30.0) * 0.5;
+            if (soGioLamTron < 0)
+            {
+                soGioLamTron = 0;
+            }
+
+            nhatKy.ThoiGianRaThucTe = thoiGianRa;
+            nhatKy.SoGioLam = (decimal)soGioLamTron;
+            nhatKy.TrangThai = TinhTrangThaiChamCong(nhatKy.PhanCong, thoiGianVao, thoiGianRa);
+        }
+
         _db.SaveChanges();
-        TempData["ThongBao"] = "Đã cập nhật trạng thái và ghi chú.";
-        return RedirectToAction(nameof(Index), new { ngayLamViec });
+        TempData["ThongBao"] = $"Đã chấm ra thủ công cho {danhSachNhatKy.Count} nhân viên.";
+        return RedirectToAction(nameof(Index), new { ngayLamViec = ngayLam });
     }
 
-    private static (DateTime Start, DateTime End) LayKhoangCa(PhanCong phanCong)
+    // ==================== CÁC HÀM PHỤ HỖ TRỢ ====================
+
+    // Hàm phụ 1: Kiểm tra quyền thao tác trên nhân viên (QL xem tất cả, TP chỉ xem cùng phòng ban)
+    private bool CoQuyenTruyCapNhanVien(string maNv)
     {
-        DateTime batDau = phanCong.NgayLamViec.ToDateTime(phanCong.MaCaNavigation.GioBatDau);
-        DateTime ketThuc = phanCong.NgayLamViec.ToDateTime(phanCong.MaCaNavigation.GioKetThuc);
-        if (ketThuc <= batDau)
+        if (!User.IsInRole("TP"))
         {
-            ketThuc = ketThuc.AddDays(1);
+            return User.IsInRole("QL");
         }
 
-        return (batDau, ketThuc);
+        string? maTruongPhong = User.Identity?.Name;
+        if (string.IsNullOrEmpty(maTruongPhong))
+        {
+            return false;
+        }
+
+        NhanVien? truongPhong = _db.NhanViens.FirstOrDefault(nv => nv.MaNv == maTruongPhong);
+        if (truongPhong == null || string.IsNullOrEmpty(truongPhong.MaPb))
+        {
+            return false;
+        }
+
+        NhanVien? nhanVien = _db.NhanViens.FirstOrDefault(nv => nv.MaNv == maNv);
+        if (nhanVien == null)
+        {
+            return false;
+        }
+
+        return nhanVien.MaPb == truongPhong.MaPb;
     }
 
-    private static AttendanceStatus TinhTrangThai(
-        PhanCong phanCong,
-        DateTime thoiGianVao,
-        DateTime? thoiGianRa)
+    // Hàm phụ 2: Tính trạng thái chấm công dựa trên giờ ca làm và thời gian vào/ra thực tế
+    private int TinhTrangThaiChamCong(PhanCong phanCong, DateTime thoiGianVao, DateTime? thoiGianRa)
     {
-        var (gioBatDau, gioKetThuc) = LayKhoangCa(phanCong);
-        bool diMuon = thoiGianVao > gioBatDau.Add(ThoiGianChoPhepDiMuon);
-        bool veSom = thoiGianRa.HasValue && thoiGianRa.Value < gioKetThuc.Subtract(ThoiGianChoPhepVeSom);
+        // Ghép ngày làm việc với giờ bắt đầu và giờ kết thúc của ca
+        DateTime gioBatDauCa = phanCong.NgayLamViec.ToDateTime(phanCong.MaCaNavigation.GioBatDau);
+        DateTime gioKetThucCa = phanCong.NgayLamViec.ToDateTime(phanCong.MaCaNavigation.GioKetThuc);
 
-        if (diMuon && veSom)
+        // Nếu giờ kết thúc nhỏ hơn hoặc bằng giờ bắt đầu (ca đêm qua ngày hôm sau) thì cộng thêm 1 ngày
+        if (gioKetThucCa <= gioBatDauCa)
         {
-            return AttendanceStatus.LateAndEarly;
+            gioKetThucCa = gioKetThucCa.AddDays(1);
         }
 
-        if (diMuon)
+        // Kiểm tra đi muộn (quá 10 phút) và về sớm (trước 5 phút)
+        DateTime mocGioiHanDiMuon = gioBatDauCa.AddMinutes(SoPhutChoPhepDiMuon);
+        DateTime mocGioiHanVeSom = gioKetThucCa.AddMinutes(-SoPhutChoPhepVeSom);
+
+        bool biDiMuon = thoiGianVao > mocGioiHanDiMuon;
+        bool biVeSom = false;
+        if (thoiGianRa.HasValue && thoiGianRa.Value < mocGioiHanVeSom)
         {
-            return AttendanceStatus.Late;
+            biVeSom = true;
         }
 
-        if (veSom)
+        if (biDiMuon && biVeSom)
         {
-            return AttendanceStatus.EarlyLeave;
+            return (int)AttendanceStatus.LateAndEarly;
+        }
+        if (biDiMuon)
+        {
+            return (int)AttendanceStatus.Late;
+        }
+        if (biVeSom)
+        {
+            return (int)AttendanceStatus.EarlyLeave;
         }
 
-        return AttendanceStatus.OnTime;
+        return (int)AttendanceStatus.OnTime;
     }
 
+    // Hàm phụ 3: Nạp danh sách ca làm và danh sách nhân viên phân công theo ca cho trang Chấm công thủ công
     private void NapDanhSachThuCongTheoCa(ChamCongThuCongTheoCaViewModel model)
     {
-        var caLams = _db.CaLamViecs.OrderBy(ca => ca.MaCa).ToList();
-        model.DanhSachCa = caLams.Select(ca => new SelectListItem
+        // Tạo danh sách lựa chọn ca làm việc
+        List<CaLamViec> danhSachCa = _db.CaLamViecs.OrderBy(ca => ca.MaCa).ToList();
+        List<SelectListItem> danhSachChonCa = new List<SelectListItem>();
+
+        foreach (CaLamViec ca in danhSachCa)
         {
-            Value = ca.MaCa,
-            Text = $"{ca.MaCa} ({ca.GioBatDau:HH:mm} - {ca.GioKetThuc:HH:mm})",
-            Selected = ca.MaCa == model.MaCa
-        }).ToList();
+            danhSachChonCa.Add(new SelectListItem
+            {
+                Value = ca.MaCa,
+                Text = $"{ca.MaCa} ({ca.GioBatDau:HH:mm} - {ca.GioKetThuc:HH:mm})",
+                Selected = ca.MaCa == model.MaCa
+            });
+        }
+        model.DanhSachCa = danhSachChonCa;
 
+        // Nếu chưa chọn đủ ngày làm việc và ca làm thì dừng tại đây
         if (!model.NgayLamViec.HasValue || string.IsNullOrWhiteSpace(model.MaCa))
+        {
             return;
+        }
 
-        DateOnly ngay = DateOnly.FromDateTime(model.NgayLamViec.Value.Date);
-        var phanCongs = _db.PhanCongs
+        // Lấy danh sách phân công theo ngày và ca đã chọn
+        DateOnly ngayLam = DateOnly.FromDateTime(model.NgayLamViec.Value.Date);
+        List<PhanCong> danhSachPhanCong = _db.PhanCongs
             .Include(pc => pc.ManvNavigation)
             .Include(pc => pc.LichSuChamCongs)
-            .Where(pc => pc.NgayLamViec == ngay && pc.MaCa == model.MaCa)
+            .Where(pc => pc.NgayLamViec == ngayLam && pc.MaCa == model.MaCa)
             .OrderBy(pc => pc.ManvNavigation.HoTen)
             .ToList();
 
+        // Nếu là Trưởng phòng thì chỉ giữ lại nhân viên cùng phòng ban
         if (User.IsInRole("TP"))
         {
-            var truongPhong = _db.NhanViens.Find(User.Identity?.Name);
-            if (truongPhong == null) return;
-            phanCongs = phanCongs.Where(pc => pc.ManvNavigation.MaPb == truongPhong.MaPb).ToList();
+            string? maTruongPhong = User.Identity?.Name;
+            if (string.IsNullOrEmpty(maTruongPhong))
+            {
+                return;
+            }
+
+            NhanVien? truongPhong = _db.NhanViens.Find(maTruongPhong);
+            if (truongPhong == null)
+            {
+                return;
+            }
+
+            List<PhanCong> phanCongCungPhong = new List<PhanCong>();
+            foreach (PhanCong pc in danhSachPhanCong)
+            {
+                if (pc.ManvNavigation.MaPb == truongPhong.MaPb)
+                {
+                    phanCongCungPhong.Add(pc);
+                }
+            }
+            danhSachPhanCong = phanCongCungPhong;
+        }
+
+        // Chuyển sang danh sách hiển thị trạng thái chấm vào / chấm ra của từng nhân viên
+        List<NhanVienChamCongThuCongItemViewModel> danhSachHienThi = new List<NhanVienChamCongThuCongItemViewModel>();
+        foreach (PhanCong pc in danhSachPhanCong)
+        {
+            bool daChamCong = pc.LichSuChamCongs.Count > 0;
+            bool daChamCongRa = false;
+
+            foreach (LichSuChamCong ls in pc.LichSuChamCongs)
+            {
+                if (ls.ThoiGianRaThucTe.HasValue)
+                {
+                    daChamCongRa = true;
+                    break;
+                }
+            }
+
+            bool duocChon = false;
+            if (!daChamCong && model.MaNhanViens != null && model.MaNhanViens.Contains(pc.Manv))
+            {
+                duocChon = true;
+            }
+
+            danhSachHienThi.Add(new NhanVienChamCongThuCongItemViewModel
+            {
+                MaNv = pc.Manv,
+                HoTen = pc.ManvNavigation.HoTen,
+                DaChamCong = daChamCong,
+                DaChamCongRa = daChamCongRa,
+                DuocChon = duocChon
+            });
         }
 
         model.DaTaiDanhSachNhanVien = true;
-        model.DanhSachNhanVien = phanCongs.Select(pc => new NhanVienChamCongThuCongItemViewModel
+        model.DanhSachNhanVien = danhSachHienThi;
+    }
+
+    // Hàm phụ 4: Tạo danh sách trạng thái chấm công cho ô chọn (ẩn Nghỉ phép nếu bản ghi không phải Nghỉ phép)
+    private List<SelectListItem> TaoDanhSachTrangThai(int? trangThaiChon = null)
+    {
+        List<SelectListItem> danhSach = new List<SelectListItem>();
+
+        danhSach.Add(new SelectListItem
         {
-            MaNv = pc.Manv,
-            HoTen = pc.ManvNavigation.HoTen,
-            DaChamCong = pc.LichSuChamCongs.Any(),
-            DaChamCongRa = pc.LichSuChamCongs.Any(ls => ls.ThoiGianRaThucTe.HasValue),
-            DuocChon = !pc.LichSuChamCongs.Any() && model.MaNhanViens.Contains(pc.Manv)
-        }).ToList();
-    }
-
-    private bool CoQuyenTruyCapNhanVien(string maNv)
-    {
-        if (!User.IsInRole("TP")) return User.IsInRole("QL");
-        var truongPhong = _db.NhanViens.AsNoTracking()
-            .Where(nv => nv.MaNv == User.Identity!.Name)
-            .Select(nv => nv.MaPb)
-            .SingleOrDefault();
-        if (truongPhong is null) return false;
-        return _db.NhanViens.AsNoTracking()
-            .Any(nv => nv.MaNv == maNv && nv.MaPb == truongPhong);
-    }
-
-    private bool CoQuyenTruyCapNhanVien(IEnumerable<string> maNvs)
-    {
-        foreach (string maNv in maNvs)
+            Value = ((int)AttendanceStatus.OnTime).ToString(),
+            Text = "Đúng giờ",
+            Selected = trangThaiChon == (int)AttendanceStatus.OnTime
+        });
+        danhSach.Add(new SelectListItem
         {
-            if (!CoQuyenTruyCapNhanVien(maNv)) return false;
-        }
-        return true;
-    }
+            Value = ((int)AttendanceStatus.Late).ToString(),
+            Text = "Đi muộn",
+            Selected = trangThaiChon == (int)AttendanceStatus.Late
+        });
+        danhSach.Add(new SelectListItem
+        {
+            Value = ((int)AttendanceStatus.EarlyLeave).ToString(),
+            Text = "Về sớm",
+            Selected = trangThaiChon == (int)AttendanceStatus.EarlyLeave
+        });
 
-    private static List<SelectListItem> TaoDanhSachTrangThai(int? trangThaiChon = null)
-    {
-        return Enum.GetValues<AttendanceStatus>()
-            .Where(trangThai => trangThai != AttendanceStatus.Leave ||
-                trangThaiChon == (int)AttendanceStatus.Leave)
-            .Select(trangThai => new SelectListItem
+        if (trangThaiChon == (int)AttendanceStatus.Leave)
+        {
+            danhSach.Add(new SelectListItem
             {
-                Value = ((int)trangThai).ToString(),
-                Text = trangThai switch
-                {
-                    AttendanceStatus.OnTime => "Đúng giờ",
-                    AttendanceStatus.Late => "Đi muộn",
-                    AttendanceStatus.EarlyLeave => "Về sớm",
-                    AttendanceStatus.Leave => "Nghỉ phép",
-                    AttendanceStatus.LateAndEarly => "Đi muộn và về sớm",
-                    _ => trangThai.ToString()
-                },
-                Selected = trangThaiChon == (int)trangThai
-            })
-            .ToList();
+                Value = ((int)AttendanceStatus.Leave).ToString(),
+                Text = "Nghỉ phép",
+                Selected = true
+            });
+        }
+
+        danhSach.Add(new SelectListItem
+        {
+            Value = ((int)AttendanceStatus.LateAndEarly).ToString(),
+            Text = "Đi muộn và về sớm",
+            Selected = trangThaiChon == (int)AttendanceStatus.LateAndEarly
+        });
+
+        return danhSach;
     }
 }

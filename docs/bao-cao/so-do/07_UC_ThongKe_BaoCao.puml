@@ -1,0 +1,20 @@
+@startuml
+skinparam dpi 200
+left to right direction
+
+actor "Trưởng phòng (TP)" as TP
+actor "Quản lý (QL)" as QL
+
+QL --|> TP : kế thừa
+
+usecase "Đăng nhập" as DN
+usecase "Thống kê & Báo cáo\n(Mức 2)" as M2
+usecase "Xem thống kê tháng" as XTK
+usecase "Xuất Excel tổng hợp" as EXTH
+
+TP -- M2
+XTK ..> M2 : <<extend>>
+EXTH ..> M2 : <<extend>>
+XTK ..> DN : <<include>>
+EXTH ..> DN : <<include>>
+@enduml

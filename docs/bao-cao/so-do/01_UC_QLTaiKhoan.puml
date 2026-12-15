@@ -1,0 +1,42 @@
+@startuml
+skinparam dpi 200
+left to right direction
+skinparam usecase<<ql>> {
+    BorderColor Red
+    FontColor Red
+}
+
+actor "Nhân viên (NV)" as NV
+actor "Trưởng phòng (TP)" as TP
+actor "Quản lý (QL)" as QL
+
+TP --|> NV : kế thừa
+QL -[#red]-|> NV : kế thừa
+
+usecase "QL Tài khoản\n(Mức 2)" as M2
+usecase "Đăng nhập" as DN
+usecase "Đăng xuất" as DX
+usecase "Đổi mật khẩu" as DMK
+
+NV -- M2
+DN ..> M2 : <<extend>>
+DX ..> M2 : <<extend>>
+DMK ..> M2 : <<extend>>
+
+DX ..> DN : <<include>>
+DMK ..> DN : <<include>>
+
+usecase "QL Tài khoản\n(Mức 2 - QL)" as M2_QL <<ql>>
+usecase "Xem DS tài khoản" as DS <<ql>>
+usecase "Khóa / Mở khóa" as KHOA <<ql>>
+usecase "Reset mật khẩu" as RS <<ql>>
+
+QL -[#red]- M2_QL
+DS .[#red].> M2_QL : <<extend>>
+KHOA .[#red].> M2_QL : <<extend>>
+RS .[#red].> M2_QL : <<extend>>
+
+DS .[#red].> DN : <<include>>
+KHOA .[#red].> DN : <<include>>
+RS .[#red].> DN : <<include>>
+@enduml

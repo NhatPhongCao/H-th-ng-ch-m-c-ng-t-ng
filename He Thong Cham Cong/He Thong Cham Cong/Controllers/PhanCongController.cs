@@ -61,6 +61,7 @@ namespace He_Thong_Cham_Cong.Controllers
             {
                 ModelState.AddModelError("MaCa", "Ca làm được chọn không tồn tại.");
             }
+            
 
             var maNhanViens = (model.MaNhanViens ?? [])
                 .Where(maNv => !string.IsNullOrWhiteSpace(maNv))

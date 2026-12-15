@@ -1,0 +1,43 @@
+@startuml
+skinparam dpi 200
+left to right direction
+skinparam usecase<<ql>> {
+    BorderColor Red
+    FontColor Red
+}
+
+actor "Nhân viên (NV)" as NV
+actor "Trưởng phòng (TP)" as TP
+actor "Quản lý (QL)" as QL
+
+TP --|> NV : kế thừa
+QL -[#red]-|> NV : kế thừa
+
+usecase "Đăng nhập" as DN
+usecase "QL Nhân viên\n(Mức 2)" as M2
+usecase "Xem hồ sơ cá nhân" as XEM
+usecase "Cập nhật ttin cá nhân" as CN
+
+NV -- M2
+XEM ..> M2 : <<extend>>
+CN ..> M2 : <<extend>>
+XEM ..> DN : <<include>>
+CN ..> DN : <<include>>
+
+usecase "QL Nhân viên\n(Mức 2 - QL)" as M2_QL <<ql>>
+usecase "Xem DS nhân viên" as DS <<ql>>
+usecase "Thêm nhân viên" as THEM <<ql>>
+usecase "Cập nhật & Đổi phòng NV" as SUA <<ql>>
+usecase "QL Dữ liệu khuôn mặt" as KM <<ql>>
+
+QL -[#red]- M2_QL
+DS .[#red].> M2_QL : <<extend>>
+THEM .[#red].> M2_QL : <<extend>>
+SUA .[#red].> M2_QL : <<extend>>
+KM .[#red].> M2_QL : <<extend>>
+
+DS .[#red].> DN : <<include>>
+THEM .[#red].> DN : <<include>>
+SUA .[#red].> DN : <<include>>
+KM .[#red].> DN : <<include>>
+@enduml
