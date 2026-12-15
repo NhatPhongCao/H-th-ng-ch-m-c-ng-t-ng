@@ -4,59 +4,107 @@
     ViewData["Title"] = "Đơn nghỉ phép của tôi";
 }
 
-<h2>Đơn nghỉ phép của tôi</h2>
+<!-- Tiêu đề & Nút tạo đơn cùng 1 hàng -->
+<div class="page-header">
+    <div>
+        <h2 class="page-title">
+            <i class="bi bi-calendar-plus-fill"></i>
+            <span>Đơn nghỉ phép của tôi</span>
+        </h2>
+        <p class="page-subtitle">Theo dõi lịch sử gửi đơn xin nghỉ phép và kết quả phê duyệt</p>
+    </div>
+    <a asp-action="TaoDon" class="btn btn-primary shadow-sm">
+        <i class="bi bi-plus-circle-fill me-1"></i> Tạo đơn nghỉ phép
+    </a>
+</div>
 
 @if (TempData["ThongBao"] != null)
 {
-    <div class="alert alert-success">@TempData["ThongBao"]</div>
+    <div class="alert alert-success alert-dismissible fade show d-flex align-items-center mb-3" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        <div>@TempData["ThongBao"]</div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
 }
 
-<p>
-    <a asp-action="TaoDon" class="btn btn-primary">Tạo đơn nghỉ phép</a>
-</p>
-
-<table class="table table-striped align-middle">
-    <thead>
-        <tr>
-            <th>Mã đơn</th>
-            <th>Thời gian nghỉ</th>
-            <th>Lý do</th>
-            <th>Ngày gửi</th>
-            <th>Trạng thái</th>
-            <th>Người duyệt</th>
-        </tr>
-    </thead>
-    <tbody>
-        @if (!Model.Any())
-        {
-            <tr><td colspan="6" class="text-center">Bạn chưa gửi đơn nghỉ phép nào.</td></tr>
-        }
-        else
-        {
-            @foreach (var don in Model)
-            {
+<!-- Card Bảng Đơn nghỉ phép -->
+<div class="card">
+    <div class="table-card-header">
+        <h5 class="table-card-title">
+            <i class="bi bi-journal-text text-primary"></i>
+            <span>Danh sách đơn đã gửi</span>
+        </h5>
+        <span class="badge bg-light text-secondary border">@Model.Count() đơn</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
                 <tr>
-                    <td>@don.MaDonNghi</td>
-                    <td>@don.NgayBatDau.ToString("dd/MM/yyyy") - @don.NgayKetThuc.ToString("dd/MM/yyyy")</td>
-                    <td>@don.LyDo</td>
-                    <td>@don.NgayGui.ToString("dd/MM/yyyy")</td>
-                    <td>
-                        @if (don.TrangThai == 1)
-                        {
-                            <span class="badge bg-success">Đã duyệt</span>
-                        }
-                        else if (don.TrangThai == 2)
-                        {
-                            <span class="badge bg-danger">Đã từ chối</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-warning text-dark">Chờ duyệt</span>
-                        }
-                    </td>
-                    <td>@(don.NguoiDuyetNavigation?.HoTen ?? "Chưa xử lý")</td>
+                    <th>Mã đơn</th>
+                    <th>Thời gian nghỉ</th>
+                    <th>Lý do</th>
+                    <th class="text-center">Ngày gửi</th>
+                    <th class="text-center">Trạng thái</th>
+                    <th>Người duyệt</th>
                 </tr>
-            }
-        }
-    </tbody>
-</table>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-5">
+                            <i class="bi bi-calendar2-x fs-3 d-block mb-2"></i>
+                            Bạn chưa gửi đơn nghỉ phép nào.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var don in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="badge bg-light text-dark border font-monospace">#@don.MaDonNghi</span>
+                            </td>
+                            <td class="fw-semibold text-nowrap">
+                                @don.NgayBatDau.ToString("dd/MM/yyyy") <span class="text-muted mx-1">→</span> @don.NgayKetThuc.ToString("dd/MM/yyyy")
+                            </td>
+                            <td>@don.LyDo</td>
+                            <td class="text-center text-nowrap">@don.NgayGui.ToString("dd/MM/yyyy")</td>
+                            <td class="text-center">
+                                @if (don.TrangThai == 1)
+                                {
+                                    <span class="badge-status badge-status-success">
+                                        <i class="bi bi-check-circle-fill"></i>Đã duyệt
+                                    </span>
+                                }
+                                else if (don.TrangThai == 2)
+                                {
+                                    <span class="badge-status badge-status-danger">
+                                        <i class="bi bi-x-circle-fill"></i>Đã từ chối
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge-status badge-status-warning">
+                                        <i class="bi bi-hourglass-split"></i>Chờ duyệt
+                                    </span>
+                                }
+                            </td>
+                            <td>
+                                @if (don.NguoiDuyetNavigation != null)
+                                {
+                                    <span class="fw-medium">@don.NguoiDuyetNavigation.HoTen</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Chưa xử lý</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

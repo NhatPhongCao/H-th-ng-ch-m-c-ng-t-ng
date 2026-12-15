@@ -1,8 +1,3 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
 @model IEnumerable<He_Thong_Cham_Cong.Models.KhieuNai>
 @{
     Layout = User.IsInRole("QL")
@@ -11,111 +6,153 @@
     ViewData["Title"] = "Duyệt khiếu nại";
 }
 
-<div class="container mt-3">
-    <h2>DANH SÁCH KHIẾU NẠI CHẤM CÔNG</h2>
-    <hr />
-    @if (TempData["LoiDuyetKhieuNai"] != null)
-    {
-    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-        <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["LoiDuyetKhieuNai"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+<!-- Tiêu đề trang -->
+<div class="page-header">
+    <div>
+        <h2 class="page-title">
+            <i class="bi bi-exclamation-octagon-fill"></i>
+            <span>Danh sách khiếu nại chấm công</span>
+        </h2>
+        <p class="page-subtitle">Tiếp nhận, kiểm tra minh chứng và phê duyệt điều chỉnh dữ liệu chấm công</p>
     </div>
-    }
-    @if (TempData["ThongBaoDuyetKhieuNai"] != null)
-    {
-    <div class="alert alert-success alert-dismissible fade show" role="alert">
-        <i class="bi bi-check-circle-fill me-2"></i> @TempData["ThongBaoDuyetKhieuNai"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-    }
+</div>
 
-    <!-- BẢNG HIỂN THỊ DANH SÁCH KHIẾU NẠI -->
-    <table class="table table-bordered align-middle">
-        <thead class="table-light">
-            <tr>
-                <th>Mã KN</th>
-                <th>Mã NV</th>
-                <th>Ngày làm việc</th>
-                <th>Mã Ca</th>
-                <th>Lý do khiếu nại</th>
-                <th>Minh chứng</th>
-                <th>Trạng thái</th>
-                <th>Thao tác</th>
-            </tr>
-        </thead>
-        <tbody>
-            @if (Model != null && Model.Any())
-            {
-                @foreach (var item in Model)
+@if (TempData["LoiDuyetKhieuNai"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center mb-3" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <div>@TempData["LoiDuyetKhieuNai"]</div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+@if (TempData["ThongBaoDuyetKhieuNai"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show d-flex align-items-center mb-3" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        <div>@TempData["ThongBaoDuyetKhieuNai"]</div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<!-- Card Bảng Danh sách Khiếu nại -->
+<div class="card">
+    <div class="table-card-header">
+        <h5 class="table-card-title">
+            <i class="bi bi-inbox-fill text-primary"></i>
+            <span>Yêu cầu khiếu nại</span>
+        </h5>
+        <span class="badge bg-light text-secondary border">@(Model?.Count() ?? 0) yêu cầu</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Mã KN</th>
+                    <th>Nhân viên</th>
+                    <th class="text-center">Ngày làm việc</th>
+                    <th class="text-center">Mã Ca</th>
+                    <th>Lý do khiếu nại</th>
+                    <th class="text-center">Minh chứng</th>
+                    <th class="text-center">Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="badge bg-light text-dark border font-monospace">#@item.Makn</span>
+                            </td>
+                            <td>
+                                <div class="fw-semibold text-dark">@(item.ManvNavigation?.HoTen ?? item.Manv)</div>
+                                <div class="text-muted small">@item.Manv</div>
+                            </td>
+                            <td class="text-center text-nowrap">@item.NgayLamViec.ToString("dd/MM/yyyy")</td>
+                            <td class="text-center">
+                                <span class="badge bg-light text-dark border">@item.Maca</span>
+                            </td>
+                            <td>@item.LyDo</td>
+                            <td class="text-center">
+                                @if (!string.IsNullOrEmpty(item.MinhChung))
+                                {
+                                    <a asp-action="XemMinhChung"
+                                       asp-route-maKn="@item.Makn"
+                                       target="_blank"
+                                       rel="noopener"
+                                       class="btn btn-sm btn-outline-primary text-nowrap">
+                                        <i class="bi bi-paperclip me-1"></i>Xem minh chứng
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">Không có</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                @if (item.TrangThaiDuyet == null)
+                                {
+                                    <span class="badge-status badge-status-warning">
+                                        <i class="bi bi-hourglass-split"></i>Chờ duyệt
+                                    </span>
+                                }
+                                else if (item.TrangThaiDuyet == true)
+                                {
+                                    <span class="badge-status badge-status-success">
+                                        <i class="bi bi-check-circle-fill"></i>Đã duyệt
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge-status badge-status-danger">
+                                        <i class="bi bi-x-circle-fill"></i>Đã từ chối
+                                    </span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <!-- CHỈ HIỂN THỊ NÚT DUYỆT / TỪ CHỐI KHI CHƯA XỬ LÝ (TrangThaiDuyet == null) -->
+                                @if (item.TrangThaiDuyet == null)
+                                {
+                                    <form asp-action="DuyetKhieuNai" method="post" class="table-actions-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="maKn" value="@item.Makn" />
+
+                                        <!-- Nút Chấp nhận khiếu nại (dongY = true) -->
+                                        <button type="submit" name="dongY" value="true" class="btn btn-sm btn-success">
+                                            <i class="bi bi-check-lg me-1"></i>Duyệt
+                                        </button>
+
+                                        <!-- Nút Từ chối khiếu nại (dongY = false) -->
+                                        <button type="submit" name="dongY" value="false" class="btn btn-sm btn-danger">
+                                            <i class="bi bi-x-lg me-1"></i>Từ chối
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <small class="text-muted text-nowrap">
+                                        @(item.TrangThaiDuyet == true ? "Đã duyệt bởi: " : "Đã từ chối bởi: ")
+                                        @(item.NguoiDuyetNavigation == null
+                                            ? item.NguoiDuyet ?? "Không rõ"
+                                            : $"{item.NguoiDuyetNavigation.HoTen} ({item.NguoiDuyet})")
+                                    </small>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                else
                 {
                     <tr>
-                        <td>#@item.Makn</td>
-                        <td>@item.ManvNavigation?.HoTen (@item.Manv)</td>
-                        <td>@item.NgayLamViec.ToString("dd/MM/yyyy")</td>
-                        <td>@item.Maca</td>
-                        <td>@item.LyDo</td>
-                        <td>
-                            @if (!string.IsNullOrEmpty(item.MinhChung))
-                            {
-                                <a asp-action="XemMinhChung" asp-route-maKn="@item.Makn" target="_blank" rel="noopener">Xem minh chứng</a>
-                            }
-                            else
-                            {
-                                <span>Không có</span>
-                            }
-                        </td>
-                        <td>
-                            @if (item.TrangThaiDuyet == null)
-                            {
-                                <span class="badge bg-warning text-dark">Chờ duyệt</span>
-                            }
-                            else if (item.TrangThaiDuyet == true)
-                            {
-                                <span class="badge bg-success">Đã duyệt</span>
-                            }
-                            else
-                            {
-                                <span class="badge bg-danger">Đã từ chối</span>
-                            }
-                        </td>
-                        <td>
-                            <!-- CHỈ HIỂN THỊ NÚT DUYỆT / TỪ CHỐI KHI CHƯA XỬ LÝ (TrangThaiDuyet == null) -->
-                            @if (item.TrangThaiDuyet == null)
-                            {
-                                <form asp-action="DuyetKhieuNai" method="post" style="display:inline;">
-                                    @Html.AntiForgeryToken()
-                                    <input type="hidden" name="maKn" value="@item.Makn" />
-
-                                    <!-- Nút Chấp nhận khiếu nại (dongY = true) -->
-                                    <button type="submit" name="dongY" value="true" class="btn btn-sm btn-success me-1">
-                                        Duyệt
-                                    </button>
-
-                                    <!-- Nút Từ chối khiếu nại (dongY = false) -->
-                                    <button type="submit" name="dongY" value="false" class="btn btn-sm btn-danger">
-                                        Từ chối
-                                    </button>
-                                </form>
-                            }
-                            else
-                            {
-                                <small class="text-muted">
-                                    @(item.TrangThaiDuyet == true ? "Đã duyệt bởi: " : "Đã từ chối bởi: ")
-                                    @(item.NguoiDuyetNavigation == null
-                                        ? item.NguoiDuyet ?? "Không rõ"
-                                        : $"{item.NguoiDuyetNavigation.HoTen} ({item.NguoiDuyet})")
-                                </small>
-                            }
+                        <td colspan="8" class="text-center text-muted py-5">
+                            <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                            Chưa có khiếu nại nào.
                         </td>
                     </tr>
                 }
-            }
-            else
-            {
-                <tr>
-                    <td colspan="8" class="text-center">Chưa có khiếu nại nào.</td>
-                </tr>
-            }
-        </tbody>
-    </table>
+            </tbody>
+        </table>
+    </div>
 </div>

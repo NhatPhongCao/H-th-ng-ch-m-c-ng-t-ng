@@ -6,70 +6,132 @@
     ViewData["Title"] = "Duyệt đơn nghỉ phép";
 }
 
-<h2>Đơn nghỉ phép chờ duyệt</h2>
+<!-- Tiêu đề trang -->
+<div class="page-header">
+    <div>
+        <h2 class="page-title">
+            <i class="bi bi-clipboard2-check-fill"></i>
+            <span>Đơn nghỉ phép chờ duyệt</span>
+        </h2>
+        <p class="page-subtitle">Xem xét và phê duyệt đề xuất nghỉ phép của nhân sự trong phạm vi quản lý</p>
+    </div>
+</div>
 
 @if (TempData["Loi"] != null)
 {
-    <div class="alert alert-danger">@TempData["Loi"]</div>
+    <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center mb-3" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <div>@TempData["Loi"]</div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
 }
 @if (TempData["ThongBao"] != null)
 {
-    <div class="alert alert-success">@TempData["ThongBao"]</div>
+    <div class="alert alert-success alert-dismissible fade show d-flex align-items-center mb-3" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        <div>@TempData["ThongBao"]</div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
 }
 
-<table class="table table-striped align-middle">
-    <thead>
-        <tr>
-            <th>Mã đơn</th>
-            <th>Nhân viên</th>
-            <th>Thời gian nghỉ</th>
-            <th>Lý do</th>
-            <th>Ngày gửi</th>
-            <th>Thao tác</th>
-        </tr>
-    </thead>
-    <tbody>
-        @if (!Model.Any())
-        {
-            <tr><td colspan="6" class="text-center">Không có đơn đang chờ duyệt.</td></tr>
-        }
-        else
-        {
-            @foreach (var don in Model)
-            {
+<!-- Card Bảng Duyệt Đơn Nghỉ Phép -->
+<div class="card">
+    <div class="table-card-header">
+        <h5 class="table-card-title">
+            <i class="bi bi-list-check text-primary"></i>
+            <span>Danh sách đơn cần xử lý</span>
+        </h5>
+        <span class="badge bg-light text-secondary border">@Model.Count() đơn</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
                 <tr>
-                    <td>@don.MaDonNghi</td>
-                    <td>@don.MaNvNavigation.HoTen (@don.MaNv)</td>
-                    <td>@don.NgayBatDau.ToString("dd/MM/yyyy") - @don.NgayKetThuc.ToString("dd/MM/yyyy")</td>
-                    <td>@don.LyDo</td>
-                    <td>@don.NgayGui.ToString("dd/MM/yyyy")</td>
-                    <td>
-                        @if (don.TrangThai == 0)
-                        {
-                            <form asp-action="XuLy" asp-route-id="@don.MaDonNghi" method="post" class="d-inline">
-                                <input type="hidden" name="dongY" value="true" />
-                                <button type="submit" class="btn btn-success btn-sm">Duyệt</button>
-                            </form>
-                            <form asp-action="XuLy" asp-route-id="@don.MaDonNghi" method="post" class="d-inline">
-                                <input type="hidden" name="dongY" value="false" />
-                                <button type="submit" class="btn btn-danger btn-sm">Từ chối</button>
-                            </form>
-                        }
-                        else
-                        {
-                            if (don.TrangThai == 1)
-                            {
-                                <span class="badge bg-success">Đã duyệt</span>
-                            }
-                            else if (don.TrangThai == 2)
-                            {
-                                <span class="badge bg-danger">Đã từ chối</span>
-                            }
-                        }
-                        
-                    </td>
+                    <th>Mã đơn</th>
+                    <th>Nhân viên</th>
+                    <th>Thời gian nghỉ</th>
+                    <th>Lý do</th>
+                    <th class="text-center">Ngày gửi</th>
+                    <th class="text-center">Trạng thái</th>
+                    <th class="text-end">Thao tác</th>
                 </tr>
-            }
-        }
-    </tbody>
-</table>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-5">
+                            <i class="bi bi-check2-circle fs-3 d-block mb-2 text-success"></i>
+                            Không có đơn đang chờ duyệt.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var don in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="badge bg-light text-dark border font-monospace">#@don.MaDonNghi</span>
+                            </td>
+                            <td>
+                                <div class="fw-semibold text-dark">@don.MaNvNavigation.HoTen</div>
+                                <div class="text-muted small">@don.MaNv</div>
+                            </td>
+                            <td class="fw-medium text-nowrap">
+                                @don.NgayBatDau.ToString("dd/MM/yyyy") <span class="text-muted mx-1">→</span> @don.NgayKetThuc.ToString("dd/MM/yyyy")
+                            </td>
+                            <td>@don.LyDo</td>
+                            <td class="text-center text-nowrap">@don.NgayGui.ToString("dd/MM/yyyy")</td>
+                            <td class="text-center">
+                                @if (don.TrangThai == 1)
+                                {
+                                    <span class="badge-status badge-status-success">
+                                        <i class="bi bi-check-circle-fill"></i>Đã duyệt
+                                    </span>
+                                }
+                                else if (don.TrangThai == 2)
+                                {
+                                    <span class="badge-status badge-status-danger">
+                                        <i class="bi bi-x-circle-fill"></i>Đã từ chối
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge-status badge-status-warning">
+                                        <i class="bi bi-hourglass-split"></i>Chờ duyệt
+                                    </span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                @if (don.TrangThai == 0)
+                                {
+                                    <div class="table-actions-inline">
+                                        <form asp-action="XuLy" asp-route-id="@don.MaDonNghi" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="dongY" value="true" />
+                                            <button type="submit" class="btn btn-success btn-sm">
+                                                <i class="bi bi-check-lg me-1"></i>Duyệt
+                                            </button>
+                                        </form>
+                                        <form asp-action="XuLy" asp-route-id="@don.MaDonNghi" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="dongY" value="false" />
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                <i class="bi bi-x-lg me-1"></i>Từ chối
+                                            </button>
+                                        </form>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">Đã xử lý</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

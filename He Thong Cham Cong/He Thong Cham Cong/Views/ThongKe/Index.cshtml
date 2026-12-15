@@ -6,59 +6,219 @@
     ViewData["Title"] = "Thống kê chấm công";
 }
 
-<div class="container-fluid">
-    <h1 class="mb-3">Thống kê chấm công</h1>
-    <form asp-action="Index" method="get" class="row g-3 align-items-end mb-4">
-        <div class="col-auto"><label for="thang" class="form-label">Tháng</label><input id="thang" name="thang" type="number" min="1" max="12" class="form-control" value="@Model.Thang" /></div>
-        <div class="col-auto"><label for="nam" class="form-label">Năm</label><input id="nam" name="nam" type="number" min="2000" max="2100" class="form-control" value="@Model.Nam" /></div>
-        @if (Model.HienCotPhongBan)
-        {
-            <div class="col-auto">
-                <label for="maPb" class="form-label">Phòng ban</label>
-                <select id="maPb" name="maPb" class="form-select">
-                    <option value="">Tất cả phòng ban</option>
-                    @foreach (var phongBan in Model.DanhSachPhongBan)
-                    {
-                        if (phongBan.Selected) { <option value="@phongBan.Value" selected>@phongBan.Text</option> }
-                        else { <option value="@phongBan.Value">@phongBan.Text</option> }
-                    }
-                </select>
+<!-- Tiêu đề trang & Nút Xuất Excel nổi bật -->
+<div class="page-header">
+    <div>
+        <h2 class="page-title">
+            <i class="bi bi-bar-chart-line-fill"></i>
+            <span>Thống kê chấm công tháng @Model.Thang/@Model.Nam</span>
+        </h2>
+        <p class="page-subtitle">Tổng hợp lượt phân công, chuyên cần và giờ làm việc theo kỳ</p>
+    </div>
+    <a asp-action="XuatExcel"
+       asp-route-thang="@Model.Thang"
+       asp-route-nam="@Model.Nam"
+       asp-route-maPb="@Model.MaPb"
+       class="btn btn-success fw-semibold shadow-sm">
+        <i class="bi bi-file-earmark-excel-fill me-1"></i> Xuất báo cáo Excel
+    </a>
+</div>
+
+<!-- Card Bộ lọc -->
+<div class="card mb-4">
+    <div class="card-body py-3">
+        <form asp-action="Index" method="get" class="row g-3 align-items-end">
+            <div class="col-6 col-sm-3 col-lg-2">
+                <label for="thang" class="form-label">Tháng</label>
+                <input id="thang" name="thang" type="number" min="1" max="12" class="form-control" value="@Model.Thang" />
             </div>
-        }
-        <div class="col-auto"><button type="submit" class="btn btn-primary">Xem thống kê</button></div>
-    </form>
-    <div class="mb-3">
-        <a asp-action="XuatExcel" asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam" asp-route-maPb="@Model.MaPb" class="btn btn-success">Xuất báo cáo Excel</a>
+            <div class="col-6 col-sm-3 col-lg-2">
+                <label for="nam" class="form-label">Năm</label>
+                <input id="nam" name="nam" type="number" min="2000" max="2100" class="form-control" value="@Model.Nam" />
+            </div>
+            @if (Model.HienCotPhongBan)
+            {
+                <div class="col-12 col-sm-4 col-lg-3">
+                    <label for="maPb" class="form-label">Phòng ban</label>
+                    <select id="maPb" name="maPb" class="form-select">
+                        <option value="">Tất cả phòng ban</option>
+                        @foreach (var phongBan in Model.DanhSachPhongBan)
+                        {
+                            if (phongBan.Selected)
+                            {
+                                <option value="@phongBan.Value" selected>@phongBan.Text</option>
+                            }
+                            else
+                            {
+                                <option value="@phongBan.Value">@phongBan.Text</option>
+                            }
+                        }
+                    </select>
+                </div>
+            }
+            <div class="col-12 col-sm-auto">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-funnel-fill me-1"></i> Xem thống kê
+                </button>
+            </div>
+        </form>
     </div>
+</div>
 
-    <div class="row g-3 mb-4">
-        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted">Lượt phân công</div><div class="fs-3 fw-bold">@Model.TongLuotPhanCong</div></div></div></div>
-        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted">Lượt đi làm</div><div class="fs-3 fw-bold">@Model.TongLuotDiLam</div></div></div></div>
-        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted">Lượt nghỉ phép</div><div class="fs-3 fw-bold">@Model.TongLuotNghiPhep</div></div></div></div>
-        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted">Lượt thiếu chấm công</div><div class="fs-3 fw-bold">@Model.TongLuotThieuChamCong</div></div></div></div>
-        <div class="col-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="text-muted">Lượt đi muộn</div><div class="fs-4 fw-bold">@Model.TongLuotDiMuon</div></div></div></div>
-        <div class="col-6 col-lg-4"><div class="card h-100"><div class="card-body"><div class="text-muted">Lượt về sớm</div><div class="fs-4 fw-bold">@Model.TongLuotVeSom</div></div></div></div>
-        <div class="col-12 col-lg-4"><div class="card h-100"><div class="card-body"><div class="text-muted">Tổng giờ làm</div><div class="fs-4 fw-bold">@Model.TongSoGioLam.ToString("0.##") giờ</div></div></div></div>
+<!-- Cụm thẻ KPI Thống kê -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="kpi-card">
+            <div class="kpi-icon kpi-icon-indigo">
+                <i class="bi bi-calendar2-range-fill"></i>
+            </div>
+            <div class="kpi-content">
+                <div class="kpi-label">Lượt phân công</div>
+                <div class="kpi-value">@Model.TongLuotPhanCong</div>
+            </div>
+        </div>
     </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="kpi-card">
+            <div class="kpi-icon kpi-icon-green">
+                <i class="bi bi-person-check-fill"></i>
+            </div>
+            <div class="kpi-content">
+                <div class="kpi-label">Lượt đi làm</div>
+                <div class="kpi-value">@Model.TongLuotDiLam</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="kpi-card">
+            <div class="kpi-icon kpi-icon-blue">
+                <i class="bi bi-calendar2-heart-fill"></i>
+            </div>
+            <div class="kpi-content">
+                <div class="kpi-label">Lượt nghỉ phép</div>
+                <div class="kpi-value">@Model.TongLuotNghiPhep</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="kpi-card">
+            <div class="kpi-icon kpi-icon-red">
+                <i class="bi bi-calendar2-x-fill"></i>
+            </div>
+            <div class="kpi-content">
+                <div class="kpi-label">Lượt thiếu chấm công</div>
+                <div class="kpi-value">@Model.TongLuotThieuChamCong</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="kpi-card">
+            <div class="kpi-icon kpi-icon-amber">
+                <i class="bi bi-alarm-fill"></i>
+            </div>
+            <div class="kpi-content">
+                <div class="kpi-label">Lượt đi muộn</div>
+                <div class="kpi-value">@Model.TongLuotDiMuon</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-4">
+        <div class="kpi-card">
+            <div class="kpi-icon kpi-icon-orange">
+                <i class="bi bi-box-arrow-left"></i>
+            </div>
+            <div class="kpi-content">
+                <div class="kpi-label">Lượt về sớm</div>
+                <div class="kpi-value">@Model.TongLuotVeSom</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-lg-4">
+        <div class="kpi-card">
+            <div class="kpi-icon kpi-icon-blue">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <div class="kpi-content">
+                <div class="kpi-label">Tổng giờ làm</div>
+                <div class="kpi-value">@Model.TongSoGioLam.ToString("0.##") <span class="kpi-unit">giờ</span></div>
+            </div>
+        </div>
+    </div>
+</div>
 
-    <p class="text-muted small">Lượt thiếu chấm công là lượt phân công chưa có bản ghi lịch sử. Lượt đi muộn và về sớm được tính riêng; trạng thái “Đi muộn và về sớm” được tính vào cả hai mục.</p>
+<!-- Card Bảng Thống kê Chi tiết -->
+<div class="card">
+    <div class="table-card-header">
+        <div>
+            <h5 class="table-card-title">
+                <i class="bi bi-people-fill text-primary"></i>
+                <span>Bảng tổng hợp theo nhân viên</span>
+            </h5>
+            <div class="text-muted small mt-1">
+                Lượt thiếu chấm công là lượt phân công chưa có bản ghi lịch sử. Trạng thái “Đi muộn và về sớm” được tính vào cả hai mục.
+            </div>
+        </div>
+        <span class="badge bg-light text-secondary border">@Model.DanhSachNhanVien.Count nhân viên</span>
+    </div>
     <div class="table-responsive">
-        <table class="table table-striped table-hover align-middle">
-            <thead class="table-light"><tr><th>Nhân viên</th>@if (Model.HienCotPhongBan) { <th>Phòng ban</th> }<th class="text-end">Phân công</th><th class="text-end">Đi làm</th><th class="text-end">Nghỉ phép</th><th class="text-end">Thiếu</th><th class="text-end">Đi muộn</th><th class="text-end">Về sớm</th><th class="text-end">Giờ làm</th><th></th></tr></thead>
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Nhân viên</th>
+                    @if (Model.HienCotPhongBan)
+                    {
+                        <th>Phòng ban</th>
+                    }
+                    <th class="text-center">Phân công</th>
+                    <th class="text-center">Đi làm</th>
+                    <th class="text-center">Nghỉ phép</th>
+                    <th class="text-center">Thiếu</th>
+                    <th class="text-center">Đi muộn</th>
+                    <th class="text-center">Về sớm</th>
+                    <th class="text-center">Giờ làm</th>
+                    <th class="text-center">Chi tiết</th>
+                </tr>
+            </thead>
             <tbody>
                 @if (Model.DanhSachNhanVien.Count == 0)
                 {
-                    <tr><td colspan="@(Model.HienCotPhongBan ? 10 : 9)" class="text-center text-muted py-4">Không có dữ liệu phân công trong tháng này.</td></tr>
+                    <tr>
+                        <td colspan="@(Model.HienCotPhongBan ? 10 : 9)" class="text-center text-muted py-5">
+                            <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                            Không có dữ liệu phân công trong tháng này.
+                        </td>
+                    </tr>
                 }
                 else
                 {
                     @foreach (var nv in Model.DanhSachNhanVien)
                     {
                         <tr>
-                            <td>@nv.HoTen <span class="text-muted">(@nv.MaNv)</span></td>
-                            @if (Model.HienCotPhongBan) { <td>@nv.TenPhongBan</td> }
-                            <td class="text-end">@nv.LuotPhanCong</td><td class="text-end">@nv.LuotDiLam</td><td class="text-end">@nv.LuotNghiPhep</td><td class="text-end">@nv.LuotThieuChamCong</td><td class="text-end">@nv.LuotDiMuon</td><td class="text-end">@nv.LuotVeSom</td><td class="text-end">@nv.TongSoGioLam.ToString("0.##")</td>
-                            <td><a asp-controller="LichSuChamCongCaNhan" asp-action="Index" asp-route-manv="@nv.MaNv" asp-route-thang="@Model.Thang" asp-route-nam="@Model.Nam">Lịch sử</a></td>
+                            <td>
+                                <div class="fw-semibold text-dark">@nv.HoTen</div>
+                                <div class="text-muted small">@nv.MaNv</div>
+                            </td>
+                            @if (Model.HienCotPhongBan)
+                            {
+                                <td>@nv.TenPhongBan</td>
+                            }
+                            <td class="text-center fw-semibold">@nv.LuotPhanCong</td>
+                            <td class="text-center text-success fw-semibold">@nv.LuotDiLam</td>
+                            <td class="text-center text-primary fw-medium">@nv.LuotNghiPhep</td>
+                            <td class="text-center @(nv.LuotThieuChamCong > 0 ? "text-danger fw-bold" : "text-muted")">@nv.LuotThieuChamCong</td>
+                            <td class="text-center @(nv.LuotDiMuon > 0 ? "text-warning fw-bold" : "text-muted")">@nv.LuotDiMuon</td>
+                            <td class="text-center @(nv.LuotVeSom > 0 ? "text-warning fw-bold" : "text-muted")">@nv.LuotVeSom</td>
+                            <td class="text-center fw-bold">@nv.TongSoGioLam.ToString("0.##")h</td>
+                            <td class="text-center">
+                                <a asp-controller="LichSuChamCongCaNhan"
+                                   asp-action="Index"
+                                   asp-route-manv="@nv.MaNv"
+                                   asp-route-thang="@Model.Thang"
+                                   asp-route-nam="@Model.Nam"
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye-fill me-1"></i>Lịch sử
+                                </a>
+                            </td>
                         </tr>
                     }
                 }

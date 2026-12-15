@@ -1,75 +1,119 @@
-﻿@{
+@model IEnumerable<NhanVien>
+@{
     Layout = "~/Views/Shared/_Layout - QuanLy.cshtml";
     ViewData["Title"] = "Quản lý nhân viên";
 }
-@model IEnumerable<NhanVien>
-<!DOCTYPE html>
-    <html>
-    <head>
-    <title>Quản lý nhân viên</title>
-    </head>
-    <body>
-    <div class="container-fluid mt-3">
-        @if (TempData["ThongBao"] is string thongBao)
-        {
-            <div class="alert alert-success">@thongBao</div>
-        }
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h3 class="fw-bold text-primary"><i class="bi bi-people-fill"></i> QUẢN LÝ NHÂN VIÊN</h3>
-            <a asp-action="FormThem" class="btn btn-success">
-                <i class="bi bi-person-plus-fill"></i> Thêm nhân viên mới
-            </a>
-        </div>
-    </div>
-    <div class="card mb-3 shadow-sm">
-        <div class="card-body">
-            <form method="get" asp-action="Index" class="row g-2 align-items-center">
-                <div class="col-md-6 col-lg-4">
-                    <div class="input-group">
-                        <input type="text" name="tuKhoa" value="@ViewBag.TuKhoa" class="form-control" placeholder="Nhập Mã NV, Họ tên hoặc Số điện thoại..." />
-                        <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-search"></i> Tìm kiếm
-                        </button>
-                       
-                         <a asp-action="Index" class="btn btn-outline-secondary">Xóa lọc</a>
-                        
-                    </div>
-                </div>
-            </form>
-               @* <a class="btn btn-secondary" asp-action="Index">
-                    <i class="bi bi-arrow-clockwise"></i> Làm mới
-                </a> *@
-        </div>
-    </div>
-    <table class="table">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Họ và tên</th>
-                <th>Ngày Sinh</th>
-                <th>Giới tính</th>
-                <th>Phòng ban</th>
-                
-                
-                <th></th>
-            </tr>
 
-        </thead>
-        <tbody>
-            @foreach(var item in Model)
-                {
+<!-- Tiêu đề & Nút thêm mới cùng 1 hàng -->
+<div class="page-header">
+    <div>
+        <h2 class="page-title">
+            <i class="bi bi-people-fill"></i>
+            <span>Quản lý nhân viên</span>
+        </h2>
+        <p class="page-subtitle">Tra cứu hồ sơ, phòng ban trực thuộc và quản lý dữ liệu nhân sự</p>
+    </div>
+    <a asp-action="FormThem" class="btn btn-success fw-semibold shadow-sm">
+        <i class="bi bi-person-plus-fill me-1"></i> Thêm nhân viên mới
+    </a>
+</div>
+
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="alert alert-success alert-dismissible fade show d-flex align-items-center mb-3" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        <div>@thongBao</div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<!-- Card Bộ lọc tìm kiếm -->
+<div class="card mb-4">
+    <div class="card-body py-3">
+        <form method="get" asp-action="Index" class="row g-2 align-items-center">
+            <div class="col-12 col-md-7 col-lg-5">
+                <div class="input-group">
+                    <span class="input-group-text">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text"
+                           name="tuKhoa"
+                           value="@ViewBag.TuKhoa"
+                           class="form-control"
+                           placeholder="Nhập Mã NV, Họ tên hoặc Số điện thoại..." />
+                    <button type="submit" class="btn btn-primary">
+                        Tìm kiếm
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Xóa lọc</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Card Bảng Danh sách Nhân viên -->
+<div class="card">
+    <div class="table-card-header">
+        <h5 class="table-card-title">
+            <i class="bi bi-person-lines-fill text-primary"></i>
+            <span>Danh sách nhân viên</span>
+        </h5>
+        <span class="badge bg-light text-secondary border">@Model.Count() nhân viên</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
                 <tr>
-                    <td>@item.MaNv</td>
-                    <td>@item.HoTen</td>
-                    <td>@item.NgaySinh.ToShortDateString()</td>
-                    <td>@item.GioiTinh</td>
-                    <td>@(item.MaPbNavigation?.TenPb ?? "Chưa phân phòng")</td>
-                    
-                    
-                    <td><a class="btn btn-primary" asp-action="ChiTiet" asp-route-manv="@item.MaNv">Chi Tiết</a></td>
+                    <th>ID</th>
+                    <th>Họ và tên</th>
+                    <th>Ngày Sinh</th>
+                    <th>Giới tính</th>
+                    <th>Phòng ban</th>
+                    <th class="text-end">Thao tác</th>
                 </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-5">
+                            <i class="bi bi-person-x fs-3 d-block mb-2"></i>
+                            Không tìm thấy nhân viên nào phù hợp.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="badge bg-light text-dark border font-monospace">@item.MaNv</span>
+                            </td>
+                            <td class="fw-semibold text-dark">@item.HoTen</td>
+                            <td>@item.NgaySinh.ToString("dd/MM/yyyy")</td>
+                            <td>@item.GioiTinh</td>
+                            <td>
+                                @if (item.MaPbNavigation != null)
+                                {
+                                    <span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle">
+                                        @item.MaPbNavigation.TenPb
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Chưa phân phòng</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-primary" asp-action="ChiTiet" asp-route-manv="@item.MaNv">
+                                    <i class="bi bi-eye-fill me-1"></i>Chi Tiết
+                                </a>
+                            </td>
+                        </tr>
+                    }
                 }
             </tbody>
-    </table>
-    </body>
-    </html>
+        </table>
+    </div>
+</div>

@@ -4,30 +4,120 @@
     else Layout = "~/Views/Shared/_Layout - NhanVien.cshtml";
     ViewData["Title"] = "Quản lý phòng ban";
 }
-<h2>Quản lý phòng ban</h2>
-@if (TempData["ThongBao"] is string thongBao) { <div class="alert alert-success">@thongBao</div> }
-@if (TempData["Loi"] is string loi) { <div class="alert alert-danger">@loi</div> }
-@if (User.IsInRole("QL")) { <p><a asp-action="Them" class="btn btn-primary">Thêm phòng ban</a></p> }
-<table class="table table-striped">
-    <thead><tr><th>Mã</th><th>Tên phòng ban</th><th>Trưởng phòng</th><th>Số nhân viên</th><th></th></tr></thead>
-    <tbody>
-    @foreach (var pb in Model)
+
+<!-- Tiêu đề & Nút thêm mới cùng 1 hàng -->
+<div class="page-header">
+    <div>
+        <h2 class="page-title">
+            <i class="bi bi-building-fill"></i>
+            <span>Quản lý phòng ban</span>
+        </h2>
+        <p class="page-subtitle">Danh sách cơ cấu phòng ban, trưởng phòng phụ trách và quân số hiện tại</p>
+    </div>
+    @if (User.IsInRole("QL"))
     {
-        <tr>
-            <td>@pb.MaPb</td><td>@pb.TenPb</td>
-            <td>@(pb.TruongPhongNavigation?.HoTen ?? "Chưa phân công")</td>
-            <td>@pb.NhanViens.Count</td>
-            <td>
-                <a asp-action="ChiTiet" asp-route-id="@pb.MaPb" class="btn btn-sm btn-info">Chi tiết</a>
-                @if (User.IsInRole("QL"))
-                {
-                    <a asp-action="Sua" asp-route-id="@pb.MaPb" class="btn btn-sm btn-warning">Sửa</a>
-                    <form asp-action="Xoa" asp-route-id="@pb.MaPb" method="post" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa phòng ban này?');">
-                        <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
-                    </form>
-                }
-            </td>
-        </tr>
+        <a asp-action="Them" class="btn btn-primary shadow-sm">
+            <i class="bi bi-plus-circle-fill me-1"></i> Thêm phòng ban
+        </a>
     }
-    </tbody>
-</table>
+</div>
+
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="alert alert-success alert-dismissible fade show d-flex align-items-center mb-3" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        <div>@thongBao</div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+@if (TempData["Loi"] is string loi)
+{
+    <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center mb-3" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <div>@loi</div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<!-- Card Bảng danh sách phòng ban -->
+<div class="card">
+    <div class="table-card-header">
+        <h5 class="table-card-title">
+            <i class="bi bi-diagram-3-fill text-primary"></i>
+            <span>Danh sách phòng ban</span>
+        </h5>
+        <span class="badge bg-light text-secondary border">@Model.Count() phòng ban</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Tên phòng ban</th>
+                    <th>Trưởng phòng</th>
+                    <th class="text-center">Số nhân viên</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-5">
+                            <i class="bi bi-building-slash fs-3 d-block mb-2"></i>
+                            Chưa có phòng ban nào được tạo.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var pb in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="badge bg-light text-dark border font-monospace">@pb.MaPb</span>
+                            </td>
+                            <td class="fw-semibold text-dark">@pb.TenPb</td>
+                            <td>
+                                @if (pb.TruongPhongNavigation != null)
+                                {
+                                    <span class="badge-status badge-status-info">
+                                        <i class="bi bi-person-check-fill"></i>@pb.TruongPhongNavigation.HoTen
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge-status badge-status-secondary">Chưa phân công</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle">
+                                    @pb.NhanViens.Count người
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <div class="table-actions-inline">
+                                    <a asp-action="ChiTiet" asp-route-id="@pb.MaPb" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye-fill me-1"></i>Chi tiết
+                                    </a>
+                                    @if (User.IsInRole("QL"))
+                                    {
+                                        <a asp-action="Sua" asp-route-id="@pb.MaPb" class="btn btn-sm btn-outline-warning text-dark">
+                                            <i class="bi bi-pencil-square me-1"></i>Sửa
+                                        </a>
+                                        <form asp-action="Xoa" asp-route-id="@pb.MaPb" method="post" class="d-inline" onsubmit="return confirm('Bạn có chắc muốn xóa phòng ban này?');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash3-fill me-1"></i>Xóa
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
