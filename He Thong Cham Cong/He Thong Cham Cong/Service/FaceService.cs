@@ -1,4 +1,4 @@
-﻿using Emgu.CV;
+using Emgu.CV;
 using Emgu.CV.Structure;
 using Emgu.CV.CvEnum;
 using System.Drawing;
@@ -7,9 +7,10 @@ using System.Text.Json;
 
 namespace He_Thong_Cham_Cong.Service
 {
-    public class FaceService
+    public class FaceService : IDisposable
     {
         private readonly CascadeClassifier nhanDien;
+        private bool _daGiaiPhong;
 
         public FaceService(IWebHostEnvironment env)
             : this(Path.Combine(env.WebRootPath, "models", "haarcascade_frontalface_default.xml"))
@@ -123,6 +124,18 @@ namespace He_Thong_Cham_Cong.Service
             }
 
             return Math.Clamp((1.0 - tongSaiKhac / daLuu.Length) * 100.0, 0.0, 100.0);
+        }
+
+        public void Dispose()
+        {
+            if (_daGiaiPhong)
+            {
+                return;
+            }
+
+            _daGiaiPhong = true;
+            nhanDien.Dispose();
+            GC.SuppressFinalize(this);
         }
     }
 }

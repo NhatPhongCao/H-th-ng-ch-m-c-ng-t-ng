@@ -374,5 +374,18 @@ obj/
 
 # User uploads and archive backups
 **/wwwroot/uploads/
-**/App_Data/uploads/
+**/App_Data/uploads/khieu-nai/*
+!**/App_Data/uploads/khieu-nai/.gitkeep
 *.zip
+
+# Report outputs, diagrams/screenshots assets and Python generator scripts
+*.pdf
+*.docx
+.~lock.*#
+report_assets/
+graphify-out/
+__pycache__/
+*.pyc
+*.tmp
+build_report.py
+content_part*.py

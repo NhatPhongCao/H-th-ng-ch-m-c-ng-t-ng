@@ -11,10 +11,13 @@ namespace Camera;
 public partial class CameraForm : Form
 {
     private const double NguongNhanDien = 75.0;
+    private static readonly TimeSpan ThoiGianChoPhepVaoSom = TimeSpan.FromMinutes(30);
     private static readonly TimeSpan ThoiGianChoPhepDiMuon = TimeSpan.FromMinutes(10);
     private static readonly TimeSpan ThoiGianChoPhepVeSom = TimeSpan.FromMinutes(5);
+    private static readonly TimeSpan ChuKyLamMoiKhuonMat = TimeSpan.FromSeconds(30);
     private readonly SemaphoreSlim _khoaNhanDien = new(1, 1);
     private readonly Stopwatch _dongHoNhanDien = Stopwatch.StartNew();
+    private readonly Stopwatch _dongHoLamMoiKhuonMat = Stopwatch.StartNew();
     private readonly Dictionary<string, DateTime> _lanDaXuLy = [];
     private List<KhuonMat> _khuonMats = [];
     private VideoCapture? _cameraBatLuong;
@@ -144,7 +147,7 @@ public partial class CameraForm : Form
     {
         try
         {
-            if (_dichVuKhuonMat is null || _khuonMats.Count == 0)
+            if (_dangDong || _dichVuKhuonMat is null || _khuonMats.Count == 0)
             {
                 return;
             }
@@ -177,6 +180,9 @@ public partial class CameraForm : Form
             _lanDaXuLy[maNv] = thoiGianCham;
             await GhiNhanChamCongAsync(maNv, ketQua.KhuonMat.MaNvNavigation.HoTen, doTuongDong, thoiGianCham);
         }
+        catch (ObjectDisposedException)
+        {
+        }
         catch (InvalidOperationException)
         {
             CapNhatThongBao("Không tìm thấy khuôn mặt trong khung hình.", Color.DarkOrange);
@@ -188,13 +194,33 @@ public partial class CameraForm : Form
         finally
         {
             khungHinh.Dispose();
-            _khoaNhanDien.Release();
+            try
+            {
+                _khoaNhanDien.Release();
+            }
+            catch (ObjectDisposedException)
+            {
+            }
         }
     }
 
     private async Task GhiNhanChamCongAsync(string maNv, string hoTen, double doTuongDong, DateTime thoiGianCham)
     {
         await using var db = new HeThongChamCongContext();
+
+        // -------------------------------------------------------------
+        // 0. KIỂM TRA TRẠNG THÁI TÀI KHOẢN (CHẶN TÀI KHOẢN BỊ KHÓA)
+        // -------------------------------------------------------------
+        var taiKhoan = await db.TaiKhoans
+            .AsNoTracking()
+            .FirstOrDefaultAsync(tk => tk.MaNv == maNv);
+
+        if (taiKhoan is null || taiKhoan.TrangThai != 1)
+        {
+            CapNhatThongTin($"Nhân viên: {hoTen} ({maNv})", "Trạng thái: TÀI KHOẢN BỊ KHÓA", $"Độ tương đồng: {doTuongDong:F1}%");
+            CapNhatThongBao($"{hoTen}: Tài khoản đã bị khóa, không thể chấm công.", Color.Red);
+            return;
+        }
 
         // -------------------------------------------------------------
         // 1. XỬ LÝ CHẤM RA (CHECK-OUT)
@@ -231,6 +257,31 @@ public partial class CameraForm : Form
         // 2. XỬ LÝ CHẤM VÀO (CHECK-IN) CA MỚI
         // -------------------------------------------------------------
         DateOnly ngayHienTai = DateOnly.FromDateTime(thoiGianCham);
+        var nhatKyHomNay = await db.LichSuChamCongs
+            .AsNoTracking()
+            .FirstOrDefaultAsync(ls => ls.MaNv == maNv && ls.NgayLamViec == ngayHienTai);
+
+        if (nhatKyHomNay is not null)
+        {
+            if (nhatKyHomNay.TrangThai == (int)AttendanceStatus.Leave)
+            {
+                CapNhatThongTin($"Nhân viên: {hoTen} ({maNv})", $"Ca: {nhatKyHomNay.MaCa} - NGHỈ PHÉP", $"Độ tương đồng: {doTuongDong:F1}%");
+                CapNhatThongBao($"Nhân viên đã được duyệt nghỉ phép ca {nhatKyHomNay.MaCa} hôm nay.", Color.DarkOrange);
+            }
+            else if (nhatKyHomNay.ThoiGianRaThucTe.HasValue)
+            {
+                CapNhatThongTin($"Nhân viên: {hoTen} ({maNv})", $"Ca: {nhatKyHomNay.MaCa} - ĐÃ HOÀN THÀNH", $"Độ tương đồng: {doTuongDong:F1}%");
+                CapNhatThongBao($"Đã hoàn thành chấm công ca {nhatKyHomNay.MaCa} hôm nay.", Color.Green);
+            }
+            else
+            {
+                CapNhatThongTin($"Nhân viên: {hoTen} ({maNv})", $"Ca: {nhatKyHomNay.MaCa} - ĐÃ CHẤM VÀO", $"Độ tương đồng: {doTuongDong:F1}%");
+                CapNhatThongBao($"Đã chấm vào ca {nhatKyHomNay.MaCa} hôm nay (chưa đến giờ chấm ra).", Color.DarkOrange);
+            }
+
+            return;
+        }
+
         var phanCongs = await db.PhanCongs
             .Include(pc => pc.MaCaNavigation)
             .Where(pc => pc.Manv == maNv && pc.NgayLamViec == ngayHienTai)
@@ -238,7 +289,7 @@ public partial class CameraForm : Form
 
         var caPhuHop = phanCongs
             .Select(pc => new { PhanCong = pc, KhoangCa = LayKhoangCa(pc) })
-            .Where(x => thoiGianCham >= x.KhoangCa.Start - ThoiGianChoPhepDiMuon && thoiGianCham <= x.KhoangCa.End)
+            .Where(x => thoiGianCham >= x.KhoangCa.Start - ThoiGianChoPhepVaoSom && thoiGianCham <= x.KhoangCa.End)
             .OrderBy(x => Math.Abs((x.KhoangCa.Start - thoiGianCham).TotalMinutes))
             .FirstOrDefault();
 
@@ -316,11 +367,45 @@ public partial class CameraForm : Form
     private void DongHo_Tick(object? sender, EventArgs e)
     {
         if (!IsDisposed) lblThoiGian.Text = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
+
+        if (!_dangDong && !IsDisposed && _dongHoLamMoiKhuonMat.Elapsed >= ChuKyLamMoiKhuonMat && _khoaNhanDien.Wait(0))
+        {
+            _dongHoLamMoiKhuonMat.Restart();
+            _ = LamMoiKhuonMatDinhKyAsync();
+        }
+    }
+
+    private async Task LamMoiKhuonMatDinhKyAsync()
+    {
+        try
+        {
+            if (_dangDong || IsDisposed)
+            {
+                return;
+            }
+
+            await NapKhuonMatAsync();
+        }
+        catch (Exception)
+        {
+        }
+        finally
+        {
+            try
+            {
+                _khoaNhanDien.Release();
+            }
+            catch (ObjectDisposedException)
+            {
+            }
+        }
     }
 
     private void CameraForm_FormClosing(object? sender, FormClosingEventArgs e)
     {
         _dangDong = true;
+        DongHo.Stop();
+        DongHo.Tick -= DongHo_Tick;
         _cameraBatLuong?.Stop();
         if (_cameraBatLuong is not null)
         {
@@ -329,8 +414,10 @@ public partial class CameraForm : Form
             _cameraBatLuong = null;
         }
 
+        _dichVuKhuonMat?.Dispose();
+        _dichVuKhuonMat = null;
+
         CameraPic.Image?.Dispose();
         CameraPic.Image = null;
-        _khoaNhanDien.Dispose();
     }
 }
