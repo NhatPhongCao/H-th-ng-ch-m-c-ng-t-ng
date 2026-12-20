@@ -143,10 +143,13 @@ namespace He_Thong_Cham_Cong.Controllers
 
             var phanCongs = truyVan
                 .Include(pc => pc.ManvNavigation).ThenInclude(nv => nv.MaPbNavigation)
+                .Include(pc => pc.MaCaNavigation)
                 .Include(pc => pc.LichSuChamCongs)
                 .OrderBy(pc => pc.ManvNavigation.HoTen)
                 .ThenBy(pc => pc.NgayLamViec)
                 .ToList();
+
+            DateTime thoiDiemHienTai = DateTime.Now;
 
             var model = new ThongKeViewModel
             {
@@ -177,7 +180,7 @@ namespace He_Thong_Cham_Cong.Controllers
                     LuotPhanCong = cacLuot.Count,
                     LuotDiLam = diLam,
                     LuotNghiPhep = demTrangThai((int)AttendanceStatus.Leave),
-                    LuotThieuChamCong = cacLuot.Count(pc => !pc.LichSuChamCongs.Any()),
+                    LuotThieuChamCong = cacLuot.Count(pc => !pc.LichSuChamCongs.Any() && DaKetThucCa(pc, thoiDiemHienTai)),
                     LuotDiMuon = diMuon,
                     LuotVeSom = veSom,
                     TongSoGioLam = soGioLam
@@ -192,6 +195,19 @@ namespace He_Thong_Cham_Cong.Controllers
             model.TongLuotVeSom = model.DanhSachNhanVien.Sum(nv => nv.LuotVeSom);
             model.TongSoGioLam = model.DanhSachNhanVien.Sum(nv => nv.TongSoGioLam);
             return model;
+        }
+
+        // Chỉ tính thiếu chấm công khi ca làm việc đã kết thúc so với thời điểm hiện tại (có cộng 1 ngày cho ca qua đêm).
+        private static bool DaKetThucCa(PhanCong phanCong, DateTime thoiDiemHienTai)
+        {
+            DateTime batDauCa = phanCong.NgayLamViec.ToDateTime(phanCong.MaCaNavigation.GioBatDau);
+            DateTime ketThucCa = phanCong.NgayLamViec.ToDateTime(phanCong.MaCaNavigation.GioKetThuc);
+            if (ketThucCa <= batDauCa)
+            {
+                ketThucCa = ketThucCa.AddDays(1);
+            }
+
+            return ketThucCa <= thoiDiemHienTai;
         }
     }
 }

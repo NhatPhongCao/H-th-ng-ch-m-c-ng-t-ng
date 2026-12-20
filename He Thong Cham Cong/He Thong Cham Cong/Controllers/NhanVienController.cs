@@ -122,7 +122,9 @@ namespace He_Thong_Cham_Cong.Controllers
         [Authorize(Roles = "QL,NV,TP")]
         public IActionResult FormCapNhat(string? id)
         {
-            string? manv = id ?? User.Identity?.Name;
+            string? manv = User.IsInRole("QL")
+                ? (id ?? User.Identity?.Name)
+                : User.Identity?.Name;
             if (string.IsNullOrWhiteSpace(manv))
             {
                 return Unauthorized();
@@ -138,9 +140,7 @@ namespace He_Thong_Cham_Cong.Controllers
             }
 
             CNhanVien nvTam = CNhanVien.ChuyenDoi(nv);
-            ViewBag.PhongBan = nv.MaPbNavigation?.TenPb ?? "chưa phân phòng";
-            
-           
+            ViewBag.PhongBan = nv.MaPbNavigation?.TenPb ?? "Chưa phân phòng";
 
             return View(nvTam);
         }
@@ -150,39 +150,54 @@ namespace He_Thong_Cham_Cong.Controllers
         [Authorize(Roles = "QL,NV,TP")]
         public IActionResult CapNhat(CNhanVien nv)
         {
-            
-            
-            var nhanVienHienTai = _db.NhanViens.AsNoTracking()
-                .Include(n => n.MaPbNavigation)
-                .FirstOrDefault(n => n.MaNv == nv.MaNv);
+            if (!User.IsInRole("QL"))
+            {
+                string? maNvDangNhap = User.Identity?.Name;
+                if (string.IsNullOrWhiteSpace(maNvDangNhap) ||
+                    !string.Equals(maNvDangNhap, nv.MaNv, StringComparison.OrdinalIgnoreCase))
+                {
+                    return Forbid();
+                }
+            }
+
+            // Form cập nhật không cho sửa phòng ban (chuyển phòng thực hiện tại PhongBanController.ChuyenNhanVien).
+            ModelState.Remove(nameof(CNhanVien.MaPb));
+
+            NhanVien? nhanVienHienTai = _db.NhanViens.Find(nv.MaNv);
             if (nhanVienHienTai == null)
             {
                 return NotFound();
             }
-          
+
+            string tenPhongBan = string.IsNullOrWhiteSpace(nhanVienHienTai.MaPb)
+                ? "Chưa phân phòng"
+                : _db.PhongBans.AsNoTracking()
+                    .Where(p => p.MaPb == nhanVienHienTai.MaPb)
+                    .Select(p => p.TenPb)
+                    .FirstOrDefault() ?? "Chưa phân phòng";
 
             if (!ModelState.IsValid)
             {
-                NapDuLieuPhongBanFormCapNhat(nhanVienHienTai, nv.MaPb);
+                ViewBag.PhongBan = tenPhongBan;
                 return View("FormCapNhat", nv);
             }
 
-           
             try
             {
-                
-                _db.Update(CNhanVien.ChuyenDoi(nv));
+                // Chỉ cập nhật các thông tin cá nhân được phép sửa, giữ nguyên MaPb hiện có trong CSDL.
+                nhanVienHienTai.HoTen = nv.HoTen;
+                nhanVienHienTai.NgaySinh = nv.NgaySinh;
+                nhanVienHienTai.Email = nv.Email;
+                nhanVienHienTai.DiaChi = nv.DiaChi;
+                nhanVienHienTai.Sdt = nv.Sdt;
+                nhanVienHienTai.GioiTinh = nv.GioiTinh;
 
-                
                 _db.SaveChanges();
-
-                
             }
             catch (Exception)
             {
-                
                 ModelState.AddModelError(string.Empty, "Lỗi không thể cập nhật nhân viên.");
-                NapDuLieuPhongBanFormCapNhat(nhanVienHienTai, nv.MaPb);
+                ViewBag.PhongBan = tenPhongBan;
                 return View("FormCapNhat", nv);
             }
 
@@ -196,27 +211,11 @@ namespace He_Thong_Cham_Cong.Controllers
             return RedirectToAction("FormCapNhat");
         }
 
-        [Authorize(Roles = "QL")]
-        
-
         private void NapDanhMucFormThem(string? maPbChon)
         {
             ViewBag.cv = new SelectList(_db.ChucVus.ToList(), "MaCv", "ChucVu1");
             ViewBag.PhongBans = new SelectList(
                 _db.PhongBans.OrderBy(p => p.TenPb).ToList(), "MaPb", "TenPb", maPbChon);
-        }
-
-        private void NapDuLieuPhongBanFormCapNhat(NhanVien nhanVienHienTai, string? maPbChon)
-        {
-            if (User.IsInRole("QL"))
-            {
-                ViewBag.PhongBans = new SelectList(
-                    _db.PhongBans.OrderBy(p => p.TenPb).ToList(), "MaPb", "TenPb", maPbChon);
-            }
-            else
-            {
-                ViewBag.TenPhongBan = nhanVienHienTai.MaPbNavigation?.TenPb ?? "Chưa phân phòng";
-            }
         }
     }
 }
