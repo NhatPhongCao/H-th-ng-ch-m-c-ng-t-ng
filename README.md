@@ -14,12 +14,12 @@ Hệ thống quản lý chấm công nhân sự gồm ứng dụng **Web quản 
 
 - `He Thong Cham Cong/He Thong Cham Cong/`: Ứng dụng Web ASP.NET Core MVC (Controllers, Models, ViewModels, Views, `Service/FaceService.cs`).
 - `He Thong Cham Cong/Camera/`: Ứng dụng WinForms Trạm Camera chấm công tự động.
-- `He Thong Cham Cong/Database/` & `docs/sql/`: Các kịch bản SQL khởi tạo/cập nhật ràng buộc và dữ liệu thử nghiệm.
+- `He Thong Cham Cong/Database/HeThongChamCong.sql`: Kịch bản SQL khởi tạo cơ sở dữ liệu hoàn chỉnh (cấu trúc bảng, ràng buộc và dữ liệu mẫu).
 
 ## Hướng dẫn chạy nhanh
 
 1. **Khởi tạo cơ sở dữ liệu:**
-   - Mở SQL Server Management Studio (SSMS), tạo cơ sở dữ liệu `HeThongChamCong` và chạy các script SQL trong `He Thong Cham Cong/Database/` và `docs/sql/`.
+   - Mở SQL Server Management Studio (SSMS) và chạy tệp kịch bản `He Thong Cham Cong/Database/HeThongChamCong.sql` (tự động tạo cơ sở dữ liệu `HeThongChamCong` cùng toàn bộ bảng, ràng buộc và dữ liệu mẫu).
 2. **Cấu hình chuỗi kết nối:**
    - Kiểm tra `DefaultConnection` trong `He Thong Cham Cong/He Thong Cham Cong/appsettings.json` (mặc định `Server=.;Database=HeThongChamCong;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true`).
 3. **Biên dịch và chạy ứng dụng:**
